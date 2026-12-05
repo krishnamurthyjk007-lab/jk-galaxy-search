@@ -1,0 +1,19 @@
+{
+  "name": "jk-galaxy-search",
+  "version": "1.0.0",
+  "description": "JK GALAXY Search Engine and Browser",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "server": "node server.js"
+  },
+  "keywords": [],
+  "author": "JK GALAXY",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "node-fetch": "2.7.0"
+  }
+}
