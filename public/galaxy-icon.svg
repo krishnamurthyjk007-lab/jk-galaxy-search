@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="proBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#050814" />
+    </linearGradient>
+
+    <linearGradient id="brandCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+
+    <linearGradient id="orbitSweep" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#proBg)" />
+  <rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#1E293B" stroke-width="4" />
+
+  <circle cx="256" cy="256" r="175" fill="#1E3A8A" opacity="0.18" />
+
+  <path d="M 358 186
+           A 124 124 0 1 0 376 284
+           L 268 284" fill="none" stroke="url(#brandCore)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+
+  <path d="M 92 332
+           C 125 385, 345 315, 424 184" fill="none" stroke="url(#orbitSweep)" stroke-width="18" stroke-linecap="round" filter="url(#softGlow)" />
+
+  <path d="M 398 118 L 404 134 L 420 140 L 404 146 L 398 162 L 392 146 L 376 140 L 392 134 Z" fill="#38BDF8" />
+</svg>

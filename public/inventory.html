@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALAXY Public Home Services | Computers Spares, CCTV & Electronics</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; margin: 0; padding: 20px; color: #202124; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; max-width: 1280px; margin: 0 auto 20px auto; background: #fff; padding: 15px 25px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); flex-wrap: wrap; gap: 10px; }
+        .top-bar h1 { margin: 0; font-size: 20px; color: #1a73e8; }
+        .top-bar span { color: #0d9488; }
+        .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .lang-switch { display: flex; background: #f1f3f4; border-radius: 20px; padding: 3px; border: 1px solid #dadce0; }
+        .lang-btn { border: none; background: transparent; padding: 6px 14px; border-radius: 18px; font-size: 13px; font-weight: 600; cursor: pointer; color: #5f6368; transition: 0.2s; }
+        .lang-btn.active { background: #1a73e8; color: #fff; }
+        .back-btn { background: #202124; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+        .admin-toggle-btn { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .admin-toggle-btn.unlocked { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+        /* Public Category Selection Cards */
+        .public-container { max-width: 1220px; margin: 0 auto; }
+        .hero-banner { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 26px 30px; border-radius: 16px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.15); }
+        .hero-banner h2 { margin: 0 0 8px 0; font-size: 21px; border: none; padding: 0; color: #fff; }
+        .hero-banner p { margin: 0 0 12px 0; font-size: 14px; color: #cbd5e1; }
+        .coverage-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+        .cov-badge { background: rgba(255,255,255,0.14); border: 1px solid rgba(147,197,253,0.45); color: #fde047; padding: 5px 13px; border-radius: 20px; font-size: 12.5px; font-weight: 600; }
+
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+        .cat-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px; cursor: pointer; transition: 0.25s; text-align: left; }
+        .cat-card:hover { transform: translateY(-3px); border-color: #3b82f6; box-shadow: 0 8px 20px rgba(37,99,235,0.12); }
+        .cat-card.active { border-color: #1a73e8; background: #eff6ff; box-shadow: 0 6px 16px rgba(26,115,232,0.18); }
+        .cat-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; margin-bottom: 8px; }
+        .cat-card h3 { margin: 0 0 6px 0; font-size: 15.5px; color: #0f172a; }
+        .cat-card p { margin: 0; font-size: 12px; color: #475569; line-height: 1.45; }
+
+        .service-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+        .srv-card { background: #fff; border-radius: 14px; padding: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+        .srv-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; background: #f8fafc; }
+        .srv-placeholder { width: 100%; height: 95px; border-radius: 10px; margin-bottom: 12px; background: linear-gradient(135deg, #e0f2fe, #f0fdfa); border: 1px solid #bae6fd; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0369a1; font-size: 13px; text-align: center; padding: 0 12px; box-sizing: border-box; }
+        .srv-title { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0; }
+        .srv-meta { font-size: 12.5px; color: #64748b; margin-bottom: 12px; }
+        .srv-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: auto; }
+        .srv-price { font-size: 17px; font-weight: 800; color: #0d9488; }
+        .btn-book-wa { background: #1ea952; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .btn-book-wa:hover { background: #168f43; }
+
+        /* Admin Workspace Grid */
+        .admin-grid { max-width: 1280px; margin: auto; display: none; grid-template-columns: 345px 1fr; gap: 20px; }
+        .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        h2 { margin-top: 0; font-size: 17px; border-bottom: 2px solid #f1f3f4; padding-bottom: 10px; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: #5f6368; }
+        input, select { width: 100%; padding: 8px 10px; border: 1px solid #dadce0; border-radius: 6px; box-sizing: border-box; font-size: 13.5px; }
+        .btn { padding: 9px 14px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .btn-primary { background: #1a73e8; color: #fff; width: 100%; margin-top: 5px; }
+        .btn-teal { background: #0d9488; color: #fff; }
+        .btn-wa { background: #1ea952; color: #fff; }
+        .btn-csv { background: #137333; color: #fff; }
+        .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 4px; margin-right: 3px; cursor: pointer; border: none; font-weight: 600; }
+        .btn-edit { background: #e8f0fe; color: #1967d2; }
+        .btn-del { background: #f1f3f4; color: #5f6368; }
+        .btn-bill { background: #e6f4ea; color: #137333; }
+        .search-bar { display: flex; gap: 10px; margin-bottom: 15px; }
+        .search-bar input { flex: 2; border-radius: 20px; padding: 9px 16px; }
+        .search-bar select { flex: 1; border-radius: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eee; vertical-align: middle; }
+        th { background: #f8f9fa; color: #5f6368; font-size: 12.5px; }
+        .item-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #ddd; background: #fafafa; }
+        .badge { padding: 3px 8px; border-radius: 12px; font-size: 11.5px; font-weight: bold; }
+        .in-stock { background: #e6f4ea; color: #137333; }
+        .on-order { background: #fef7e0; color: #b06000; }
+        .bill-box { background: #f8fafc; border: 1px solid #cbd5e1; }
+        .calc-box { background: #f0fdf4; border: 1px dashed #86efac; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+        .stats-row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+        .stat-pill { background: #e8f0fe; color: #1967d2; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+
+        /* Modal for Public Booking & Admin PIN */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; z-index: 9999; }
+        .modal-box { background: #fff; width: 92%; max-width: 410px; padding: 24px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
+        .modal-box h3 { margin: 0 0 14px 0; font-size: 18px; color: #0f172a; }
+
+        @media (max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } }
+        @media print {
+            body * { visibility: hidden; }
+            #printableInvoice, #printableInvoice * { visibility: visible; }
+            #printableInvoice { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <h1><span id="brandMainTitle">GALAXY Public Home Services</span> <span id="headerSubtitle">| கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக்ஸ்</span></h1>
+    <div class="top-actions">
+        <div class="lang-switch">
+            <button type="button" class="lang-btn active" id="btnTa" onclick="setLanguage('ta')">தமிழ்</button>
+            <button type="button" class="lang-btn" id="btnEn" onclick="setLanguage('en')">English</button>
+        </div>
+        <button type="button" class="admin-toggle-btn" id="adminToggleBtn" onclick="toggleAdminMode()">நிர்வாகி உள்நுழைவு</button>
+        <a href="/" class="back-btn" id="backHomeBtn">← GALAXY Search முகப்பு</a>
+    </div>
+</div>
+
+<!-- =========================================================
+     1. PUBLIC HOME SERVICES VIEW (Category-Wise Customer Portal)
+     ========================================================= -->
+<div class="public-container" id="publicPortalView">
+    <div class="hero-banner">
+        <h2 id="pubHeroTitle">GALAXY கணினி உதிரிபாகங்கள், CCTV & வீட்டு சேவைகள்</h2>
+        <p id="pubHeroSub">உங்கள் வீடு மற்றும் அலுவலகத்திற்குத் தேவையான கணினி உதிரிபாகங்கள், CCTV அமைப்பு, எலக்ட்ரானிக் பொருட்கள், லேப்டாப்/பிரிண்டர் சர்வீஸ் மற்றும் பில்லிங் மென்பொருள் சேவைகளைத் தேர்ந்தெடுக்கவும்.</p>
+        <div class="coverage-badges">
+            <span class="cov-badge" id="covBadge1">நேரடி சேவை: பெருமாள்பட்டு, திருவள்ளூர் மாவட்டம் & சென்னை</span>
+            <span class="cov-badge" id="covBadge2">கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக் பொருட்கள் விநியோகம்: தமிழ்நாடு முழுவதும்</span>
+        </div>
+    </div>
+
+    <!-- Category Selector Cards -->
+    <div class="cat-grid">
+        <div class="cat-card active" onclick="selectPublicCategory('', this)">
+            <span class="cat-tag" id="tagAll">அனைத்து பிரிவுகளும்</span>
+            <h3 id="pubCatAllTitle">அனைத்து சேவைகளும்</h3>
+            <p id="pubCatAllDesc">கணினி உதிரிபாகங்கள், CCTV, எலக்ட்ரானிக்ஸ், லேப்டாப் AMC, நெட்வொர்க்கிங் & மென்பொருள்.</p>
+        </div>
+        <div class="cat-card" onclick="selectPublicCategory('Computers Spares', this)">
+            <span class="cat-tag" id="tagCat1">தமிழ்நாடு முழுவதும் விநியோகம்</span>
+            <h3 id="pubCat1Title">கணினி உதிரிபாகங்கள் & எலக்ட்ரானிக்ஸ்</h3>
+            <p id="pubCat1Desc">SSD, RAM, CCTV கேமரா, DVR, SMPS, கேபிள்கள் மற்றும் அனைத்து எலக்ட்ரானிக் உதிரிபாகங்களும்.</p>
+        </div>
+        <div class="cat-card" onclick="selectPublicCategory('CCTV Sales & Service', this)">
+            <span class="cat-tag" id="tagCat2">பாதுகாப்பு அமைப்புகள்</span>
+            <h3 id="pubCat2Title">CCTV விற்பனை & சேவை</h3>
+            <p id="pubCat2Desc">HD/IP கேமரா பொருத்துதல், DVR/NVR அமைப்பு, மொபைல் பார்வை இணைப்பு & பழுது நீக்கம்.</p>
+        </div>
+        <div class="cat-card" onclick="selectPublicCategory('PC / Laptop Service & AMC', this)">
+            <span class="cat-tag" id="tagCat3">திருவள்ளூர் & சென்னை</span>
+            <h3 id="pubCat3Title">கணினி / லேப்டாப் சேவை & AMC</h3>
+            <p id="pubCat3Desc">Windows OS நிறுவுதல், வேக மேம்பாடு மற்றும் அலுவலக வருடாந்திர பராமரிப்பு (AMC).</p>
+        </div>
+        <div class="cat-card" onclick="selectPublicCategory('Networking & Wi-Fi Setup', this)">
+            <span class="cat-tag" id="tagCat4">இணைய இணைப்பு</span>
+            <h3 id="pubCat4Title">நெட்வொர்க்கிங் & Wi-Fi அமைப்பு</h3>
+            <p id="pubCat4Desc">அலுவலக LAN கேபிள், ரூட்டர்/வைஃபை அமைப்பு மற்றும் இணையப் பழுது நீக்கம்.</p>
+        </div>
+        <div class="cat-card" onclick="selectPublicCategory('Printer & Scanner Service', this)">
+            <span class="cat-tag" id="tagCat5">அலுவலக சாதனங்கள்</span>
+            <h3 id="pubCat5Title">பிரிண்டர் & ஸ்கேனர் சேவை</h3>
+            <p id="pubCat5Desc">Inkjet/Laser பிரிண்டர் பழுது நீக்கம், டிரைவர் அமைப்பு & கார்ட்ரிட்ஜ் சேவை.</p>
+        </div>
+        <div class="cat-card" onclick="selectPublicCategory('GALAXY Software Setup', this)">
+            <span class="cat-tag" id="tagCat6">பில்லிங் மென்பொருள்</span>
+            <h3 id="pubCat6Title">GALAXY பில்லிங் மென்பொருள்</h3>
+            <p id="pubCat6Desc">கடைகள் மற்றும் அலுவலகங்களுக்கான தமிழ்/ஆங்கில பில்லிங் & சரக்கு மென்பொருள்.</p>
+        </div>
+    </div>
+
+    <!-- Search Bar inside Public Services -->
+    <div class="search-bar" style="max-width:620px; margin: 0 auto 22px auto;">
+        <input type="text" id="publicSearchInput" placeholder="சேவை, CCTV அல்லது எலக்ட்ரானிக் பொருள் தேடுக..." onkeyup="renderPublicServices()">
+    </div>
+
+    <!-- Filtered Services Grid -->
+    <div class="service-cards-grid" id="publicServiceCards"></div>
+</div>
+
+<!-- =========================================================
+     2. ADMIN WORKSPACE VIEW (Profit Calculator, Stock & Billing)
+     ========================================================= -->
+<div class="admin-grid" id="adminWorkspaceView">
+    <!-- Left Side: Profit Margin Calculator & Service/Spares Entry -->
+    <div>
+        <div class="card calc-box">
+            <h2 id="calcTitle" style="font-size:15px; color:#137333; border-bottom-color:#bbf7d0;">லாபக் கணக்கீடு (Order Profit Calculator)</h2>
+            <div style="display:flex; gap:8px;">
+                <div style="flex:1;">
+                    <label id="lblBuyCost">வாங்கும் விலை (Rs.)</label>
+                    <input type="number" id="buyCost" placeholder="எ.கா: 1400" oninput="calcProfit()">
+                </div>
+                <div style="flex:1;">
+                    <label id="lblSellPrice">விற்பனை விலை (Rs.)</label>
+                    <input type="number" id="sellPriceCalc" placeholder="எ.கா: 1850" oninput="calcProfit()">
+                </div>
+            </div>
+            <div id="profitResult" style="margin-top:8px; font-size:13px; font-weight:bold; color:#137333;">
+                நிகர லாபம்: Rs. 0
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 id="formTitle">புதிய உதிரிபாகம் / CCTV / சர்வீஸ் பதிவு</h2>
+            <form id="stockForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label id="lblSku">குறியீடு (Item / Service Code)</label>
+                    <input type="text" id="sku" placeholder="எ.கா: SPR-101 / CCTV-01" required>
+                </div>
+                <div class="form-group">
+                    <label id="lblName">பொருள் / சர்வீஸ் பெயர்</label>
+                    <input type="text" id="name" placeholder="எ.கா: 256GB NVMe SSD / 4-Ch CCTV Setup" required>
+                </div>
+                <div class="form-group">
+                    <label id="lblCategory">பிரிவு (Category)</label>
+                    <select id="category">
+                        <option value="Computers Spares" id="optCat1">கணினி உதிரிபாகங்கள் & எலக்ட்ரானிக்ஸ்</option>
+                        <option value="CCTV Sales & Service" id="optCat2">CCTV விற்பனை & சேவை</option>
+                        <option value="PC / Laptop Service & AMC" id="optCat3">கணினி / லேப்டாப் சேவை & AMC</option>
+                        <option value="Networking & Wi-Fi Setup" id="optCat4">நெட்வொர்க்கிங் & Wi-Fi அமைப்பு</option>
+                        <option value="Printer & Scanner Service" id="optCat5">பிரிண்டர் & ஸ்கேனர் சேவை</option>
+                        <option value="GALAXY Software Setup" id="optCat6">GALAXY பில்லிங் மென்பொருள்</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="lblSize">விவரம் / வாரண்டி (Brand / Warranty)</label>
+                    <input type="text" id="size" placeholder="எ.கா: Hikvision / 2 வருட வாரண்டி" required>
+                </div>
+                <div class="form-group">
+                    <label id="lblWeight">விநியோக எல்லை (Service / Delivery Area)</label>
+                    <input type="text" id="weight" placeholder="எ.கா: தமிழ்நாடு முழுவதும் / சென்னை & திருவள்ளூர்" required>
+                </div>
+                <div class="form-group">
+                    <label id="lblPrice">வாடிக்கையாளர் விலை (Rs.)</label>
+                    <input type="number" id="price" placeholder="எ.கா: 1850" required>
+                </div>
+                <div class="form-group">
+                    <label id="lblStock">எண்ணிக்கை (0 = ஆர்டர் அடிப்படையில்)</label>
+                    <input type="number" id="stock" placeholder="எ.கா: 1 (அல்லது 0)" required>
+                </div>
+                <div class="form-group">
+                    <label id="lblPhoto">புகைப்படம் (விரும்பினால்)</label>
+                    <input type="file" id="lampImageFile" accept="image/*" onchange="previewImage(event)">
+                    <img id="imgPreview" style="display:none; width:60px; height:60px; margin-top:6px; border-radius:6px; object-fit:cover; border:1px solid #ccc;">
+                </div>
+                <button type="submit" class="btn btn-primary" id="submitBtn">பதிவைச் சேமி</button>
+                <button type="button" class="btn btn-del" id="cancelEditBtn" style="width:100%; margin-top:5px; display:none;" onclick="resetForm()">ரத்து செய்</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right Side: Search, Customer Quotation/Bill & Sales History -->
+    <div>
+        <div class="card">
+            <h2 id="searchTitle">உதிரிபாகங்கள், CCTV & சர்வீஸ் பட்டியல் (நிர்வாகம்)</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="பொருள் பெயர், CCTV அல்லது குறியீடு தேடுக..." onkeyup="loadInventory()">
+                <select id="filterCategory" onchange="loadInventory()">
+                    <option value="" id="fltAll">அனைத்து பிரிவுகளும்</option>
+                    <option value="Computers Spares" id="fltCat1">கணினி உதிரிபாகங்கள் & எலக்ட்ரானிக்ஸ்</option>
+                    <option value="CCTV Sales & Service" id="fltCat2">CCTV விற்பனை & சேவை</option>
+                    <option value="PC / Laptop Service & AMC" id="fltCat3">கணினி / லேப்டாப் சேவை & AMC</option>
+                    <option value="Networking & Wi-Fi Setup" id="fltCat4">நெட்வொர்க்கிங் & Wi-Fi அமைப்பு</option>
+                    <option value="Printer & Scanner Service" id="fltCat5">பிரிண்டர் & ஸ்கேனர் சேவை</option>
+                    <option value="GALAXY Software Setup" id="fltCat6">GALAXY பில்லிங் மென்பொருள்</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th id="thPhoto">படம்</th>
+                        <th id="thCode">குறியீடு</th>
+                        <th id="thDesc">பொருள் / சர்வீஸ் விவரம்</th>
+                        <th id="thSizeWeight">வாரண்டி / எல்லை</th>
+                        <th id="thPrice">விலை (Rs.)</th>
+                        <th id="thStock">நிலை</th>
+                        <th id="thActions">செயல்கள்</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Customer Quotation / Invoice & WhatsApp Share -->
+        <div class="card bill-box" id="printableInvoice">
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:10px; margin-bottom:12px;">
+                <div>
+                    <h2 style="border:none; margin:0; color:#0f172a;">GALAXY COMPUTERS SPARES, CCTV & IT SOLUTIONS</h2>
+                    <div style="font-size:12px; color:#475569;">Perumalpattu, Thiruvallur Dist & Chennai Service | All Over Tamil Nadu Spares & Electronics Supply</div>
+                </div>
+                <div style="text-align:right; font-size:12px;">
+                    <div><strong id="lblBillDate">தேதி:</strong> <span id="billDate"></span></div>
+                    <div><strong id="lblBillNo">பில் / கொட்டேஷன்:</strong> <span id="billNo"></span></div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-bottom:12px;">
+                <input type="text" id="custName" placeholder="வாடிக்கையாளர் / அலுவலகப் பெயர்">
+                <input type="text" id="custPhone" placeholder="WhatsApp எண் (எ.கா: 9840012345)">
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th id="thBillCode">குறியீடு</th>
+                        <th id="thBillItem">விவரம்</th>
+                        <th id="thBillPrice">விலை (Rs.)</th>
+                        <th id="thBillQty">எண்ணிக்கை</th>
+                        <th id="thBillTotal">மொத்தம் (Rs.)</th>
+                        <th class="no-print" id="thBillDel">நீக்கு</th>
+                    </tr>
+                </thead>
+                <tbody id="billTable"></tbody>
+            </table>
+
+            <div style="text-align:right; margin-top:12px; font-size:16px; font-weight:bold;">
+                <span id="lblGrandTotal">மொத்தத் தொகை:</span> Rs. <span id="grandTotal">0</span>
+            </div>
+
+            <div class="no-print" style="margin-top:15px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                <button class="btn btn-del" id="btnClearBill" onclick="clearBill()">பில் காலி செய்</button>
+                <button class="btn btn-wa" id="btnWaBill" onclick="sendWhatsAppBill()">WhatsApp கொட்டேஷன் / பில் அனுப்பு</button>
+                <button class="btn btn-teal" id="btnPrintBill" onclick="finalizeAndPrintBill()">சேமித்து PDF / Print எடு</button>
+            </div>
+        </div>
+
+        <!-- Sales & Service History + Excel CSV Export -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                <h2 id="salesTitle" style="border:none; margin:0;">விற்பனை & வாடிக்கையாளர் ஆர்டர் வரலாறு</h2>
+                <button class="btn btn-csv" id="btnExportCsv" onclick="exportSalesCSV()">Excel (CSV) பதிவிறக்கம்</button>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-pill" id="statTotalBills">மொத்த பதிவுகள்: 0</div>
+                <div class="stat-pill" style="background:#e6f4ea; color:#137333;" id="statTotalRevenue">மொத்த மதிப்பு: Rs. 0</div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th id="thSaleBill">பில் / ஆர்டர் எண்</th>
+                        <th id="thSaleCust">வாடிக்கையாளர் & ஊர்</th>
+                        <th id="thSaleItems">பொருள் / சர்வீஸ் விவரம்</th>
+                        <th id="thSaleAmt">தொகை (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Admin PIN Modal -->
+<div class="modal-overlay" id="adminPinModal">
+    <div class="modal-box">
+        <h3 id="pinModalTitle">நிர்வாகி சரிபார்ப்பு (Admin Verification)</h3>
+        <p id="pinModalDesc" style="font-size:13px; color:#475569; margin:0 0 12px 0;">உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும் (Default PIN: 1234):</p>
+        <input type="password" id="adminPinInput" maxlength="6" placeholder="PIN உள்ளிடவும்" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+            <button type="button" class="btn btn-del" id="pinCancelBtn" onclick="closeModal('adminPinModal')">ரத்து செய்</button>
+            <button type="button" class="btn btn-primary" id="pinUnlockBtn" style="width:auto; margin:0;" onclick="verifyAdminPin()">உள்நுழைக</button>
+        </div>
+    </div>
+</div>
+
+<!-- Public Customer Service Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-box">
+        <h3 id="bookModalTitle">சேவை முன்பதிவு / உதிரிபாகம் ஆர்டர்</h3>
+        <p id="bookServiceInfo" style="font-size:13px; color:#0d9488; font-weight:600; margin:0 0 12px 0;"></p>
+        <div class="form-group">
+            <label id="lblPubCustName">உங்கள் பெயர்</label>
+            <input type="text" id="pubCustName" placeholder="எ.கா: ராஜேஷ்" required>
+        </div>
+        <div class="form-group">
+            <label id="lblPubCustPhone">தொலைபேசி / WhatsApp எண்</label>
+            <input type="text" id="pubCustPhone" placeholder="எ.கா: 9840012345" required>
+        </div>
+        <div class="form-group">
+            <label id="lblPubCustArea">ஊர் / மாவட்டம் / முகவரி</label>
+            <input type="text" id="pubCustArea" placeholder="எ.கா: பெருமாள்பட்டு / சென்னை / மதுரை" required>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+            <button type="button" class="btn btn-del" id="bookCancelBtn" onclick="closeModal('bookingModal')">ரத்து செய்</button>
+            <button type="button" class="btn btn-wa" id="bookConfirmBtn" onclick="confirmWhatsAppBooking()">WhatsApp மூலம் ஆர்டர் செய்</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ADMIN_PIN = "1234"; // Change this PIN anytime
+    const OWNER_WHATSAPP = "919840000000"; // Replace with your WhatsApp number (with 91)
+
+    let isAdminUnlocked = sessionStorage.getItem('galaxyAdminUnlocked') === 'true';
+    let currentLang = localStorage.getItem('galaxyInvLang') || 'ta';
+    let selectedPublicCat = "";
+    let selectedBookingItem = null;
+    let allItems = [];
+    let billCart = [];
+    let allSales = [];
+    let uploadedBase64Image = "";
+
+    // Default Pre-loaded Catalog so Public View is NEVER empty on first launch!
+    const defaultCatalogItems = [
+        {
+            id: 1001,
+            sku: "SPR-101",
+            nameTa: "256GB / 512GB NVMe SSD & RAM மேம்பாடு",
+            nameEn: "256GB / 512GB NVMe SSD & RAM Upgrade",
+            category: "Computers Spares",
+            sizeTa: "3 வருட வாரண்டி (WD / Crucial)",
+            sizeEn: "3 Years Warranty (WD / Crucial)",
+            weightTa: "தமிழ்நாடு முழுவதும் கூரியர் விநியோகம்",
+            weightEn: "All Over Tamil Nadu Courier Supply",
+            price: 2450,
+            stock: 0,
+            image: ""
+        },
+        {
+            id: 1002,
+            sku: "SPR-102",
+            nameTa: "லேப்டாப் சார்ஜர், பேட்டரி, கீபோர்டு & எலக்ட்ரானிக்ஸ்",
+            nameEn: "Laptop Charger, Battery, Keyboard & Electronics",
+            category: "Computers Spares",
+            sizeTa: "அனைத்து பிராண்டுகளும் (HP, Dell, Lenovo)",
+            sizeEn: "All Brands (HP, Dell, Lenovo, Asus)",
+            weightTa: "தமிழ்நாடு முழுவதும் விநியோகம்",
+            weightEn: "All Over Tamil Nadu Supply",
+            price: 950,
+            stock: 0,
+            image: ""
+        },
+        {
+            id: 1003,
+            sku: "CCTV-201",
+            nameTa: "4-சேனல் HD CCTV கேமரா முழு அமைப்பு",
+            nameEn: "4-Channel HD CCTV Camera Full Setup",
+            category: "CCTV Sales & Service",
+            sizeTa: "Hikvision / CP Plus (2 வருட வாரண்டி)",
+            sizeEn: "Hikvision / CP Plus (2 Years Warranty)",
+            weightTa: "பெருமாள்பட்டு, திருவள்ளூர் & சென்னை",
+            weightEn: "Perumalpattu, Thiruvallur & Chennai",
+            price: 11500,
+            stock: 1,
+            image: ""
+        },
+        {
+            id: 1004,
+            sku: "CCTV-202",
+            nameTa: "CCTV பழுது நீக்கம், SMPS & மொபைல் வியூ செட்டப்",
+            nameEn: "CCTV Repair, SMPS Replacement & Mobile View Setup",
+            category: "CCTV Sales & Service",
+            sizeTa: "உடனடி நேரடி சேவை",
+            sizeEn: "Same-Day On-Site Service",
+            weightTa: "திருவள்ளூர் மாவட்டம் & சென்னை",
+            weightEn: "Thiruvallur Dist & Chennai",
+            price: 500,
+            stock: 1,
+            image: ""
+        },
+        {
+            id: 1005,
+            sku: "SRV-301",
+            nameTa: "Windows OS & மென்பொருள் நிறுவுதல் / வேக மேம்பாடு",
+            nameEn: "Windows OS, Software Setup & PC Speed Boost",
+            category: "PC / Laptop Service & AMC",
+            sizeTa: "வீடு & அலுவலக நேரடி சேவை",
+            sizeEn: "Home & Office Doorstep Service",
+            weightTa: "பெருமாள்பட்டு, திருவள்ளூர் & சென்னை",
+            weightEn: "Perumalpattu, Thiruvallur & Chennai",
+            price: 600,
+            stock: 1,
+            image: ""
+        },
+        {
+            id: 1006,
+            sku: "AMC-302",
+            nameTa: "அலுவலக கணினி வருடாந்திர பராமரிப்பு (Office AMC)",
+            nameEn: "Small Office & Clinic Annual Maintenance (AMC)",
+            category: "PC / Laptop Service & AMC",
+            sizeTa: "1 வருட முழு பராமரிப்பு ஒப்பந்தம்",
+            sizeEn: "1 Year Complete Support Contract",
+            weightTa: "திருவள்ளூர் மாவட்டம் & சென்னை",
+            weightEn: "Thiruvallur Dist & Chennai",
+            price: 8000,
+            stock: 1,
+            image: ""
+        },
+        {
+            id: 1007,
+            sku: "NET-401",
+            nameTa: "அலுவலக நெட்வொர்க்கிங், LAN & Wi-Fi ரூட்டர் அமைப்பு",
+            nameEn: "Office LAN Cabling & Wi-Fi Router Configuration",
+            category: "Networking & Wi-Fi Setup",
+            sizeTa: "TP-Link / D-Link அமைப்பு",
+            sizeEn: "TP-Link / D-Link Setup",
+            weightTa: "பெருமாள்பட்டு, திருவள்ளூர் & சென்னை",
+            weightEn: "Perumalpattu, Thiruvallur & Chennai",
+            price: 750,
+            stock: 1,
+            image: ""
+        },
+        {
+            id: 1008,
+            sku: "PRT-501",
+            nameTa: "பிரிண்டர் & ஸ்கேனர் பழுது நீக்கம் / டிரைவர் அமைப்பு",
+            nameEn: "Printer & Scanner Repair / Driver Installation",
+            category: "Printer & Scanner Service",
+            sizeTa: "HP, Canon, Epson, Brother",
+            sizeEn: "HP, Canon, Epson, Brother",
+            weightTa: "பெருமாள்பட்டு, திருவள்ளூர் & சென்னை",
+            weightEn: "Perumalpattu, Thiruvallur & Chennai",
+            price: 550,
+            stock: 1,
+            image: ""
+        },
+        {
+            id: 1009,
+            sku: "GLX-601",
+            nameTa: "GALAXY பில்லிங் & சரக்கு மேலாண்மை மென்பொருள்",
+            nameEn: "GALAXY Custom Billing & Inventory Software Setup",
+            category: "GALAXY Software Setup",
+            sizeTa: "தமிழ் & ஆங்கிலம் + WhatsApp பில் வசதி",
+            sizeEn: "Tamil & English + WhatsApp Invoice",
+            weightTa: "தமிழ்நாடு முழுவதும் ஆன்லைன் / நேரடி அமைப்பு",
+            weightEn: "All Over Tamil Nadu Setup",
+            price: 3500,
+            stock: 1,
+            image: ""
+        }
+    ];
+
+    const categoryLabels = {
+        "Computers Spares": {
+            ta: "கணினி உதிரிபாகங்கள் & எலக்ட்ரானிக்ஸ்",
+            en: "Computers Spares, CCTV & Electronics"
+        },
+        "CCTV Sales & Service": {
+            ta: "CCTV விற்பனை & சேவை",
+            en: "CCTV Sales & Service"
+        },
+        "PC / Laptop Service & AMC": {
+            ta: "கணினி / லேப்டாப் சேவை & AMC",
+            en: "PC / Laptop Service & AMC"
+        },
+        "Networking & Wi-Fi Setup": {
+            ta: "நெட்வொர்க்கிங் & Wi-Fi அமைப்பு",
+            en: "Networking & Wi-Fi Setup"
+        },
+        "Printer & Scanner Service": {
+            ta: "பிரிண்டர் & ஸ்கேனர் சேவை",
+            en: "Printer & Scanner Service"
+        },
+        "GALAXY Software Setup": {
+            ta: "GALAXY பில்லிங் மென்பொருள்",
+            en: "GALAXY Software Setup"
+        }
+    };
+
+    function getCatDisplay(catKey) {
+        if (categoryLabels[catKey]) {
+            return categoryLabels[catKey][currentLang] || catKey;
+        }
+        return catKey;
+    }
+
+    function getItemDisplay(item) {
+        return {
+            name: currentLang === 'ta' ? (item.nameTa || item.name) : (item.nameEn || item.name),
+            size: currentLang === 'ta' ? (item.sizeTa || item.size) : (item.sizeEn || item.size),
+            weight: currentLang === 'ta' ? (item.weightTa || item.weight) : (item.weightEn || item.weight),
+            catDisplay: getCatDisplay(item.category)
+        };
+    }
+
+    function toggleAdminMode() {
+        if (isAdminUnlocked) {
+            isAdminUnlocked = false;
+            sessionStorage.removeItem('galaxyAdminUnlocked');
+            applyRoleView();
+        } else {
+            document.getElementById('adminPinInput').value = "";
+            document.getElementById('adminPinModal').style.display = "flex";
+            setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+        }
+    }
+
+    function verifyAdminPin() {
+        const entered = document.getElementById('adminPinInput').value.trim();
+        if (entered === ADMIN_PIN) {
+            isAdminUnlocked = true;
+            sessionStorage.setItem('galaxyAdminUnlocked', 'true');
+            closeModal('adminPinModal');
+            applyRoleView();
+        } else {
+            alert(currentLang === 'ta' ? "தவறான PIN! மீண்டும் முயற்சிக்கவும்." : "Incorrect PIN! Please try again.");
+        }
+    }
+
+    function applyRoleView() {
+        const pubView = document.getElementById('publicPortalView');
+        const admView = document.getElementById('adminWorkspaceView');
+        const btn = document.getElementById('adminToggleBtn');
+
+        if (isAdminUnlocked) {
+            pubView.style.display = "none";
+            admView.style.display = "grid";
+            btn.innerText = currentLang === 'ta' ? "நிர்வாகம் வெளியேறு (Public View)" : "Exit Admin (Public View)";
+            btn.classList.add("unlocked");
+        } else {
+            pubView.style.display = "block";
+            admView.style.display = "none";
+            btn.innerText = currentLang === 'ta' ? "நிர்வாகி உள்நுழைவு" : "Admin Login";
+            btn.classList.remove("unlocked");
+            renderPublicServices();
+        }
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+    function selectPublicCategory(cat, cardEl) {
+        selectedPublicCat = cat;
+        document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+        if (cardEl) cardEl.classList.add('active');
+        renderPublicServices();
+    }
+
+    function renderPublicServices() {
+        const container = document.getElementById('publicServiceCards');
+        const q = (document.getElementById('publicSearchInput').value || "").toLowerCase();
+        const activeList = allItems.length > 0 ? allItems : defaultCatalogItems;
+
+        const filtered = activeList.filter(item => {
+            const disp = getItemDisplay(item);
+            const matchCat = selectedPublicCat === "" || item.category === selectedPublicCat;
+            const matchQ = disp.name.toLowerCase().includes(q) ||
+                           disp.catDisplay.toLowerCase().includes(q) ||
+                           disp.size.toLowerCase().includes(q);
+            return matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:#64748b;">
+                ${currentLang === 'ta' ? 'இந்தப் பிரிவில் சேவைகள் எதுவும் இல்லை.' : 'No services found matching your search.'}
+            </div>`;
+            return;
+        }
+
+        container.innerHTML = "";
+        filtered.forEach(item => {
+            const disp = getItemDisplay(item);
+            const imgHtml = item.image
+                ? `<img src="${item.image}" alt="${disp.name}">`
+                : `<div class="srv-placeholder">${disp.catDisplay}</div>`;
+            const btnLabel = currentLang === 'ta' ? 'WhatsApp ஆர்டர் / முன்பதிவு' : 'Book / Order on WhatsApp';
+
+            container.innerHTML += `
+                <div class="srv-card">
+                    <div>
+                        ${imgHtml}
+                        <span class="cat-tag">${disp.catDisplay}</span>
+                        <h3 class="srv-title">${disp.name}</h3>
+                        <div class="srv-meta">${disp.size} • ${disp.weight}</div>
+                    </div>
+                    <div class="srv-footer">
+                        <span class="srv-price">Rs. ${item.price}</span>
+                        <button type="button" class="btn-book-wa" onclick="openBookingModal(${item.id})">${btnLabel}</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function openBookingModal(id) {
+        const activeList = allItems.length > 0 ? allItems : defaultCatalogItems;
+        const item = activeList.find(i => i.id === id);
+        if (!item) return;
+        selectedBookingItem = item;
+        const disp = getItemDisplay(item);
+        document.getElementById('bookServiceInfo').innerText = `${disp.name} (${disp.catDisplay}) — Rs. ${item.price}`;
+        document.getElementById('bookingModal').style.display = "flex";
+    }
+
+    async function confirmWhatsAppBooking() {
+        if (!selectedBookingItem) return;
+        const cname = document.getElementById('pubCustName').value.trim();
+        const cphone = document.getElementById('pubCustPhone').value.trim();
+        const carea = document.getElementById('pubCustArea').value.trim();
+
+        if (!cname || !cphone) {
+            return alert(currentLang === 'ta' ? 'தயவுசெய்து உங்கள் பெயர் மற்றும் தொலைபேசி எண்ணை உள்ளிடவும்.' : 'Please enter your Name and Phone Number.');
+        }
+
+        const disp = getItemDisplay(selectedBookingItem);
+        const orderNo = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+
+        try {
+            await fetch('/api/inventory/bill', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    billNo: orderNo,
+                    custName: `${cname} (${carea || 'TN'}) [PUBLIC BOOKING]`,
+                    custPhone: cphone,
+                    items: [{
+                        id: 0,
+                        sku: selectedBookingItem.sku,
+                        name: `${disp.name} [Pending]`,
+                        price: selectedBookingItem.price,
+                        qty: 1
+                    }],
+                    grandTotal: selectedBookingItem.price
+                })
+            });
+            loadSales();
+        } catch (e) {}
+
+        const msg = `*GALAXY PUBLIC HOME SERVICES — NEW BOOKING*\n` +
+                    `Order Ref: ${orderNo}\n` +
+                    `Service / Spare: ${disp.name} (${selectedBookingItem.sku})\n` +
+                    `Category: ${disp.catDisplay}\n` +
+                    `Price: Rs. ${selectedBookingItem.price}\n\n` +
+                    `Customer Name: ${cname}\n` +
+                    `Phone: ${cphone}\n` +
+                    `City / Address: ${carea || 'Not specified'}`;
+
+        window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+        closeModal('bookingModal');
+    }
+
+    const translations = {
+        ta: {
+            brandMainTitle: "GALAXY பொது வீட்டு சேவைகள்",
+            headerSubtitle: "| கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக்ஸ்",
+            backHomeBtn: "← GALAXY Search முகப்பு",
+            pubHeroTitle: "GALAXY கணினி உதிரிபாகங்கள், CCTV & வீட்டு சேவைகள்",
+            pubHeroSub: "உங்கள் வீடு மற்றும் அலுவலகத்திற்குத் தேவையான கணினி உதிரிபாகங்கள், CCTV அமைப்பு, எலக்ட்ரானிக் பொருட்கள், லேப்டாப்/பிரிண்டர் சர்வீஸ் மற்றும் பில்லிங் மென்பொருள் சேவைகளைத் தேர்ந்தெடுக்கவும்.",
+            covBadge1: "நேரடி சேவை: பெருமாள்பட்டு, திருவள்ளூர் மாவட்டம் & சென்னை",
+            covBadge2: "கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக் பொருட்கள் விநியோகம்: தமிழ்நாடு முழுவதும்",
+            tagAll: "அனைத்து பிரிவுகளும்",
+            pubCatAllTitle: "அனைத்து சேவைகளும்",
+            pubCatAllDesc: "கணினி உதிரிபாகங்கள், CCTV, எலக்ட்ரானிக்ஸ், லேப்டாப் AMC, நெட்வொர்க்கிங் & மென்பொருள்.",
+            tagCat1: "தமிழ்நாடு முழுவதும் விநியோகம்",
+            pubCat1Title: "கணினி உதிரிபாகங்கள் & எலக்ட்ரானிக்ஸ்",
+            pubCat1Desc: "SSD, RAM, CCTV கேமரா, DVR, SMPS, கேபிள்கள் மற்றும் அனைத்து எலக்ட்ரானிக் உதிரிபாகங்களும்.",
+            tagCat2: "பாதுகாப்பு அமைப்புகள்",
+            pubCat2Title: "CCTV விற்பனை & சேவை",
+            pubCat2Desc: "HD/IP கேமரா பொருத்துதல், DVR/NVR அமைப்பு, மொபைல் பார்வை இணைப்பு & பழுது நீக்கம்.",
+            tagCat3: "திருவள்ளூர் & சென்னை",
+            pubCat3Title: "கணினி / லேப்டாப் சேவை & AMC",
+            pubCat3Desc: "Windows OS நிறுவுதல், வேக மேம்பாடு மற்றும் அலுவலக வருடாந்திர பராமரிப்பு (AMC).",
+            tagCat4: "இணைய இணைப்பு",
+            pubCat4Title: "நெட்வொர்க்கிங் & Wi-Fi அமைப்பு",
+            pubCat4Desc: "அலுவலக LAN கேபிள், ரூட்டர்/வைஃபை அமைப்பு மற்றும் இணையப் பழுது நீக்கம்.",
+            tagCat5: "அலுவலக சாதனங்கள்",
+            pubCat5Title: "பிரிண்டர் & ஸ்கேனர் சேவை",
+            pubCat5Desc: "Inkjet/Laser பிரிண்டர் பழுது நீக்கம், டிரைவர் அமைப்பு & கார்ட்ரிட்ஜ் சேவை.",
+            tagCat6: "பில்லிங் மென்பொருள்",
+            pubCat6Title: "GALAXY பில்லிங் மென்பொருள்",
+            pubCat6Desc: "கடைகள் மற்றும் அலுவலகங்களுக்கான தமிழ்/ஆங்கில பில்லிங் & சரக்கு மென்பொருள்.",
+            phPubSearch: "சேவை, CCTV அல்லது எலக்ட்ரானிக் பொருள் தேடுக...",
+            calcTitle: "லாபக் கணக்கீடு (Order Profit Calculator)",
+            lblBuyCost: "வாங்கும் விலை (Rs.)",
+            phBuyCost: "எ.கா: 1400",
+            lblSellPrice: "விற்பனை விலை (Rs.)",
+            phSellPrice: "எ.கா: 1850",
+            profitPrefix: "நிகர லாபம்: Rs. ",
+            formTitleAdd: "புதிய உதிரிபாகம் / CCTV / சர்வீஸ் பதிவு",
+            formTitleEdit: "விவரம் திருத்து",
+            lblSku: "குறியீடு (Item / Service Code)",
+            phSku: "எ.கா: SPR-101 / CCTV-01",
+            lblName: "பொருள் / சர்வீஸ் பெயர்",
+            phName: "எ.கா: 256GB NVMe SSD / 4-Ch CCTV",
+            lblCategory: "பிரிவு",
+            cat1: "கணினி உதிரிபாகங்கள் & எலக்ட்ரானிக்ஸ்",
+            cat2: "CCTV விற்பனை & சேவை",
+            cat3: "கணினி / லேப்டாப் சேவை & AMC",
+            cat4: "நெட்வொர்க்கிங் & Wi-Fi அமைப்பு",
+            cat5: "பிரிண்டர் & ஸ்கேனர் சேவை",
+            cat6: "GALAXY பில்லிங் மென்பொருள்",
+            lblSize: "விவரம் / வாரண்டி",
+            phSize: "எ.கா: Hikvision / 2 வருட வாரண்டி",
+            lblWeight: "விநியோக எல்லை",
+            phWeight: "எ.கா: தமிழ்நாடு முழுவதும் / சென்னை",
+            lblPrice: "வாடிக்கையாளர் விலை (Rs.)",
+            phPrice: "எ.கா: 1850",
+            lblStock: "எண்ணிக்கை (0 = ஆர்டர் அடிப்படையில்)",
+            phStock: "எ.கா: 1 (அல்லது 0)",
+            lblPhoto: "புகைப்படம் (விரும்பினால்)",
+            submitAdd: "பதிவைச் சேமி",
+            submitUpdate: "மாற்றங்களைச் சேமி",
+            cancelBtn: "ரத்து செய்",
+            searchTitle: "உதிரிபாகங்கள், CCTV & சர்வீஸ் பட்டியல் (நிர்வாகம்)",
+            phSearch: "பொருள் பெயர், CCTV அல்லது குறியீடு தேடுக...",
+            fltAll: "அனைத்து பிரிவுகளும்",
+            thPhoto: "படம்",
+            thCode: "குறியீடு",
+            thDesc: "பொருள் / சர்வீஸ் விவரம்",
+            thSizeWeight: "வாரண்டி / எல்லை",
+            thPrice: "விலை (Rs.)",
+            thStock: "நிலை",
+            thActions: "செயல்கள்",
+            inStock: "தயார்",
+            onOrder: "ஆர்டர்",
+            noItems: "பதிவுகள் எதுவும் இல்லை",
+            lblBillDate: "தேதி:",
+            lblBillNo: "பில் / கொட்டேஷன்:",
+            phCustName: "வாடிக்கையாளர் / அலுவலகப் பெயர்",
+            phCustPhone: "WhatsApp எண் (எ.கா: 9840012345)",
+            thBillCode: "குறியீடு",
+            thBillItem: "விவரம்",
+            thBillPrice: "விலை (Rs.)",
+            thBillQty: "எண்ணிக்கை",
+            thBillTotal: "மொத்தம் (Rs.)",
+            thBillDel: "நீக்கு",
+            billEmpty: 'மேலே உள்ள பட்டியலில் "+ Bill" அழுத்தி பொருள் அல்லது சர்வீஸைச் சேர்க்கவும்',
+            lblGrandTotal: "மொத்தத் தொகை:",
+            btnClearBill: "பில் காலி செய்",
+            btnWaBill: "WhatsApp கொட்டேஷன் / பில் அனுப்பு",
+            btnPrintBill: "சேமித்து PDF / Print எடு",
+            salesTitle: "விற்பனை & வாடிக்கையாளர் ஆர்டர் வரலாறு",
+            btnExportCsv: "Excel (CSV) பதிவிறக்கம்",
+            thSaleBill: "பில் / ஆர்டர் எண்",
+            thSaleCust: "வாடிக்கையாளர் & ஊர்",
+            thSaleItems: "பொருள் / சர்வீஸ் விவரம்",
+            thSaleAmt: "தொகை (Rs.)",
+            pinModalTitle: "நிர்வாகி சரிபார்ப்பு",
+            pinModalDesc: "உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும் (Default PIN: 1234):",
+            phPin: "PIN உள்ளிடவும்",
+            pinCancelBtn: "ரத்து செய்",
+            pinUnlockBtn: "உள்நுழைக",
+            bookModalTitle: "சேவை முன்பதிவு / உதிரிபாகம் ஆர்டர்",
+            lblPubCustName: "உங்கள் பெயர்",
+            phPubCustName: "எ.கா: ராஜேஷ்",
+            lblPubCustPhone: "தொலைபேசி / WhatsApp எண்",
+            phPubCustPhone: "எ.கா: 9840012345",
+            lblPubCustArea: "ஊர் / மாவட்டம் / முகவரி",
+            phPubCustArea: "எ.கா: பெருமாள்பட்டு / சென்னை / மதுரை",
+            bookCancelBtn: "ரத்து செய்",
+            bookConfirmBtn: "WhatsApp மூலம் ஆர்டர் செய்"
+        },
+        en: {
+            brandMainTitle: "GALAXY Public Home Services",
+            headerSubtitle: "| Computers Spares, CCTV & Electronic Accessories",
+            backHomeBtn: "← GALAXY Search Home",
+            pubHeroTitle: "GALAXY Computers Spares, CCTV & Home Services",
+            pubHeroSub: "Select from computer spares, CCTV systems, electronic accessories, PC/laptop/printer repair & AMC, or custom billing software.",
+            covBadge1: "On-Site Service: Perumalpattu, Thiruvallur Dist & Chennai",
+            covBadge2: "Computers Spares, CCTV & All Electronic Accessories Supply: All Over Tamil Nadu",
+            tagAll: "ALL CATEGORIES",
+            pubCatAllTitle: "All Services",
+            pubCatAllDesc: "Computers Spares, CCTV, Electronics, PC/Laptop AMC, Networking & Software.",
+            tagCat1: "ALL OVER TAMIL NADU",
+            pubCat1Title: "Computers Spares, CCTV & Electronics",
+            pubCat1Desc: "SSD, RAM, CCTV Camera, DVR, SMPS, Cables & All Electronic Accessories Supply Across Tamil Nadu.",
+            tagCat2: "SECURITY SYSTEMS",
+            pubCat2Title: "CCTV Sales & Service",
+            pubCat2Desc: "HD/IP Camera Installation, DVR/NVR Setup, Mobile View & Service.",
+            tagCat3: "THIRUVALLUR & CHENNAI",
+            pubCat3Title: "PC / Laptop Service & AMC",
+            pubCat3Desc: "Windows OS Setup, Speed Upgrade & Office Annual Maintenance (AMC).",
+            tagCat4: "CONNECTIVITY",
+            pubCat4Title: "Networking & Wi-Fi Setup",
+            pubCat4Desc: "Office LAN Cabling, Router/Repeater Configuration & Internet Troubleshooting.",
+            tagCat5: "OFFICE EQUIPMENT",
+            pubCat5Title: "Printer & Scanner Service",
+            pubCat5Desc: "Inkjet/Laser Printer Repair, Driver Setup & Cartridge Refill/Spares.",
+            tagCat6: "BILLING SOFTWARE",
+            pubCat6Title: "GALAXY Software Setup",
+            pubCat6Desc: "Bilingual Tamil/English billing & inventory software for local shops.",
+            phPubSearch: "Search service, CCTV or electronic item (e.g., CCTV, SSD, SMPS)...",
+            calcTitle: "Order Profit Margin Calculator",
+            lblBuyCost: "Purchase Cost (Rs.)",
+            phBuyCost: "e.g., 1400",
+            lblSellPrice: "Customer Price (Rs.)",
+            phSellPrice: "e.g., 1850",
+            profitPrefix: "Net Profit: Rs. ",
+            formTitleAdd: "Add Computers Spare / CCTV / Service",
+            formTitleEdit: "Edit Item / Service",
+            lblSku: "Item / Service Code",
+            phSku: "e.g., SPR-101 / CCTV-01",
+            lblName: "Item / Service Name",
+            phName: "e.g., 256GB NVMe SSD / 4-Ch CCTV Setup",
+            lblCategory: "Category",
+            cat1: "Computers Spares, CCTV & Electronics",
+            cat2: "CCTV Sales & Service",
+            cat3: "PC / Laptop Service & AMC",
+            cat4: "Networking & Wi-Fi Setup",
+            cat5: "Printer & Scanner Service",
+            cat6: "GALAXY Software Setup",
+            lblSize: "Brand / Warranty",
+            phSize: "e.g., Hikvision / 2 Years Warranty",
+            lblWeight: "Service / Delivery Coverage",
+            phWeight: "e.g., All Over Tamil Nadu / Chennai & Tiruvallur",
+            lblPrice: "Customer Price (Rs.)",
+            phPrice: "e.g., 1850",
+            lblStock: "Qty (0 = On-Demand Order)",
+            phStock: "e.g., 1 (or 0 for On Order)",
+            lblPhoto: "Product Photo (Optional)",
+            submitAdd: "Save Entry",
+            submitUpdate: "Update Entry",
+            cancelBtn: "Cancel",
+            searchTitle: "Computers Spares, CCTV & Services Catalog (Admin)",
+            phSearch: "Search spare part, CCTV or code...",
+            fltAll: "All Categories",
+            thPhoto: "Photo",
+            thCode: "Code",
+            thDesc: "Item / Service Details",
+            thSizeWeight: "Warranty / Coverage",
+            thPrice: "Price (Rs.)",
+            thStock: "Status",
+            thActions: "Actions",
+            inStock: "Ready",
+            onOrder: "On Order",
+            noItems: "No items or services found",
+            lblBillDate: "Date:",
+            lblBillNo: "Quote / Bill No:",
+            phCustName: "Customer / Office Name",
+            phCustPhone: "WhatsApp Number (e.g., 9840012345)",
+            thBillCode: "Code",
+            thBillItem: "Item / Service",
+            thBillPrice: "Price (Rs.)",
+            thBillQty: "Qty",
+            thBillTotal: "Total (Rs.)",
+            thBillDel: "Remove",
+            billEmpty: 'Click "+ Bill" on any item or service above to add to this quote/invoice',
+            lblGrandTotal: "Grand Total:",
+            btnClearBill: "Clear Bill",
+            btnWaBill: "Send WhatsApp Quote / Bill",
+            btnPrintBill: "Save & Print PDF",
+            salesTitle: "Sales & Public Bookings History",
+            btnExportCsv: "Download Excel (CSV)",
+            thSaleBill: "Bill / Order No",
+            thSaleCust: "Customer & Location",
+            thSaleItems: "Items / Services",
+            thSaleAmt: "Amount (Rs.)",
+            pinModalTitle: "Admin Verification",
+            pinModalDesc: "Enter your 4-digit Admin PIN (Default PIN: 1234):",
+            phPin: "Enter PIN",
+            pinCancelBtn: "Cancel",
+            pinUnlockBtn: "Unlock Admin Desk",
+            bookModalTitle: "Book Service / Order Spares",
+            lblPubCustName: "Your Name",
+            phPubCustName: "e.g., Rajesh",
+            lblPubCustPhone: "Phone / WhatsApp Number",
+            phPubCustPhone: "e.g., 9840012345",
+            lblPubCustArea: "City / District / Address",
+            phPubCustArea: "e.g., Perumalpattu / Chennai / Madurai",
+            bookCancelBtn: "Cancel",
+            bookConfirmBtn: "Confirm & Send on WhatsApp"
+        }
+    };
+
+    function calcProfit() {
+        const buy = Number(document.getElementById('buyCost').value || 0);
+        const sell = Number(document.getElementById('sellPriceCalc').value || 0);
+        const profit = sell - buy;
+        const t = translations[currentLang];
+        document.getElementById('profitResult').innerText = t.profitPrefix + profit;
+        if (sell > 0) document.getElementById('price').value = sell;
+    }
+
+    function previewImage(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxW = 240;
+                const scale = maxW / img.width;
+                canvas.width = maxW;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                uploadedBase64Image = canvas.toDataURL('image/jpeg', 0.8);
+                const prev = document.getElementById('imgPreview');
+                prev.src = uploadedBase64Image;
+                prev.style.display = 'block';
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('galaxyInvLang', lang);
+        document.getElementById('btnTa').classList.toggle('active', lang === 'ta');
+        document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+        const t = translations[lang];
+        const isEditing = document.getElementById('editId').value !== "";
+
+        document.getElementById('brandMainTitle').innerText = t.brandMainTitle;
+        document.getElementById('headerSubtitle').innerText = t.headerSubtitle;
+        document.getElementById('backHomeBtn').innerText = t.backHomeBtn;
+        document.getElementById('pubHeroTitle').innerText = t.pubHeroTitle;
+        document.getElementById('pubHeroSub').innerText = t.pubHeroSub;
+        document.getElementById('covBadge1').innerText = t.covBadge1;
+        document.getElementById('covBadge2').innerText = t.covBadge2;
+
+        document.getElementById('tagAll').innerText = t.tagAll;
+        document.getElementById('pubCatAllTitle').innerText = t.pubCatAllTitle;
+        document.getElementById('pubCatAllDesc').innerText = t.pubCatAllDesc;
+        document.getElementById('tagCat1').innerText = t.tagCat1;
+        document.getElementById('pubCat1Title').innerText = t.pubCat1Title;
+        document.getElementById('pubCat1Desc').innerText = t.pubCat1Desc;
+        document.getElementById('tagCat2').innerText = t.tagCat2;
+        document.getElementById('pubCat2Title').innerText = t.pubCat2Title;
+        document.getElementById('pubCat2Desc').innerText = t.pubCat2Desc;
+        document.getElementById('tagCat3').innerText = t.tagCat3;
+        document.getElementById('pubCat3Title').innerText = t.pubCat3Title;
+        document.getElementById('pubCat3Desc').innerText = t.pubCat3Desc;
+        document.getElementById('tagCat4').innerText = t.tagCat4;
+        document.getElementById('pubCat4Title').innerText = t.pubCat4Title;
+        document.getElementById('pubCat4Desc').innerText = t.pubCat4Desc;
+        document.getElementById('tagCat5').innerText = t.tagCat5;
+        document.getElementById('pubCat5Title').innerText = t.pubCat5Title;
+        document.getElementById('pubCat5Desc').innerText = t.pubCat5Desc;
+        document.getElementById('tagCat6').innerText = t.tagCat6;
+        document.getElementById('pubCat6Title').innerText = t.pubCat6Title;
+        document.getElementById('pubCat6Desc').innerText = t.pubCat6Desc;
+        document.getElementById('publicSearchInput').placeholder = t.phPubSearch;
+
+        document.getElementById('calcTitle').innerText = t.calcTitle;
+        document.getElementById('lblBuyCost').innerText = t.lblBuyCost;
+        document.getElementById('buyCost').placeholder = t.phBuyCost;
+        document.getElementById('lblSellPrice').innerText = t.lblSellPrice;
+        document.getElementById('sellPriceCalc').placeholder = t.phSellPrice;
+        calcProfit();
+
+        document.getElementById('formTitle').innerText = isEditing ? t.formTitleEdit : t.formTitleAdd;
+        document.getElementById('lblSku').innerText = t.lblSku;
+        document.getElementById('sku').placeholder = t.phSku;
+        document.getElementById('lblName').innerText = t.lblName;
+        document.getElementById('name').placeholder = t.phName;
+        document.getElementById('lblCategory').innerText = t.lblCategory;
+        document.getElementById('optCat1').innerText = t.cat1;
+        document.getElementById('optCat2').innerText = t.cat2;
+        document.getElementById('optCat3').innerText = t.cat3;
+        document.getElementById('optCat4').innerText = t.cat4;
+        document.getElementById('optCat5').innerText = t.cat5;
+        document.getElementById('optCat6').innerText = t.cat6;
+        document.getElementById('lblSize').innerText = t.lblSize;
+        document.getElementById('size').placeholder = t.phSize;
+        document.getElementById('lblWeight').innerText = t.lblWeight;
+        document.getElementById('weight').placeholder = t.phWeight;
+        document.getElementById('lblPrice').innerText = t.lblPrice;
+        document.getElementById('price').placeholder = t.phPrice;
+        document.getElementById('lblStock').innerText = t.lblStock;
+        document.getElementById('stock').placeholder = t.phStock;
+        document.getElementById('lblPhoto').innerText = t.lblPhoto;
+        document.getElementById('submitBtn').innerText = isEditing ? t.submitUpdate : t.submitAdd;
+        document.getElementById('cancelEditBtn').innerText = t.cancelBtn;
+
+        document.getElementById('searchTitle').innerText = t.searchTitle;
+        document.getElementById('searchInput').placeholder = t.phSearch;
+        document.getElementById('fltAll').innerText = t.fltAll;
+        document.getElementById('fltCat1').innerText = t.cat1;
+        document.getElementById('fltCat2').innerText = t.cat2;
+        document.getElementById('fltCat3').innerText = t.cat3;
+        document.getElementById('fltCat4').innerText = t.cat4;
+        document.getElementById('fltCat5').innerText = t.cat5;
+        document.getElementById('fltCat6').innerText = t.cat6;
+
+        document.getElementById('thPhoto').innerText = t.thPhoto;
+        document.getElementById('thCode').innerText = t.thCode;
+        document.getElementById('thDesc').innerText = t.thDesc;
+        document.getElementById('thSizeWeight').innerText = t.thSizeWeight;
+        document.getElementById('thPrice').innerText = t.thPrice;
+        document.getElementById('thStock').innerText = t.thStock;
+        document.getElementById('thActions').innerText = t.thActions;
+
+        document.getElementById('lblBillDate').innerText = t.lblBillDate;
+        document.getElementById('lblBillNo').innerText = t.lblBillNo;
+        document.getElementById('custName').placeholder = t.phCustName;
+        document.getElementById('custPhone').placeholder = t.phCustPhone;
+        document.getElementById('thBillCode').innerText = t.thBillCode;
+        document.getElementById('thBillItem').innerText = t.thBillItem;
+        document.getElementById('thBillPrice').innerText = t.thBillPrice;
+        document.getElementById('thBillQty').innerText = t.thBillQty;
+        document.getElementById('thBillTotal').innerText = t.thBillTotal;
+        document.getElementById('thBillDel').innerText = t.thBillDel;
+        document.getElementById('lblGrandTotal').innerText = t.lblGrandTotal;
+        document.getElementById('btnClearBill').innerText = t.btnClearBill;
+        document.getElementById('btnWaBill').innerText = t.btnWaBill;
+        document.getElementById('btnPrintBill').innerText = t.btnPrintBill;
+
+        document.getElementById('salesTitle').innerText = t.salesTitle;
+        document.getElementById('btnExportCsv').innerText = t.btnExportCsv;
+        document.getElementById('thSaleBill').innerText = t.thSaleBill;
+        document.getElementById('thSaleCust').innerText = t.thSaleCust;
+        document.getElementById('thSaleItems').innerText = t.thSaleItems;
+        document.getElementById('thSaleAmt').innerText = t.thSaleAmt;
+
+        document.getElementById('pinModalTitle').innerText = t.pinModalTitle;
+        document.getElementById('pinModalDesc').innerText = t.pinModalDesc;
+        document.getElementById('adminPinInput').placeholder = t.phPin;
+        document.getElementById('pinCancelBtn').innerText = t.pinCancelBtn;
+        document.getElementById('pinUnlockBtn').innerText = t.pinUnlockBtn;
+
+        document.getElementById('bookModalTitle').innerText = t.bookModalTitle;
+        document.getElementById('lblPubCustName').innerText = t.lblPubCustName;
+        document.getElementById('pubCustName').placeholder = t.phPubCustName;
+        document.getElementById('lblPubCustPhone').innerText = t.lblPubCustPhone;
+        document.getElementById('pubCustPhone').placeholder = t.phPubCustPhone;
+        document.getElementById('lblPubCustArea').innerText = t.lblPubCustArea;
+        document.getElementById('pubCustArea').placeholder = t.phPubCustArea;
+        document.getElementById('bookCancelBtn').innerText = t.bookCancelBtn;
+        document.getElementById('bookConfirmBtn').innerText = t.bookConfirmBtn;
+
+        applyRoleView();
+        renderInventoryTable();
+        renderBill();
+        renderSalesTable();
+    }
+
+    function generateNewBillNo() {
+        document.getElementById('billDate').innerText = new Date().toLocaleDateString('en-GB');
+        document.getElementById('billNo').innerText = 'GLX-' + Math.floor(1000 + Math.random() * 9000);
+    }
+    generateNewBillNo();
+
+    async function loadInventory() {
+        const q = document.getElementById('searchInput').value;
+        const category = document.getElementById('filterCategory').value;
+        try {
+            const res = await fetch(`/api/inventory?q=${encodeURIComponent(q)}&category=${encodeURIComponent(category)}`);
+            allItems = await res.json();
+        } catch (e) {
+            allItems = [];
+        }
+        renderPublicServices();
+        renderInventoryTable();
+    }
+
+    function renderInventoryTable() {
+        const t = translations[currentLang];
+        const tbody = document.getElementById('inventoryTable');
+        tbody.innerHTML = '';
+
+        const listToShow = allItems.length > 0 ? allItems : defaultCatalogItems;
+
+        if (listToShow.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">${t.noItems}</td></tr>`;
+            return;
+        }
+
+        listToShow.forEach(item => {
+            const disp = getItemDisplay(item);
+            const stockBadge = item.stock > 0
+                ? `<span class="badge in-stock">${item.stock} ${t.inStock}</span>`
+                : `<span class="badge on-order">${t.onOrder}</span>`;
+            const imgTag = item.image
+                ? `<img src="${item.image}" class="item-thumb" alt="item">`
+                : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;color:#0d9488;font-weight:bold;font-size:11px;">SPR</div>`;
+
+            const isDefault = allItems.length === 0;
+            const actionBtns = isDefault
+                ? `<button class="btn-sm btn-bill" onclick="addToBill(${item.id})">+ Bill</button>`
+                : `<button class="btn-sm btn-bill" onclick="addToBill(${item.id})">+ Bill</button>
+                   <button class="btn-sm btn-edit" onclick="editItem(${item.id})">Edit</button>
+                   <button class="btn-sm btn-del" onclick="deleteItem(${item.id})">Del</button>`;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${imgTag}</td>
+                    <td><strong>${item.sku}</strong></td>
+                    <td>${disp.name}<br><small style="color:#666;">${disp.catDisplay}</small></td>
+                    <td>${disp.size} | ${disp.weight}</td>
+                    <td>Rs. ${item.price}</td>
+                    <td>${stockBadge}</td>
+                    <td>${actionBtns}</td>
+                </tr>
+            `;
+        });
+    }
+
+    document.getElementById('stockForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editId').value;
+        const payload = {
+            sku: document.getElementById('sku').value,
+            name: document.getElementById('name').value,
+            category: document.getElementById('category').value,
+            size: document.getElementById('size').value,
+            weight: document.getElementById('weight').value,
+            price: document.getElementById('price').value,
+            stock: document.getElementById('stock').value,
+            image: uploadedBase64Image
+        };
+
+        const url = editId ? `/api/inventory/${editId}` : '/api/inventory';
+        const method = editId ? 'PUT' : 'POST';
+
+        const res = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.success) {
+            resetForm();
+            loadInventory();
+        }
+    });
+
+    function editItem(id) {
+        const item = allItems.find(i => i.id === id);
+        if (!item) return;
+        const t = translations[currentLang];
+        document.getElementById('editId').value = item.id;
+        document.getElementById('sku').value = item.sku;
+        document.getElementById('name').value = item.name;
+        document.getElementById('category').value = item.category;
+        document.getElementById('size').value = item.size;
+        document.getElementById('weight').value = item.weight;
+        document.getElementById('price').value = item.price;
+        document.getElementById('stock').value = item.stock;
+        uploadedBase64Image = item.image || "";
+        if (uploadedBase64Image) {
+            const prev = document.getElementById('imgPreview');
+            prev.src = uploadedBase64Image;
+            prev.style.display = 'block';
+        }
+
+        document.getElementById('formTitle').innerText = t.formTitleEdit;
+        document.getElementById('submitBtn').innerText = t.submitUpdate;
+        document.getElementById('cancelEditBtn').style.display = 'block';
+    }
+
+    function resetForm() {
+        const t = translations[currentLang];
+        document.getElementById('stockForm').reset();
+        document.getElementById('editId').value = '';
+        uploadedBase64Image = "";
+        document.getElementById('imgPreview').style.display = 'none';
+        document.getElementById('formTitle').innerText = t.formTitleAdd;
+        document.getElementById('submitBtn').innerText = t.submitAdd;
+        document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    async function deleteItem(id) {
+        if (!confirm(currentLang === 'ta' ? 'இந்தப் பதிவை நீக்கவா?' : 'Delete this entry?')) return;
+        await fetch(`/api/inventory/${id}`, { method: 'DELETE' });
+        loadInventory();
+    }
+
+    function addToBill(id) {
+        const activeList = allItems.length > 0 ? allItems : defaultCatalogItems;
+        const item = activeList.find(i => i.id === id);
+        if (!item) return;
+        const disp = getItemDisplay(item);
+        const existing = billCart.find(b => b.id === id);
+        if (existing) existing.qty++;
+        else billCart.push({ id: allItems.length > 0 ? item.id : 0, sku: item.sku, name: disp.name, price: item.price, qty: 1 });
+        renderBill();
+    }
+
+    function renderBill() {
+        const t = translations[currentLang];
+        const tbody = document.getElementById('billTable');
+        tbody.innerHTML = '';
+        let total = 0;
+
+        if (billCart.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#888;">${t.billEmpty}</td></tr>`;
+            document.getElementById('grandTotal').innerText = '0';
+            return;
+        }
+
+        billCart.forEach((b, idx) => {
+            const sub = b.price * b.qty;
+            total += sub;
+            tbody.innerHTML += `
+                <tr>
+                    <td>${b.sku}</td>
+                    <td>${b.name}</td>
+                    <td>Rs. ${b.price}</td>
+                    <td>${b.qty}</td>
+                    <td>Rs. ${sub}</td>
+                    <td class="no-print"><button class="btn-sm btn-del" onclick="removeBillItem(${idx})">X</button></td>
+                </tr>
+            `;
+        });
+        document.getElementById('grandTotal').innerText = total;
+    }
+
+    function removeBillItem(idx) {
+        billCart.splice(idx, 1);
+        renderBill();
+    }
+
+    function clearBill() {
+        billCart = [];
+        document.getElementById('custName').value = '';
+        document.getElementById('custPhone').value = '';
+        generateNewBillNo();
+        renderBill();
+    }
+
+    function sendWhatsAppBill() {
+        if (billCart.length === 0) return alert(currentLang === 'ta' ? 'பில்லில் பொருட்கள் எதுவும் இல்லை!' : 'No items in the bill!');
+        let phone = document.getElementById('custPhone').value.replace(/\D/g, '');
+        if (phone.length === 10) phone = '91' + phone;
+        const cust = document.getElementById('custName').value || 'Customer';
+        const billNo = document.getElementById('billNo').innerText;
+        const total = document.getElementById('grandTotal').innerText;
+
+        const itemsText = billCart.map(b => `• ${b.name} (${b.sku}) x ${b.qty} = Rs. ${b.price * b.qty}`).join('\n');
+        const mapRoute = "https://www.google.com/maps/dir/?api=1&destination=Perumalpattu,Thiruvallur";
+
+        const msg = `*GALAXY COMPUTERS SPARES, CCTV & IT SOLUTIONS*\n` +
+                    `Quotation / Bill No: ${billNo}\n` +
+                    `Hello ${cust},\n\n` +
+                    `${itemsText}\n\n` +
+                    `*Total Amount: Rs. ${total}*\n\n` +
+                    `Service: Perumalpattu, Thiruvallur Dist & Chennai | Spares, CCTV & All Electronic Accessories Supply: All Over Tamil Nadu\n` +
+                    `Office Location Map: ${mapRoute}`;
+
+        const waUrl = phone
+            ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank');
+    }
+
+    async function finalizeAndPrintBill() {
+        if (billCart.length === 0) return alert(currentLang === 'ta' ? 'பில்லில் பொருட்கள் எதுவும் இல்லை!' : 'No items in the bill!');
+        const payload = {
+            billNo: document.getElementById('billNo').innerText,
+            custName: document.getElementById('custName').value,
+            custPhone: document.getElementById('custPhone').value,
+            items: billCart,
+            grandTotal: document.getElementById('grandTotal').innerText
+        };
+        await fetch('/api/inventory/bill', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        window.print();
+        clearBill();
+        loadInventory();
+        loadSales();
+    }
+
+    async function loadSales() {
+        try {
+            const res = await fetch('/api/sales');
+            allSales = await res.json();
+        } catch (e) {
+            allSales = [];
+        }
+        renderSalesTable();
+    }
+
+    function renderSalesTable() {
+        const tbody = document.getElementById('salesTable');
+        tbody.innerHTML = '';
+        let totalRev = 0;
+
+        allSales.forEach(s => {
+            totalRev += Number(s.grandTotal || 0);
+            const itemSummary = (s.items || []).map(i => `${i.name} (${i.qty})`).join(', ');
+            const isPending = String(s.custName || '').includes('[PUBLIC BOOKING]');
+            const rowStyle = isPending ? 'style="background:#fffbeb;"' : '';
+
+            tbody.innerHTML += `
+                <tr ${rowStyle}>
+                    <td><strong>${s.billNo}</strong><br><small style="color:#666;">${s.date} ${s.time || ''}</small></td>
+                    <td>${s.custName}<br><small style="color:#666;">${s.custPhone}</small></td>
+                    <td>${itemSummary}</td>
+                    <td><strong>Rs. ${s.grandTotal}</strong></td>
+                </tr>
+            `;
+        });
+
+        document.getElementById('statTotalBills').innerText =
+            currentLang === 'ta' ? `மொத்த பதிவுகள்: ${allSales.length}` : `Total Records: ${allSales.length}`;
+        document.getElementById('statTotalRevenue').innerText =
+            currentLang === 'ta' ? `மொத்த மதிப்பு: Rs. ${totalRev}` : `Total Value: Rs. ${totalRev}`;
+    }
+
+    function exportSalesCSV() {
+        if (allSales.length === 0) return alert(currentLang === 'ta' ? 'பதிவுகள் எதுவும் இல்லை!' : 'No records found!');
+        let csv = "Bill/Order No,Date,Customer & Location,Phone,Items/Services,Grand Total\n";
+        allSales.forEach(s => {
+            const itemsStr = (s.items || []).map(i => `${i.name} x${i.qty}`).join(' | ');
+            csv += `"${s.billNo}","${s.date}","${s.custName}","${s.custPhone}","${itemsStr}","${s.grandTotal}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `GALAXY_Services_Sales_${new Date().toISOString().slice(0,10)}.csv`;
+        link.click();
+    }
+
+    setLanguage(currentLang);
+    loadInventory();
+    loadSales();
+</script>
+</body>
+</html>
