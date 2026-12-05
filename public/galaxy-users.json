@@ -1,0 +1,11 @@
+[
+  {
+    "id": "b0ff8c7e-cf8c-4174-b82c-171502155d1f",
+    "email": "test@galaxy.local",
+    "password": {
+      "salt": "ac284afdb49128ab5a3da23394aebe71",
+      "hash": "bc2686f6c6245e427a0e2abb4db92d8e3ea77ffe22edc54f3065010da68e6810a08c4dcec9c0236795e48cd2696e023a9df09b0fa19398eeae17e0da0784547c"
+    },
+    "createdAt": "2026-11-27T08:59:49.865Z"
+  }
+]
