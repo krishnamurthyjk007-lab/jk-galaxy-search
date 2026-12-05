@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy"
+content="
+default-src 'self';
+script-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline';
+img-src 'self' data:;
+connect-src 'self';
+object-src 'none';
+base-uri 'self';
+form-action 'self';
+">
+<title>GALAXY Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 20% 20%, #263c85, transparent 40%),
+        radial-gradient(circle at 80% 80%, #54247c, transparent 40%),
+        linear-gradient(135deg, #050b25, #101b48, #080d2b);
+}
+
+.login-box {
+    width: 90%;
+    max-width: 420px;
+    padding: 40px 32px;
+    border: 1px solid #6552a8;
+    border-radius: 22px;
+    background: rgba(12, 19, 55, 0.92);
+    box-shadow: 0 0 35px rgba(100, 80, 255, 0.3);
+    text-align: center;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #e2caff;
+    text-shadow: 0 0 18px #a56bff;
+}
+
+.subtitle {
+    color: #b9b5dc;
+    margin: 10px 0 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    color: #d9caff;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #6552a8;
+    border-radius: 10px;
+    outline: none;
+    color: white;
+    background: #111b40;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #a879ff;
+    box-shadow: 0 0 10px #7950c9;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #6748e8, #2868f5);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    box-shadow: 0 0 20px #8060ff;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 25px;
+    color: #cbb7ff;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    color: white;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #9999c5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+   <div class="logo">✦ GALAXY ✦</div>
+
+    <div class="subtitle">
+        Welcome to Your Digital Universe
+    </div>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label>Email / User ID</label>
+            <input
+                type="text"
+                id="userId"
+                placeholder="Enter your Email or User ID"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your Password"
+                required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            LOGIN
+        </button>
+
+    </form>
+
+    <a href="http://localhost:3001/" class="back-home">
+        ← Back to GALAXY Home
+    </a>
+
+    <div class="footer">
+        Explore Your Digital Universe
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("userId").value.trim();
+    const password = document.getElementById("password").value;
+    const loginButton = document.querySelector(".login-btn");
+
+    loginButton.disabled = true;
+    loginButton.textContent = "LOGGING IN...";
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            alert(data.error || "Login failed. Please try again.");
+            return;
+        }
+
+        alert("Welcome to GALAXY!");
+
+        window.location.href = "/";
+
+    } catch (error) {
+        alert("GALAXY Server connection failed. Please try again.");
+        console.error("Login Error:", error);
+
+    } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "LOGIN";
+    }
+});
+</script>
+
+</body>
+</html>

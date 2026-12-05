@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    
+    <meta http-equiv="Content-Security-Policy"
+    content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: https:;
+    object-src 'none';
+    base-uri 'self';
+    ">
+    
+    <title>GALAXY Browser</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080d2b;
+    color: white;
+    overflow: hidden;
+}
+
+.toolbar {
+    height: 132px;
+    background: linear-gradient(135deg, #171044, #080d2b);
+    border-bottom: 1px solid #51418c;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+/* GALAXY PROFESSIONAL TAB DESIGN */
+
+.tabs {
+    height: 43px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #080d2b, #171044, #080d2b);
+    padding: 5px 14px;
+    gap: 9px;
+    overflow-x: auto;
+}
+
+.tab {
+    position: relative;
+    min-width: 145px;
+    max-width: 215px;
+    height: 35px;
+    padding: 0 10px;
+    background: linear-gradient(135deg, #21194d, #30205e);
+    border: 1px solid #51418c;
+    border-bottom: none;
+    border-radius: 11px 11px 3px 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.25s, border 0.25s;
+}
+
+.tab:hover {
+    background: linear-gradient(135deg, #392574, #51318a);
+    border-color: #a77aff;
+}
+
+.tab.active {
+    background: linear-gradient(135deg, #5635a5, #30205e);
+    border: 1px solid #bd9aff;
+    border-bottom: 2px solid #e2caff;
+    box-shadow: 0 -2px 12px rgba(160, 100, 255, 0.35);
+}
+
+.tab-title {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    color: #f3eaff;
+    font-weight: 600;
+}
+
+.close-tab {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.close-tab:hover {
+    background: #a52b75;
+}
+
+.new-tab {
+    width: 34px;
+    height: 32px;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(135deg, #7139d8, #392574);
+    border: 1px solid #a77aff;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(160, 100, 255, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.new-tab:hover {
+    background: #7139d8;
+    transform: scale(1.08);
+    box-shadow: 0 0 14px rgba(180, 130, 255, 0.55);
+}
+
+.navigation {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 15px;
+}
+
+.nav-button {
+    width: 38px;
+    height: 36px;
+    border: 1px solid #51418c;
+    border-radius: 9px;
+    background: #21194d;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.nav-button:hover {
+    background: #7139d8;
+    border-color: #bd9aff;
+}
+
+.brand {
+    color: #d7b5ff;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-right: 8px;
+}
+
+/* GALAXY TAB LOADING & FAVICON */
+
+.tab-spinner {
+    display: inline-block;
+    color: #d7b5ff;
+    font-size: 16px;
+    margin-right: 5px;
+    animation: galaxySpin 0.8s linear infinite;
+}
+
+@keyframes galaxySpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.tab-favicon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* GALAXY BOOKMARKS BAR (IMPROVED SPACING) */
+
+.bookmarks {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 15px;
+    overflow-x: auto;
+    background: #100d35;
+    border-top: 1px solid #51418c;
+}
+
+.bookmark-entry {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 4px;
+    background: #1b1442;
+    padding: 2px 4px;
+    border-radius: 8px;
+    border: 1px solid #3c2f70;
+}
+
+.bookmark-item {
+    max-width: 185px;
+    height: 25px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #f3eaff;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.2s;
+}
+
+.bookmark-item:hover {
+    background: #5635a5;
+}
+
+.bookmark-rename,
+.bookmark-delete {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 5px;
+    background: #2b2059;
+    color: #d7b5ff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.bookmark-rename {
+    font-size: 13px;
+}
+
+.bookmark-rename:hover {
+    background: #6c42c7;
+    color: white;
+}
+
+.bookmark-delete {
+    font-size: 16px;
+}
+
+.bookmark-delete:hover {
+    background: #a52b75;
+    color: white;
+}
+
+/* GALAXY ADDRESS BAR & SUGGESTIONS */
+
+.address-wrap {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.address {
+    width: 100%;
+    height: 38px;
+    border: 1px solid #6551a5;
+    border-radius: 20px;
+    background: white;
+    color: #171044;
+    padding: 0 18px;
+    outline: none;
+    font-size: 14px;
+}
+
+.address:focus {
+    border: 2px solid #bd9aff;
+    box-shadow: 0 0 10px rgba(189, 154, 255, 0.4);
+}
+
+.address-suggestions {
+    position: absolute;
+    top: 43px;
+    left: 0;
+    right: 0;
+    background: white;
+    color: #171044;
+    border: 1px solid #8c6bd1;
+    border-radius: 10px;
+    z-index: 99999;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.address-suggestion {
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.address-suggestion:hover {
+    background: #eee5ff;
+}
+
+/* DOWNLOAD TOAST NOTIFICATION */
+
+.download-toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: linear-gradient(135deg, #392574, #171044);
+    border: 1px solid #bd9aff;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    z-index: 999999;
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="toolbar">
+
+    <div class="tabs" id="tabs">
+        <span class="brand">GALAXY</span>
+        <button class="new-tab" onclick="newTab()">+</button>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" title="Back" onclick="window.galaxy.goBack()">‹</button>
+        <button class="nav-button" title="Forward" onclick="window.galaxy.goForward()">›</button>
+        <button class="nav-button" title="Reload" onclick="window.galaxy.refresh()">⟳</button>
+        <button class="nav-button" title="Home" onclick="window.galaxy.goHome()">⌂</button>
+        <button class="nav-button" title="History (Ctrl+H)" onclick="window.galaxy.openHistory()">◷</button>
+
+        <div class="address-wrap">
+            <input
+                class="address"
+                id="address"
+                type="text"
+                placeholder="Search or enter website address"
+                autocomplete="off"
+            >
+            <div id="addressSuggestions"
+                 class="address-suggestions"
+                 style="display:none;">
+            </div>
+        </div>
+        
+        <button class="nav-button" title="Bookmark this page" onclick="addBookmark()">★</button>
+        <button class="nav-button" title="Go" onclick="navigate()">➜</button>
+    </div>
+
+    <div class="bookmarks" id="bookmarks"></div>
+
+</div>
+
+<div class="download-toast" id="downloadToast"></div>
+
+<script>
+let currentTabs = [];
+let activeId = null;
+let addressFocused = false;
+
+// GALAXY ADDRESS BAR AUTO SUGGESTIONS
+
+const addressInput = document.getElementById("address");
+const addressSuggestions = document.getElementById("addressSuggestions");
+
+const galaxyAddressSuggestions = [
+    "Artificial Intelligence",
+    "Artificial Intelligence News",
+    "Artificial Intelligence Tools",
+    "AI Technology",
+    "AI Software",
+    "AI Chatbots",
+    "Technology News",
+    "Galaxy Search Engine",
+    "Galaxy Browser",
+    "Google",
+    "YouTube",
+    "Gmail",
+    "Facebook",
+    "Instagram",
+    "WhatsApp Web",
+    "NASA",
+    "ISRO",
+    "India News",
+    "World News",
+    "Weather Today"
+];
+
+addressInput.addEventListener("input", function() {
+    const text = this.value.toLowerCase().trim();
+    addressSuggestions.innerHTML = "";
+
+    if (text.length < 2) {
+        addressSuggestions.style.display = "none";
+        return;
+    }
+
+    const matches = galaxyAddressSuggestions.filter(item =>
+        item.toLowerCase().includes(text)
+    );
+
+    matches.slice(0, 8).forEach(item => {
+        const div = document.createElement("div");
+        div.className = "address-suggestion";
+        div.textContent = item;
+
+        div.addEventListener("mousedown", function(e) {
+            e.preventDefault();
+            addressInput.value = item;
+            addressSuggestions.style.display = "none";
+            navigate();
+        });
+
+        addressSuggestions.appendChild(div);
+    });
+
+    addressSuggestions.style.display = matches.length ? "block" : "none";
+});
+
+// Hide suggestions when clicking outside or pressing Escape
+document.addEventListener("mousedown", function(e) {
+    if (!document.querySelector(".address-wrap").contains(e.target)) {
+        addressSuggestions.style.display = "none";
+    }
+});
+
+document.addEventListener("keydown", function(e) {
+    // Ctrl + L -> Focus Address Bar
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
+        e.preventDefault();
+        addressInput.focus();
+        addressInput.select();
+    }
+    // Escape -> Close Suggestions
+    if (e.key === "Escape") {
+        addressSuggestions.style.display = "none";
+    }
+});
+
+addressInput.addEventListener("click", function() {
+    addressFocused = true;
+    this.select();
+});
+
+addressInput.addEventListener("focus", function() {
+    addressFocused = true;
+    this.select();
+});
+
+addressInput.addEventListener("blur", function() {
+    addressFocused = false;
+    addressSuggestions.style.display = "none";
+});
+
+// GALAXY SERVER BOOKMARK SYSTEM
+
+let galaxyBookmarks = [];
+
+async function loadGalaxyBookmarks() {
+    try {
+        const result = await window.galaxy.loadBookmarks();
+
+        if (result && result.success) {
+            galaxyBookmarks = result.bookmarks || [];
+            renderBookmarks();
+        }
+    } catch (error) {
+        console.error("GALAXY Bookmark Load Error:", error);
+    }
+}
+
+async function addBookmark() {
+    const active = currentTabs.find(function(tab) {
+        return tab.id === activeId;
+    });
+
+    if (!active || !active.url) {
+        alert("No website to bookmark!");
+        return;
+    }
+
+    const exists = galaxyBookmarks.some(function(bookmark) {
+        return bookmark.url === active.url;
+    });
+
+    if (exists) {
+        alert("Already bookmarked!");
+        return;
+    }
+
+    try {
+        const result = await window.galaxy.addBookmark({
+            title: active.title || active.url,
+            url: active.url,
+            favicon: active.favicon || ""
+        });
+
+        if (!result || !result.success) {
+            throw new Error((result && result.error) || "Please login first to bookmark.");
+        }
+
+        galaxyBookmarks.push(result.bookmark);
+        renderBookmarks();
+
+        alert("Website Bookmarked Successfully!");
+
+    } catch (error) {
+        alert(error.message || "Unable to save bookmark.");
+    }
+}
+
+function renderBookmarks() {
+    const container = document.getElementById("bookmarks");
+    container.innerHTML = "";
+
+    galaxyBookmarks.forEach(function(bookmark) {
+        const item = document.createElement("div");
+        item.className = "bookmark-entry";
+
+        const button = document.createElement("button");
+        button.className = "bookmark-item";
+        button.style.display = "flex";
+        button.style.alignItems = "center";
+        button.style.gap = "6px";
+
+        if (bookmark.favicon) {
+            const icon = document.createElement("img");
+            icon.src = bookmark.favicon;
+            icon.style.width = "15px";
+            icon.style.height = "15px";
+            icon.style.objectFit = "contain";
+
+            icon.onerror = function() {
+                this.style.display = "none";
+            };
+
+            button.appendChild(icon);
+        } else {
+            const star = document.createElement("span");
+            star.textContent = "⭐";
+            button.appendChild(star);
+        }
+
+        const name = document.createElement("span");
+        name.textContent = bookmark.title;
+        name.style.overflow = "hidden";
+        name.style.textOverflow = "ellipsis";
+        button.appendChild(name);
+
+        button.onclick = function() {
+            window.galaxy.navigate(bookmark.url);
+        };
+
+        // RENAME BUTTON
+        const rename = document.createElement("button");
+        rename.className = "bookmark-rename";
+        rename.type = "button";
+        rename.textContent = "✎";
+        rename.title = "Rename Bookmark";
+
+        rename.onclick = function() {
+            const overlay = document.createElement("div");
+
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 132px;
+                background: rgba(8, 13, 43, 0.92);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 99999;
+            `;
+
+            const box = document.createElement("div");
+
+            box.style.cssText = `
+                background: #21194d;
+                padding: 10px 14px;
+                border: 1px solid #bd9aff;
+                border-radius: 10px;
+                width: 240px;
+                color: white;
+                text-align: center;
+                font-size: 12px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            `;
+
+            const heading = document.createElement("div");
+            heading.textContent = "Rename Bookmark";
+            heading.style.fontWeight = "bold";
+            heading.style.marginBottom = "6px";
+
+            const input = document.createElement("input");
+            input.value = bookmark.title;
+
+            input.style.cssText = `
+                width: 100%;
+                padding: 6px 8px;
+                margin-bottom: 8px;
+                border-radius: 6px;
+                border: 1px solid #bd9aff;
+                font-size: 12px;
+                outline: none;
+            `;
+
+            const save = document.createElement("button");
+            save.textContent = "Save";
+            save.style.cssText = `
+                background: #7139d8;
+                color: white;
+                border: none;
+                padding: 5px 12px;
+                border-radius: 6px;
+                cursor: pointer;
+            `;
+
+            save.onclick = async function() {
+                const newName = input.value.trim();
+
+                if (!newName) {
+                    alert("Please enter a bookmark name.");
+                    return;
+                }
+
+                try {
+                    const result = await window.galaxy.renameBookmark(
+                        bookmark.id,
+                        newName
+                    );
+
+                    if (!result || !result.success) {
+                        throw new Error((result && result.error) || "Rename failed.");
+                    }
+
+                    bookmark.title = result.bookmark.title;
+                    overlay.remove();
+                    renderBookmarks();
+
+                } catch (error) {
+                    alert(error.message || "Unable to rename bookmark.");
+                }
+            };
+
+            const cancel = document.createElement("button");
+            cancel.textContent = "Cancel";
+            cancel.style.cssText = `
+                background: #30205e;
+                color: white;
+                border: 1px solid #51418c;
+                padding: 5px 12px;
+                border-radius: 6px;
+                cursor: pointer;
+                margin-left: 8px;
+            `;
+
+            cancel.onclick = function() {
+                overlay.remove();
+            };
+
+            box.appendChild(heading);
+            box.appendChild(input);
+            box.appendChild(save);
+            box.appendChild(cancel);
+
+            overlay.appendChild(box);
+            document.body.appendChild(overlay);
+
+            input.focus();
+            input.select();
+        };
+
+        // DELETE BUTTON
+        const remove = document.createElement("button");
+        remove.className = "bookmark-delete";
+        remove.textContent = "×";
+        remove.title = "Remove Bookmark";
+
+        remove.onclick = async function() {
+            if (!confirm("Remove this Bookmark?")) {
+                return;
+            }
+
+            try {
+                const result = await window.galaxy.deleteBookmark(
+                    bookmark.id
+                );
+
+                if (!result || !result.success) {
+                    throw new Error((result && result.error) || "Delete failed.");
+                }
+
+                galaxyBookmarks = galaxyBookmarks.filter(
+                    function(item) {
+                        return item.id !== bookmark.id;
+                    }
+                );
+
+                renderBookmarks();
+
+            } catch (error) {
+                alert(error.message || "Unable to delete bookmark.");
+            }
+        };
+
+        item.appendChild(button);
+        item.appendChild(rename);
+        item.appendChild(remove);
+
+        container.appendChild(item);
+    });
+}
+
+function newTab() {
+    if (window.galaxy && window.galaxy.newTab) {
+        window.galaxy.newTab("http://localhost:3001");
+    } else {
+        alert("GALAXY Tab system is not ready!");
+    }
+}
+
+function navigate() {
+    const address = document.getElementById("address");
+    addressSuggestions.style.display = "none";
+    address.select();
+    window.galaxy.navigate(address.value);
+}
+
+addressInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        navigate();
+    }
+});
+
+function renderTabs() {
+    const container = document.getElementById("tabs");
+    container.innerHTML = '<span class="brand">GALAXY</span>';
+
+    currentTabs.forEach(function(tab) {
+        const item = document.createElement("div");
+        item.className = "tab" + (tab.id === activeId ? " active" : "");
+
+        const title = document.createElement("span");
+        title.className = "tab-title";
+
+        if (tab.favicon) {
+            const favicon = document.createElement("img");
+            favicon.className = "tab-favicon";
+            favicon.src = tab.favicon;
+            favicon.alt = "";
+
+            favicon.onerror = function() {
+                this.style.display = "none";
+            };
+
+            title.appendChild(favicon);
+        }
+
+        if (tab.isLoading) {
+            const spinner = document.createElement("span");
+            spinner.className = "tab-spinner";
+            spinner.textContent = "⟳";
+            title.appendChild(spinner);
+        }
+
+        const titleText = document.createElement("span");
+        titleText.textContent = tab.title || (tab.isLoading ? "Loading..." : "New Tab");
+        title.appendChild(titleText);
+
+        title.onclick = function() {
+            window.galaxy.switchTab(tab.id);
+        };
+
+        const close = document.createElement("button");
+        close.className = "close-tab";
+        close.textContent = "×";
+        close.onclick = function(e) {
+            e.stopPropagation();
+            window.galaxy.closeTab(tab.id);
+        };
+
+        item.onclick = function() {
+            window.galaxy.switchTab(tab.id);
+        };
+
+        item.appendChild(title);
+        item.appendChild(close);
+        container.appendChild(item);
+    });
+
+    const add = document.createElement("button");
+    add.className = "new-tab";
+    add.textContent = "+";
+    add.onclick = newTab;
+
+    container.appendChild(add);
+
+    const active = currentTabs.find(function(tab) {
+        return tab.id === activeId;
+    });
+
+    if (active && !addressFocused) {
+        document.getElementById("address").value = active.url || "";
+    }
+}
+
+// GALAXY BOOKMARK LOGIN / LOGOUT AUTO REFRESH
+window.galaxy.onBookmarksAuthChanged(function(isLoggedIn) {
+    if (isLoggedIn) {
+        console.log("GALAXY: Login detected. Loading bookmarks...");
+        loadGalaxyBookmarks();
+    } else {
+        console.log("GALAXY: Logout detected. Clearing bookmark display...");
+        galaxyBookmarks = [];
+        renderBookmarks();
+    }
+});
+
+window.galaxy.onTabsUpdated(function(tabs) {
+    currentTabs = tabs;
+    renderTabs();
+});
+
+window.galaxy.onActiveTabChanged(function(id) {
+    activeId = id;
+    addressSuggestions.style.display = "none";
+    renderTabs();
+});
+
+// DOWNLOAD NOTIFICATION LISTENER
+if (window.galaxy.onDownloadCompleted) {
+    window.galaxy.onDownloadCompleted(function(filename) {
+        const toast = document.getElementById("downloadToast");
+        toast.textContent = "⬇ Download Completed: " + filename;
+        toast.style.display = "block";
+        setTimeout(() => {
+            toast.style.display = "none";
+        }, 4000);
+    });
+}
+</script>
+
+</body>
+</html>
