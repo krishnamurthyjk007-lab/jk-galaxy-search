@@ -8,6 +8,7 @@ const crypto = require("crypto");
 const account = require("./account");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3001;
 
 // REQUEST HANDLING
@@ -35,7 +36,7 @@ app.use((req, res, next) => {
             "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
             "img-src 'self' data: blob: https:",
             "font-src 'self' data: https://cdnjs.cloudflare.com",
-            "connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com",
+            "connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com",
             "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
             "object-src 'none'",
             "base-uri 'self'",
@@ -74,9 +75,10 @@ function saveBookmarks(bookmarks) {
     fs.writeFileSync(BOOKMARK_FILE, JSON.stringify(bookmarks, null, 2), "utf8");
 }
 
-// CREATE SESSION
-function createSession(user, res) {
+// CREATE SESSION (HTTPS & Localhost Compatible)
+function createSession(user, res, req) {
     const token = crypto.randomBytes(32).toString("hex");
+    const isHttps = Boolean(req && (req.secure || req.headers["x-forwarded-proto"] === "https"));
 
     sessions.set(token, {
         userId: user.id,
@@ -86,8 +88,8 @@ function createSession(user, res) {
 
     res.cookie("galaxy_session", token, {
         httpOnly: true,
-        sameSite: "strict",
-        secure: false,
+        sameSite: "lax",
+        secure: isHttps,
         path: "/",
         maxAge: SESSION_TIME
     });
@@ -129,7 +131,7 @@ app.post("/api/register", async (req, res) => {
     try {
         const { email, password } = req.body || {};
         const user = await account.registerUser(email, password);
-        createSession(user, res);
+        createSession(user, res, req);
         res.json({
             success: true,
             message: "GALAXY Account created successfully.",
@@ -154,7 +156,7 @@ app.post("/api/login", async (req, res) => {
             });
         }
         const user = await account.loginUser(email, password);
-        createSession(user, res);
+        createSession(user, res, req);
         res.json({
             success: true,
             message: "GALAXY Login successful.",
@@ -186,13 +188,14 @@ app.get("/api/me", (req, res) => {
 // ACCOUNT LOGOUT
 app.post("/api/logout", (req, res) => {
     const result = getSession(req);
+    const isHttps = Boolean(req.secure || req.headers["x-forwarded-proto"] === "https");
     if (result) {
         sessions.delete(result.token);
     }
     res.clearCookie("galaxy_session", {
         httpOnly: true,
-        sameSite: "strict",
-        secure: false,
+        sameSite: "lax",
+        secure: isHttps,
         path: "/"
     });
     res.json({ success: true, message: "Logged out successfully." });
