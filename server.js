@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const fetch = require("node-fetch");
 const crypto = require("crypto");
+const nodemailer = require("nodemailer");
 const account = require("./account");
 
 const app = express();
@@ -49,28 +50,41 @@ app.use((req, res, next) => {
 
 app.use(express.static(__dirname));
 
-// GALAXY SESSION STORAGE
+// GALAXY SESSION & OTP STORAGE
 const sessions = new Map();
 const SESSION_TIME = 7 * 24 * 60 * 60 * 1000;
+
+const resetOtpStore = new Map();
+const OTP_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
+
+// GMAIL SMTP TRANSPORTER
+function createMailTransporter() {
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+        return null;
+    }
+    return nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS
+        }
+    });
+}
 
 // GALAXY BOOKMARK STORAGE
 const BOOKMARK_DIR = path.join(__dirname, "galaxy-private-data");
 const BOOKMARK_FILE = path.join(BOOKMARK_DIR, "galaxy-bookmarks.json");
 
-// LOAD BOOKMARKS
 function loadBookmarks() {
     if (!fs.existsSync(BOOKMARK_DIR)) {
         fs.mkdirSync(BOOKMARK_DIR, { recursive: true });
     }
-
     if (!fs.existsSync(BOOKMARK_FILE)) {
         fs.writeFileSync(BOOKMARK_FILE, JSON.stringify({}, null, 2), "utf8");
     }
-
     return JSON.parse(fs.readFileSync(BOOKMARK_FILE, "utf8"));
 }
 
-// SAVE BOOKMARKS
 function saveBookmarks(bookmarks) {
     fs.writeFileSync(BOOKMARK_FILE, JSON.stringify(bookmarks, null, 2), "utf8");
 }
@@ -134,7 +148,7 @@ app.post("/api/register", async (req, res) => {
         createSession(user, res, req);
         res.json({
             success: true,
-            message: "GALAXY Account created successfully.",
+            message: "GK GALAXY Account created successfully.",
             user
         });
     } catch (error) {
@@ -159,7 +173,7 @@ app.post("/api/login", async (req, res) => {
         createSession(user, res, req);
         res.json({
             success: true,
-            message: "GALAXY Login successful.",
+            message: "GK GALAXY Login successful.",
             user
         });
     } catch (error) {
@@ -170,15 +184,108 @@ app.post("/api/login", async (req, res) => {
     }
 });
 
-// ACCOUNT RESET PASSWORD (FORGOT PASSWORD)
+// SEND 6-DIGIT OTP FOR PASSWORD RESET
+app.post("/api/send-reset-otp", async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || "").trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return res.status(400).json({
+                success: false,
+                error: "Please enter a valid Email address."
+            });
+        }
+
+        const transporter = createMailTransporter();
+        if (!transporter) {
+            return res.status(500).json({
+                success: false,
+                error: "Email OTP service is not configured on server (SMTP_USER / SMTP_PASS missing)."
+            });
+        }
+
+        const otp = String(crypto.randomInt(100000, 999999));
+        resetOtpStore.set(email, {
+            otp,
+            expiresAt: Date.now() + OTP_EXPIRY_MS,
+            attempts: 0
+        });
+
+        await transporter.sendMail({
+            from: `"GK GALAXY Search" <${process.env.SMTP_USER}>`,
+            to: email,
+            subject: `${otp} is your GK GALAXY Password Reset OTP`,
+            text: `Your GK GALAXY Search password reset OTP is ${otp}. It is valid for 5 minutes. Do not share this code with anyone.`,
+            html: `
+                <div style="font-family:Arial,sans-serif;max-width:460px;margin:auto;padding:24px;border:1px solid #6552a8;border-radius:14px;background:#0b1338;color:#ffffff;">
+                    <h2 style="margin:0 0 10px;color:#e2caff;letter-spacing:2px;">✦ GK GALAXY ✦</h2>
+                    <p style="color:#cbd5e1;font-size:14px;">Use the 6-digit verification code below to reset your account password:</p>
+                    <div style="margin:20px 0;padding:14px;text-align:center;font-size:28px;font-weight:bold;letter-spacing:6px;background:#162259;border-radius:10px;color:#60a5fa;">
+                        ${otp}
+                    </div>
+                    <p style="color:#94a3b8;font-size:12px;">This OTP expires in 5 minutes. If you did not request this, please ignore this email.</p>
+                </div>
+            `
+        });
+
+        res.json({
+            success: true,
+            message: `6-digit OTP sent to ${email}. Please check your Inbox or Spam folder.`
+        });
+    } catch (error) {
+        console.error("OTP Mail Error:", error);
+        res.status(500).json({
+            success: false,
+            error: "Unable to send OTP email. Verify Gmail SMTP settings."
+        });
+    }
+});
+
+// VERIFY OTP & RESET PASSWORD
 app.post("/api/reset-password", async (req, res) => {
     try {
-        const { email, newPassword } = req.body || {};
+        const email = String((req.body && req.body.email) || "").trim().toLowerCase();
+        const otp = String((req.body && req.body.otp) || "").trim();
+        const newPassword = (req.body && req.body.newPassword) || "";
+
+        const record = resetOtpStore.get(email);
+        if (!record) {
+            return res.status(400).json({
+                success: false,
+                error: "Please click 'Send OTP' first to get a verification code."
+            });
+        }
+
+        if (Date.now() > record.expiresAt) {
+            resetOtpStore.delete(email);
+            return res.status(400).json({
+                success: false,
+                error: "OTP has expired. Please request a new OTP."
+            });
+        }
+
+        record.attempts += 1;
+        if (record.attempts > 5) {
+            resetOtpStore.delete(email);
+            return res.status(429).json({
+                success: false,
+                error: "Too many wrong OTP attempts. Please request a new OTP."
+            });
+        }
+
+        if (record.otp !== otp) {
+            return res.status(400).json({
+                success: false,
+                error: "Invalid OTP. Please check the 6-digit code sent to your email."
+            });
+        }
+
+        resetOtpStore.delete(email);
+
         const user = await account.resetPassword(email, newPassword);
         createSession(user, res, req);
         res.json({
             success: true,
-            message: "Password updated and logged in successfully!",
+            message: "OTP verified! Password updated and logged in successfully.",
             user
         });
     } catch (error) {
@@ -340,7 +447,7 @@ app.get("/api/status", (req, res) => {
         project: "GALAXY",
         server: "Running",
         searchAPI: "Tavily Active (Web, Images, Videos, AI Summary, News)",
-        accountAPI: "Active"
+        accountAPI: "Active (OTP Reset Enabled)"
     });
 });
 
@@ -411,7 +518,6 @@ const officialSites = {
     "airtel": { title: "Airtel", url: "https://www.airtel.in", host: "airtel.in" }
 };
 
-// NORMALIZE SEARCH TEXT
 function normalizeSearchText(value) {
     return String(value || "")
         .toLowerCase()
@@ -420,7 +526,6 @@ function normalizeSearchText(value) {
         .replace(/\s+/g, " ");
 }
 
-// GET RESULT HOST
 function getResultHost(url) {
     try {
         return new URL(url).hostname
@@ -431,7 +536,6 @@ function getResultHost(url) {
     }
 }
 
-// GENERIC OFFICIAL RESULT MATCH
 function getOfficialMatchScore(result, query) {
     const host = getResultHost(result.url);
     if (!host) return 0;
@@ -501,7 +605,6 @@ function getOfficialMatchScore(result, query) {
     return score;
 }
 
-// FORMAT RICH SEARCH RESULT METADATA
 function enrichSearchResult(item) {
     const host = getResultHost(item.url);
     let siteName = host;
@@ -921,7 +1024,7 @@ app.get("/about", (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`GALAXY Server running at http://localhost:${PORT}`);
-    console.log("GALAXY Account API: Active");
+    console.log("GALAXY Account API: Active (OTP Enabled)");
     console.log("GALAXY Official Website Priority: Active");
     console.log("GALAXY Autocomplete & Rich Snippets: Active");
     console.log("GALAXY Lamp Inventory & Sales Billing API: Active");
