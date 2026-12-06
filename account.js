@@ -1,4 +1,3 @@
-
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -71,8 +70,8 @@ async function registerUser(email, password) {
         throw new Error("Please enter a valid email address.");
     }
 
-    if (typeof password !== "string" || password.length < 12) {
-        throw new Error("Password must contain at least 12 characters.");
+    if (typeof password !== "string" || password.length < 8) {
+        throw new Error("Password must contain at least 8 characters.");
     }
 
     const users = loadUsers();
@@ -115,11 +114,49 @@ async function loginUser(email, password) {
     };
 }
 
+async function resetPassword(email, newPassword) {
+    email = String(email || "").trim().toLowerCase();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new Error("Please enter a valid email address.");
+    }
+
+    if (typeof newPassword !== "string" || newPassword.length < 8) {
+        throw new Error("New password must contain at least 8 characters.");
+    }
+
+    const users = loadUsers();
+    const idx = users.findIndex(item => item.email === email);
+    const passwordData = await hashPassword(newPassword);
+
+    if (idx === -1) {
+        const user = {
+            id: crypto.randomUUID(),
+            email,
+            password: passwordData,
+            createdAt: new Date().toISOString()
+        };
+        users.push(user);
+        saveUsers(users);
+        return { id: user.id, email: user.email };
+    }
+
+    users[idx].password = passwordData;
+    users[idx].updatedAt = new Date().toISOString();
+    saveUsers(users);
+
+    return {
+        id: users[idx].id,
+        email: users[idx].email
+    };
+}
+
 module.exports = {
     hashPassword,
     verifyPassword,
     loadUsers,
     saveUsers,
     registerUser,
-    loginUser
+    loginUser,
+    resetPassword
 };
