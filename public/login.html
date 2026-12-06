@@ -37,7 +37,7 @@ body {
 
 .login-box {
     width: 90%;
-    max-width: 420px;
+    max-width: 430px;
     padding: 36px 32px;
     border: 1px solid #6552a8;
     border-radius: 22px;
@@ -100,6 +100,11 @@ label {
     font-size: 14px;
 }
 
+.email-row {
+    display: flex;
+    gap: 8px;
+}
+
 input {
     width: 100%;
     padding: 13px 14px;
@@ -114,6 +119,23 @@ input {
 input:focus {
     border-color: #a879ff;
     box-shadow: 0 0 10px #7950c9;
+}
+
+.otp-send-btn {
+    padding: 0 16px;
+    border: 1px solid #8b5cf6;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #6d28d9);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.otp-send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .forgot-row {
@@ -193,12 +215,27 @@ input:focus {
     <form id="loginForm">
 
         <div class="input-group">
-            <label>Email ID</label>
+            <label>Gmail / Email ID</label>
+            <div class="email-row">
+                <input
+                    type="email"
+                    id="userId"
+                    placeholder="Enter your Gmail or Email ID"
+                    required>
+                <button type="button" class="otp-send-btn" id="sendOtpBtn" style="display:none;" onclick="requestResetOtp()">
+                    Send OTP
+                </button>
+            </div>
+        </div>
+
+        <div class="input-group" id="otpGroup" style="display:none;">
+            <label>6-Digit Email OTP</label>
             <input
-                type="email"
-                id="userId"
-                placeholder="Enter your Email address"
-                required>
+                type="text"
+                id="otpCode"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="Enter 6-digit OTP from your email">
         </div>
 
         <div class="input-group">
@@ -206,7 +243,7 @@ input:focus {
             <input
                 type="password"
                 id="password"
-                placeholder="Enter your Password (min 8 chars)"
+                placeholder="Enter your Password"
                 required>
         </div>
 
@@ -243,6 +280,9 @@ function switchMode(mode) {
     const passwordLabel = document.getElementById("passwordLabel");
     const passwordInput = document.getElementById("password");
     const forgotRow = document.getElementById("forgotRow");
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+    const otpGroup = document.getElementById("otpGroup");
+    const otpInput = document.getElementById("otpCode");
     const submitBtn = document.getElementById("submitBtn");
     const subtitle = document.getElementById("formSubtitle");
 
@@ -255,6 +295,9 @@ function switchMode(mode) {
         passwordLabel.textContent = "Password";
         passwordInput.placeholder = "Enter your Password";
         forgotRow.style.display = "flex";
+        sendOtpBtn.style.display = "none";
+        otpGroup.style.display = "none";
+        otpInput.required = false;
         submitBtn.textContent = "LOGIN";
         subtitle.textContent = "Welcome to Your Digital Universe";
     } else if (mode === "register") {
@@ -262,6 +305,9 @@ function switchMode(mode) {
         passwordLabel.textContent = "Create Password (min 8 characters)";
         passwordInput.placeholder = "Create a strong password";
         forgotRow.style.display = "none";
+        sendOtpBtn.style.display = "none";
+        otpGroup.style.display = "none";
+        otpInput.required = false;
         submitBtn.textContent = "CREATE ACCOUNT";
         subtitle.textContent = "Create Your New GK GALAXY Account";
     } else if (mode === "reset") {
@@ -269,8 +315,46 @@ function switchMode(mode) {
         passwordLabel.textContent = "New Password (min 8 characters)";
         passwordInput.placeholder = "Enter your new password";
         forgotRow.style.display = "none";
-        submitBtn.textContent = "RESET PASSWORD & LOGIN";
-        subtitle.textContent = "Set a New Password for Your Account";
+        sendOtpBtn.style.display = "inline-block";
+        otpGroup.style.display = "block";
+        otpInput.required = true;
+        submitBtn.textContent = "VERIFY OTP & RESET PASSWORD";
+        subtitle.textContent = "Verify Email OTP to Set a New Password";
+    }
+}
+
+async function requestResetOtp() {
+    const email = document.getElementById("userId").value.trim();
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+
+    if (!email) {
+        alert("Please enter your Gmail / Email address first.");
+        return;
+    }
+
+    sendOtpBtn.disabled = true;
+    sendOtpBtn.textContent = "Sending...";
+
+    try {
+        const res = await fetch("/api/send-reset-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+            alert(data.error || "Unable to send OTP.");
+            return;
+        }
+
+        alert(data.message);
+        document.getElementById("otpCode").focus();
+    } catch (err) {
+        alert("Server error while sending OTP.");
+    } finally {
+        sendOtpBtn.disabled = false;
+        sendOtpBtn.textContent = "Send OTP";
     }
 }
 
@@ -279,6 +363,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
     const email = document.getElementById("userId").value.trim();
     const password = document.getElementById("password").value;
+    const otp = document.getElementById("otpCode").value.trim();
     const submitBtn = document.getElementById("submitBtn");
     const oldText = submitBtn.textContent;
 
@@ -292,7 +377,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         endpoint = "/api/register";
     } else if (currentMode === "reset") {
         endpoint = "/api/reset-password";
-        payload = { email: email, newPassword: password };
+        payload = { email: email, otp: otp, newPassword: password };
     }
 
     try {
