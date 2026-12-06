@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,7 +14,7 @@ object-src 'none';
 base-uri 'self';
 form-action 'self';
 ">
-<title>GALAXY Login</title>
+<title>GK GALAXY Login</title>
 
 <style>
 * {
@@ -39,7 +38,7 @@ body {
 .login-box {
     width: 90%;
     max-width: 420px;
-    padding: 40px 32px;
+    padding: 36px 32px;
     border: 1px solid #6552a8;
     border-radius: 22px;
     background: rgba(12, 19, 55, 0.92);
@@ -48,32 +47,62 @@ body {
 }
 
 .logo {
-    font-size: 38px;
-    font-weight: bold;
-    letter-spacing: 5px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 3px;
     color: #e2caff;
     text-shadow: 0 0 18px #a56bff;
 }
 
 .subtitle {
     color: #b9b5dc;
-    margin: 10px 0 30px;
+    margin: 8px 0 22px;
+    font-size: 14px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    background: rgba(8, 13, 43, 0.7);
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(101, 82, 168, 0.5);
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #b9b5dc;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-tab.active {
+    background: linear-gradient(90deg, #6748e8, #2868f5);
+    color: white;
 }
 
 .input-group {
     text-align: left;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 label {
     display: block;
-    margin-bottom: 9px;
+    margin-bottom: 7px;
     color: #d9caff;
+    font-size: 14px;
 }
 
 input {
     width: 100%;
-    padding: 14px;
+    padding: 13px 14px;
     border: 1px solid #6552a8;
     border-radius: 10px;
     outline: none;
@@ -87,15 +116,36 @@ input:focus {
     box-shadow: 0 0 10px #7950c9;
 }
 
+.forgot-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -10px;
+    margin-bottom: 16px;
+}
+
+.forgot-btn {
+    background: none;
+    border: none;
+    color: #93c5fd;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.forgot-btn:hover {
+    color: #ffffff;
+}
+
 .login-btn {
     width: 100%;
     padding: 14px;
-    margin-top: 10px;
+    margin-top: 6px;
     border: none;
     border-radius: 30px;
     background: linear-gradient(90deg, #6748e8, #2868f5);
     color: white;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -106,9 +156,10 @@ input:focus {
 
 .back-home {
     display: inline-block;
-    margin-top: 25px;
+    margin-top: 22px;
     color: #cbb7ff;
     text-decoration: none;
+    font-size: 14px;
 }
 
 .back-home:hover {
@@ -116,7 +167,7 @@ input:focus {
 }
 
 .footer {
-    margin-top: 25px;
+    margin-top: 20px;
     font-size: 12px;
     color: #9999c5;
 }
@@ -127,91 +178,149 @@ input:focus {
 
 <div class="login-box">
 
-   <div class="logo">✦ GALAXY ✦</div>
+   <div class="logo">✦ GK GALAXY ✦</div>
 
-    <div class="subtitle">
+    <div class="subtitle" id="formSubtitle">
         Welcome to Your Digital Universe
+    </div>
+
+    <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchMode('login')">Login</button>
+        <button type="button" class="auth-tab" id="tabRegister" onclick="switchMode('register')">Register</button>
+        <button type="button" class="auth-tab" id="tabReset" onclick="switchMode('reset')">Reset Password</button>
     </div>
 
     <form id="loginForm">
 
         <div class="input-group">
-            <label>Email / User ID</label>
+            <label>Email ID</label>
             <input
-                type="text"
+                type="email"
                 id="userId"
-                placeholder="Enter your Email or User ID"
+                placeholder="Enter your Email address"
                 required>
         </div>
 
         <div class="input-group">
-            <label>Password</label>
+            <label id="passwordLabel">Password</label>
             <input
                 type="password"
                 id="password"
-                placeholder="Enter your Password"
+                placeholder="Enter your Password (min 8 chars)"
                 required>
         </div>
 
-        <button type="submit" class="login-btn">
+        <div class="forgot-row" id="forgotRow">
+            <button type="button" class="forgot-btn" onclick="switchMode('reset')">
+                Forgot Password?
+            </button>
+        </div>
+
+        <button type="submit" class="login-btn" id="submitBtn">
             LOGIN
         </button>
 
     </form>
 
-    <a href="http://localhost:3001/" class="back-home">
-        ← Back to GALAXY Home
+    <a href="/" class="back-home">
+        ← Back to GK GALAXY Home
     </a>
 
     <div class="footer">
-        Explore Your Digital Universe
+        Explore Beyond Limits
     </div>
 
 </div>
 
 <script>
+let currentMode = "login";
+
+function switchMode(mode) {
+    currentMode = mode;
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const tabReset = document.getElementById("tabReset");
+    const passwordLabel = document.getElementById("passwordLabel");
+    const passwordInput = document.getElementById("password");
+    const forgotRow = document.getElementById("forgotRow");
+    const submitBtn = document.getElementById("submitBtn");
+    const subtitle = document.getElementById("formSubtitle");
+
+    tabLogin.classList.remove("active");
+    tabRegister.classList.remove("active");
+    tabReset.classList.remove("active");
+
+    if (mode === "login") {
+        tabLogin.classList.add("active");
+        passwordLabel.textContent = "Password";
+        passwordInput.placeholder = "Enter your Password";
+        forgotRow.style.display = "flex";
+        submitBtn.textContent = "LOGIN";
+        subtitle.textContent = "Welcome to Your Digital Universe";
+    } else if (mode === "register") {
+        tabRegister.classList.add("active");
+        passwordLabel.textContent = "Create Password (min 8 characters)";
+        passwordInput.placeholder = "Create a strong password";
+        forgotRow.style.display = "none";
+        submitBtn.textContent = "CREATE ACCOUNT";
+        subtitle.textContent = "Create Your New GK GALAXY Account";
+    } else if (mode === "reset") {
+        tabReset.classList.add("active");
+        passwordLabel.textContent = "New Password (min 8 characters)";
+        passwordInput.placeholder = "Enter your new password";
+        forgotRow.style.display = "none";
+        submitBtn.textContent = "RESET PASSWORD & LOGIN";
+        subtitle.textContent = "Set a New Password for Your Account";
+    }
+}
 
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
     const email = document.getElementById("userId").value.trim();
     const password = document.getElementById("password").value;
-    const loginButton = document.querySelector(".login-btn");
+    const submitBtn = document.getElementById("submitBtn");
+    const oldText = submitBtn.textContent;
 
-    loginButton.disabled = true;
-    loginButton.textContent = "LOGGING IN...";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "PLEASE WAIT...";
+
+    let endpoint = "/api/login";
+    let payload = { email: email, password: password };
+
+    if (currentMode === "register") {
+        endpoint = "/api/register";
+    } else if (currentMode === "reset") {
+        endpoint = "/api/reset-password";
+        payload = { email: email, newPassword: password };
+    }
 
     try {
-        const response = await fetch("/api/login", {
+        const response = await fetch(endpoint, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             credentials: "same-origin",
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
+            body: JSON.stringify(payload)
         });
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            alert(data.error || "Login failed. Please try again.");
+            alert(data.error || "Action failed. Please try again.");
             return;
         }
 
-        alert("Welcome to GALAXY!");
-
+        alert(data.message || "Welcome to GK GALAXY!");
         window.location.href = "/";
 
     } catch (error) {
         alert("GALAXY Server connection failed. Please try again.");
-        console.error("Login Error:", error);
-
+        console.error("Auth Error:", error);
     } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "LOGIN";
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldText;
     }
 });
 </script>

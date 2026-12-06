@@ -424,11 +424,9 @@ galaxyForm.addEventListener("submit", async function (event) {
     try {
         const searchApiUrl = `/api/web-search?q=${encodeURIComponent(query)}&type=${galaxySearchMode}`;
         const response = await fetch(searchApiUrl);
+        if (!response.ok) throw new Error("Search API error");
         const data = await response.json();
-        if (!response.ok) {
-            throw new Error(data.error || "Search API error");
-        }
-        
+
         if (data.answer && galaxySearchMode === "") {
             aiAnswerText.textContent = data.answer;
             aiAnswerBox.style.display = "block";
@@ -600,7 +598,7 @@ galaxyForm.addEventListener("submit", async function (event) {
             resultsBox.appendChild(resultItem);
         });
     } catch (error) {
-        resultsBox.innerHTML = `<div class='search-result'>GALAXY Search Error: ${error.message}</div>`;
+        resultsBox.innerHTML = "<div class='search-result'>GALAXY Search Error. Please check your backend server.</div>";
         console.error(error);
     }
 });
