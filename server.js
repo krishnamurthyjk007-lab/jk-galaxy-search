@@ -170,6 +170,25 @@ app.post("/api/login", async (req, res) => {
     }
 });
 
+// ACCOUNT RESET PASSWORD (FORGOT PASSWORD)
+app.post("/api/reset-password", async (req, res) => {
+    try {
+        const { email, newPassword } = req.body || {};
+        const user = await account.resetPassword(email, newPassword);
+        createSession(user, res, req);
+        res.json({
+            success: true,
+            message: "Password updated and logged in successfully!",
+            user
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
 // CURRENT USER PROFILE
 app.get("/api/me", (req, res) => {
     const result = getSession(req);
@@ -751,11 +770,9 @@ app.get("/api/suggest", async (req, res) => {
 // GALAXY BRASS & DECORATIVE LAMP INVENTORY
 // ========================================
 
-// 1. Inventory Search API
 app.get("/api/inventory", (req, res) => {
     const query = (req.query.q || "").toLowerCase();
     const category = (req.query.category || "").toLowerCase();
-
     const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
 
     const filtered = data.filter(item => {
@@ -768,7 +785,6 @@ app.get("/api/inventory", (req, res) => {
     res.json(filtered);
 });
 
-// 2. Stock Entry API
 app.post("/api/inventory", (req, res) => {
     const { sku, name, category, size, weight, price, stock, image } = req.body;
     const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -791,7 +807,6 @@ app.post("/api/inventory", (req, res) => {
     res.json({ success: true, message: "புதிய விளக்கு சரக்கு சேமிக்கப்பட்டது!", item: newItem });
 });
 
-// 3. Edit / Stock Update API
 app.put("/api/inventory/:id", (req, res) => {
     const itemId = Number(req.params.id);
     const { sku, name, category, size, weight, price, stock, image } = req.body;
@@ -818,7 +833,6 @@ app.put("/api/inventory/:id", (req, res) => {
     res.json({ success: true, message: "சரக்கு விவரம் புதுப்பிக்கப்பட்டது!", item: data[idx] });
 });
 
-// 4. Delete Stock API
 app.delete("/api/inventory/:id", (req, res) => {
     const itemId = Number(req.params.id);
     let data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -827,7 +841,6 @@ app.delete("/api/inventory/:id", (req, res) => {
     res.json({ success: true, message: "பதிவு நீக்கப்பட்டது!" });
 });
 
-// 5. Generate Bill, Save Sales History & Deduct Stock API
 app.post("/api/inventory/bill", (req, res) => {
     const { billNo, custName, custPhone, items, grandTotal } = req.body;
     const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -858,13 +871,11 @@ app.post("/api/inventory/bill", (req, res) => {
     res.json({ success: true, message: "பில் தயாரிக்கப்பட்டு விற்பனைப் பதிவேட்டில் சேமிக்கப்பட்டது!" });
 });
 
-// 6. Get Sales History API
 app.get("/api/sales", (req, res) => {
     const sales = JSON.parse(fs.readFileSync(SALES_FILE, "utf8"));
     res.json(sales);
 });
 
-// 7. Inventory UI Page Route
 app.get("/inventory", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "inventory.html"));
 });
@@ -874,7 +885,7 @@ app.get("/inventory", (req, res) => {
 // ========================================
 
 const searchRateMap = new Map();
-const RATE_WINDOW_MS = 60 * 1000; // 1 minute
+const RATE_WINDOW_MS = 60 * 1000;
 const MAX_SEARCHES_PER_MIN = 15;
 
 function checkSearchRateLimit(req, res, next) {
@@ -898,10 +909,8 @@ function checkSearchRateLimit(req, res, next) {
     next();
 }
 
-// Protect /api/web-search with rate limiter
 app.use("/api/web-search", checkSearchRateLimit);
 
-// About, Privacy Policy & Contact Us Page Route
 app.get("/about", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "about.html"));
 });
