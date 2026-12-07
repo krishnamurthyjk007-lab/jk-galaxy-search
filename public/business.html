@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GK GALAXY - Tools, Deals & Local Business Hub</title>
+  <title>GK GALAXY Hub - Free Tools, Deals & Local Business Ads</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -11,13 +11,13 @@
       --border: #1f2937;
       --accent: #38bdf8;
       --accent2: #22c55e;
+      --gold: #facc15;
       --text: #f3f4f6;
       --muted: #9ca3af;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
 
-    /* Header */
     header {
       background: #0f172a;
       border-bottom: 1px solid var(--border);
@@ -41,7 +41,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      margin-left: 6px;
+      margin: 3px;
     }
     nav button.active, nav button:hover {
       background: var(--accent);
@@ -49,32 +49,31 @@
       border-color: var(--accent);
     }
 
-    /* Ad Banner Slot (For Google AdSense or Direct Local Sponsors) */
     .ad-banner {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 18px auto 0;
       padding: 14px;
       background: linear-gradient(90deg, #1e293b, #0f172a);
-      border: 1px dashed var(--accent);
+      border: 1px dashed var(--gold);
       border-radius: 10px;
       text-align: center;
       font-size: 0.95rem;
     }
-    .ad-banner a { color: var(--accent); font-weight: bold; text-decoration: none; }
+    .ad-banner a { color: var(--gold); font-weight: bold; text-decoration: none; }
 
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 18px; }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 18px; }
     .section { display: none; }
     .section.active { display: block; }
 
-    h2 { font-size: 1.5rem; margin-bottom: 14px; color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    h2 { font-size: 1.45rem; margin-bottom: 16px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
     }
-    .card h3 { margin-bottom: 12px; font-size: 1.15rem; color: #fff; }
+    .card h3 { margin-bottom: 10px; font-size: 1.15rem; color: #fff; }
 
     label { display: block; font-size: 0.9rem; color: var(--muted); margin: 10px 0 4px; }
     input, select, textarea {
@@ -108,7 +107,6 @@
       font-size: 0.95rem;
     }
 
-    /* Deals Cards */
     .deal-badge {
       display: inline-block;
       background: #dc2626;
@@ -122,7 +120,6 @@
     .price { font-size: 1.3rem; font-weight: 800; color: var(--accent2); margin: 8px 0; }
     .price del { color: var(--muted); font-size: 0.9rem; font-weight: 400; margin-left: 6px; }
 
-    /* Local Directory */
     .biz-tag {
       display: inline-block;
       background: #1d4ed8;
@@ -151,39 +148,57 @@
   <header>
     <div class="brand">GK <span>GALAXY HUB</span></div>
     <nav>
-      <button class="active" onclick="showTab('tools', this)">🛠️ Free Tools</button>
+      <button class="active" onclick="showTab('tools', this)">🛠️ Free Tools (4)</button>
       <button onclick="showTab('deals', this)">🛒 Top Deals</button>
-      <button onclick="showTab('local', this)">📍 Local Ads (Tiruvallur / Chennai)</button>
+      <button onclick="showTab('local', this)">📍 Local Business Ads</button>
       <button onclick="location.href='/'">🔍 Search Home</button>
     </nav>
   </header>
 
-  <!-- Ad Banner Space (Google AdSense / Direct Sponsor) -->
   <div class="ad-banner">
-    📢 <strong>Sponsored Space:</strong> உங்கள் கடை அல்லது தொழிலை பெருமாள்பட்டு, திருவள்ளூர் & சென்னை வாடிக்கையாளர்களிடம் கொண்டு சேர்க்க வேண்டுமா? 
-    <a href="#register-biz" onclick="showTab('local', document.querySelectorAll('nav button')[2])">இங்கே பதிவு செய்யுங்கள் →</a>
+    📢 <strong>உள்ளூர் வணிக விளம்பரம்:</strong> பெருமாள்பட்டு, திருவள்ளூர் & சென்னை வாடிக்கையாளர்களை அடைய உங்கள் கடை விளம்பரத்தை இணையுங்கள் (₹299/மாதம்). 
+    <a href="#register-biz" onclick="showTab('local', document.querySelectorAll('nav button')[2])">உடனே பதிவு செய்யுங்கள் →</a>
   </div>
 
   <div class="container">
 
-    <!-- 1. FREE ONLINE TOOLS (Traffic + Ad Revenue) -->
+    <!-- 1. FREE ONLINE TOOLS -->
     <div id="tools" class="section active">
-      <h2>🛠️ இலவச ஆன்லைன் டூல்ஸ் (Instant Browser Tools)</h2>
+      <h2>🛠️ இலவச ஆன்லைன் டூல்ஸ் (Daily Utility Tools)</h2>
       <div class="grid">
         
-        <!-- Tool 1: Image Compressor & Converter -->
+        <!-- Tool 1: Tamil Typing Tool -->
+        <div class="card">
+          <h3>✍️ தமிழ் தட்டச்சு (Tanglish → Tamil)</h3>
+          <p style="font-size:0.85rem; color:var(--muted);">ஆங்கில எழுத்துக்களில் டைப் செய்து Space அழுத்தினால் உடனே தமிழில் மாறும்.</p>
+          <label>இங்கே டைப் செய்யவும் (உதா: vanakkam tamil):</label>
+          <textarea id="tamilInput" rows="4" placeholder="vanakkam..."></textarea>
+          <button class="btn" onclick="copyTamilText()">தமிழ் எழுத்தை Copy செய்</button>
+        </div>
+
+        <!-- Tool 2: QR Code Generator -->
+        <div class="card">
+          <h3>📱 உடனடி QR Code உருவாக்கி</h3>
+          <p style="font-size:0.85rem; color:var(--muted);">உங்கள் கடை, WhatsApp அல்லது Website முகவரிக்கு இலவச QR Code உருவாக்கலாம்.</p>
+          <label>இணைய முகவரி (URL) அல்லது உரை:</label>
+          <input type="text" id="qrText" placeholder="https://jk-galaxy-search.onrender.com" value="https://jk-galaxy-search.onrender.com" />
+          <button class="btn" onclick="generateQR()">QR Code உருவாக்கு</button>
+          <div id="qrResult" class="result-box" style="text-align:center; display:none;"></div>
+        </div>
+
+        <!-- Tool 3: Image Compressor & Converter -->
         <div class="card">
           <h3>🖼️ Image Size Reducer & Converter</h3>
           <p style="font-size:0.85rem; color:var(--muted);">அரசு விண்ணப்பங்கள் & இணையதளங்களுக்குப் படத்தின் அளவை நொடியில் குறைக்கலாம்.</p>
-          <label>படத்தைத் தேர்ந்தெடுக்கவும் (JPG / PNG / WEBP):</label>
+          <label>படத்தைத் தேர்ந்தெடுக்கவும்:</label>
           <input type="file" id="imgInput" accept="image/*" />
           <label>தரம் (Quality %):</label>
           <select id="imgQuality">
-            <option value="0.7">70% (Recommended - சிறிய அளவு)</option>
-            <option value="0.5">50% (அதிக சுருக்கம் - KB அளவு)</option>
+            <option value="0.7">70% (Recommended)</option>
+            <option value="0.5">50% (சிறிய KB அளவு)</option>
             <option value="0.9">90% (உயர் தரம்)</option>
           </select>
-          <label>வடிவம் (Output Format):</label>
+          <label>வடிவம் (Format):</label>
           <select id="imgFormat">
             <option value="image/jpeg">JPEG (.jpg)</option>
             <option value="image/webp">WEBP (.webp)</option>
@@ -193,16 +208,16 @@
           <div id="imgResult" class="result-box" style="display:none;"></div>
         </div>
 
-        <!-- Tool 2: Loan EMI & GST Calculator -->
+        <!-- Tool 4: Loan EMI & GST Calculator -->
         <div class="card">
           <h3>🧮 Loan EMI & GST கணிப்பான்</h3>
           <p style="font-size:0.85rem; color:var(--muted);">வீட்டுக் கடன், வாகனக் கடன் EMI மற்றும் வியாபார GST கணக்கிடலாம்.</p>
           <label>தொகை (₹ Amount):</label>
-          <input type="number" id="calcAmount" placeholder="உதா: 500000" value="500000" />
-          <label>வட்டி விகிதம் % (ஆண்டுக்கு) அல்லது GST %:</label>
-          <input type="number" id="calcRate" placeholder="உதா: 9.5" value="9.5" step="0.1" />
-          <label>காலம் (மாதங்களில் - EMI-க்கு மட்டும்):</label>
-          <input type="number" id="calcMonths" placeholder="உதா: 60" value="60" />
+          <input type="number" id="calcAmount" value="500000" />
+          <label>வட்டி விகிதம் % அல்லது GST %:</label>
+          <input type="number" id="calcRate" value="9.5" step="0.1" />
+          <label>காலம் (மாதங்களில்):</label>
+          <input type="number" id="calcMonths" value="60" />
           <button class="btn" onclick="calculateFinance()">EMI & GST கணக்கிடு</button>
           <div id="calcResult" class="result-box">
             மாதாந்திர EMI: <strong>₹10,501</strong> | GST (9.5%): <strong>₹47,500</strong>
@@ -215,16 +230,13 @@
     <!-- 2. AFFILIATE DEALS SECTION -->
     <div id="deals" class="section">
       <h2>🛒 இன்றைய சிறப்புச் சலுகைகள் (Today's Best Deals)</h2>
-      <p style="color:var(--muted); margin-bottom:16px; font-size:0.9rem;">
-        *(குறிப்பு: கீழே உள்ள இணைப்புகளில் உங்கள் Amazon Associates / Flipkart Affiliate ID-ஐ மாற்றினால் ஒவ்வொரு விற்பனைக்கும் கமிஷன் கிடைக்கும்.)*
-      </p>
       <div class="grid">
         <div class="card">
           <span class="deal-badge">42% OFF - Top Seller</span>
           <h3>5G Smartphone & Accessories</h3>
           <p style="font-size:0.9rem; color:var(--muted);">சிறந்த பேட்டரி மற்றும் 5G வேகம் கொண்ட பட்ஜெட் ஸ்மார்ட்போன்கள்.</p>
           <div class="price">₹12,999 <del>₹21,999</del></div>
-          <a href="https://www.amazon.in/s?k=5g+smartphones&tag=YOUR_AMAZON_TAG-21" target="_blank" style="text-decoration:none;">
+          <a href="https://www.amazon.in/s?k=5g+smartphones&tag=gkgalaxy-21" target="_blank" style="text-decoration:none;">
             <button class="btn btn-green">Amazon-இல் சலுகையைப் பார்க்க →</button>
           </a>
         </div>
@@ -234,7 +246,7 @@
           <h3>Smart Home Appliances & LED TVs</h3>
           <p style="font-size:0.9rem; color:var(--muted);">வீட்டு உபயோகப் பொருட்கள் மற்றும் மின்சாதனங்களுக்கு சிறப்புத் தள்ளுபடி.</p>
           <div class="price">₹14,490 <del>₹32,000</del></div>
-          <a href="https://www.amazon.in/s?k=smart+tv+home+appliances&tag=YOUR_AMAZON_TAG-21" target="_blank" style="text-decoration:none;">
+          <a href="https://www.amazon.in/s?k=smart+tv+home+appliances&tag=gkgalaxy-21" target="_blank" style="text-decoration:none;">
             <button class="btn btn-green">Amazon-இல் சலுகையைப் பார்க்க →</button>
           </a>
         </div>
@@ -244,14 +256,14 @@
           <h3>Laptops, Printers & Wi-Fi Routers</h3>
           <p style="font-size:0.9rem; color:var(--muted);">அலுவலகம் மற்றும் மாணவர்களுக்கான கணினி சாதனங்கள்.</p>
           <div class="price">₹28,990 <del>₹49,990</del></div>
-          <a href="https://www.amazon.in/s?k=laptops+printers&tag=YOUR_AMAZON_TAG-21" target="_blank" style="text-decoration:none;">
+          <a href="https://www.amazon.in/s?k=laptops+printers&tag=gkgalaxy-21" target="_blank" style="text-decoration:none;">
             <button class="btn btn-green">Amazon-இல் சலுகையைப் பார்க்க →</button>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- 3. LOCAL BUSINESS DIRECTORY & SPONSORED LISTINGS -->
+    <!-- 3. LOCAL BUSINESS DIRECTORY -->
     <div id="local" class="section">
       <h2>📍 உள்ளூர் வணிகங்கள் & சேவை மையங்கள் (Sponsored Directory)</h2>
       <div class="grid" id="bizList">
@@ -278,9 +290,9 @@
 
       </div>
 
-      <!-- New Business Ad Registration Box -->
-      <div class="card" id="register-biz" style="margin-top:24px; border-color: var(--accent);">
-        <h3>📢 உங்கள் கடை / தொழிலை GK GALAXY-இல் விளம்பரம் செய்யுங்கள் (₹299/மாதம் முதல்)</h3>
+      <!-- New Business Ad Registration Box (Sends directly to Admin WhatsApp) -->
+      <div class="card" id="register-biz" style="margin-top:24px; border-color: var(--gold);">
+        <h3>📢 உங்கள் கடை / தொழிலை GK GALAXY-இல் விளம்பரம் செய்யுங்கள் (₹299/மாதம்)</h3>
         <div class="grid">
           <div>
             <label>கடை / நிறுவனத்தின் பெயர்:</label>
@@ -288,10 +300,10 @@
           </div>
           <div>
             <label>இடம் (ஊர் / பகுதி):</label>
-            <input type="text" id="bizArea" placeholder="உதா: பெருமாள்பட்டு / திருவள்ளூர் / ஆவடி" />
+            <input type="text" id="bizArea" placeholder="உதா: பெருமாள்பட்டு / திருவள்ளூர்" />
           </div>
           <div>
-            <label>தொலைபேசி / WhatsApp எண்:</label>
+            <label>கடை தொலைபேசி / WhatsApp எண்:</label>
             <input type="tel" id="bizPhone" placeholder="உதா: 98400XXXXX" />
           </div>
           <div>
@@ -299,13 +311,16 @@
             <input type="text" id="bizDesc" placeholder="உதா: மளிகை, காய்கறிகள் & இலவச டோர் டெலிவரி" />
           </div>
         </div>
-        <button class="btn btn-green" onclick="addLocalBusiness()">விளம்பரத்தைச் சேர்க்கவும் (Live Preview & WhatsApp)</button>
+        <button class="btn btn-green" onclick="submitAdToWhatsApp()">WhatsApp மூலம் விளம்பரத்தைப் பதிவு செய் →</button>
       </div>
     </div>
 
   </div>
 
   <script>
+    // உங்கள் நிர்வாக WhatsApp எண்ணை இங்கே மாற்றவும் (உதா: "919840375625")
+    const ADMIN_WHATSAPP = "919840375625";
+
     function showTab(tabId, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
@@ -313,17 +328,53 @@
       if (btn) btn.classList.add('active');
     }
 
-    // 1. Image Compressor Tool
+    // 1. Tanglish to Tamil Transliteration via Google Input API
+    const tamilBox = document.getElementById('tamilInput');
+    tamilBox.addEventListener('keyup', async function(e) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        const words = tamilBox.value.split(/(\s+)/);
+        const lastWordIdx = words.length - 3;
+        if (lastWordIdx >= 0 && /^[a-zA-Z]+$/.test(words[lastWordIdx])) {
+          const engWord = words[lastWordIdx];
+          try {
+            const res = await fetch(`https://inputtools.google.com/request?text=${encodeURIComponent(engWord)}&itc=ta-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8`);
+            const data = await res.json();
+            if (data[0] === 'SUCCESS' && data[1][0][1][0]) {
+              words[lastWordIdx] = data[1][0][1][0];
+              tamilBox.value = words.join('');
+            }
+          } catch (err) {}
+        }
+      }
+    });
+
+    function copyTamilText() {
+      tamilBox.select();
+      document.execCommand('copy');
+      alert('தமிழ் உரை Copy செய்யப்பட்டது!');
+    }
+
+    // 2. QR Code Generator
+    function generateQR() {
+      const text = document.getElementById('qrText').value.trim();
+      const box = document.getElementById('qrResult');
+      if (!text) return alert('முகவரி அல்லது உரையை உள்ளிடவும்!');
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(text)}`;
+      box.style.display = 'block';
+      box.innerHTML = `
+        <img src="${qrUrl}" alt="QR Code" style="border-radius:8px; background:#fff; padding:8px;" /><br><br>
+        <a href="${qrUrl}" target="_blank" style="color:#38bdf8; font-weight:bold;">⬇️ QR படத்தைத் திறந்து பதிவிறக்கவும்</a>
+      `;
+    }
+
+    // 3. Image Compressor
     function compressImage() {
       const fileInput = document.getElementById('imgInput');
       const quality = parseFloat(document.getElementById('imgQuality').value);
       const format = document.getElementById('imgFormat').value;
       const resultBox = document.getElementById('imgResult');
 
-      if (!fileInput.files.length) {
-        alert('முதலில் ஒரு படத்தைத் தேர்ந்தெடுக்கவும்!');
-        return;
-      }
+      if (!fileInput.files.length) return alert('முதலில் ஒரு படத்தைத் தேர்ந்தெடுக்கவும்!');
 
       const file = fileInput.files[0];
       const reader = new FileReader();
@@ -333,8 +384,7 @@
           const canvas = document.createElement('canvas');
           canvas.width = img.width;
           canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
+          canvas.getContext('2d').drawImage(img, 0, 0);
 
           canvas.toBlob(function(blob) {
             const newSizeKB = (blob.size / 1024).toFixed(1);
@@ -344,8 +394,7 @@
 
             resultBox.style.display = 'block';
             resultBox.innerHTML = `
-              ✅ மாற்றம் முடிந்தது!<br>
-              பழைய அளவு: <strong>${oldSizeKB} KB</strong> → புதிய அளவு: <strong>${newSizeKB} KB</strong><br><br>
+              ✅ பழைய அளவு: <strong>${oldSizeKB} KB</strong> → புதிய அளவு: <strong>${newSizeKB} KB</strong><br><br>
               <a href="${url}" download="gk-galaxy-compressed.${ext}" style="color:#38bdf8; font-weight:bold;">⬇️ இங்கே கிளிக் செய்து பதிவிறக்கவும்</a>
             `;
           }, format, quality);
@@ -355,57 +404,33 @@
       reader.readAsDataURL(file);
     }
 
-    // 2. EMI & GST Calculator
+    // 4. EMI & GST Calculator
     function calculateFinance() {
       const P = parseFloat(document.getElementById('calcAmount').value) || 0;
       const annualRate = parseFloat(document.getElementById('calcRate').value) || 0;
       const N = parseInt(document.getElementById('calcMonths').value) || 1;
-
       const r = annualRate / 12 / 100;
-      let emi = 0;
-      if (r > 0) {
-        emi = (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
-      } else {
-        emi = P / N;
-      }
-
+      const emi = r > 0 ? (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1) : P / N;
       const gstAmount = (P * annualRate) / 100;
-      const totalWithGst = P + gstAmount;
 
       document.getElementById('calcResult').innerHTML = `
         📌 <strong>மாதாந்திர EMI:</strong> ₹${Math.round(emi).toLocaleString('en-IN')} / மாதம்<br>
-        📌 <strong>GST (${annualRate}%):</strong> ₹${Math.round(gstAmount).toLocaleString('en-IN')} (மொத்தம்: ₹${Math.round(totalWithGst).toLocaleString('en-IN')})
+        📌 <strong>GST (${annualRate}%):</strong> ₹${Math.round(gstAmount).toLocaleString('en-IN')} (மொத்தம்: ₹${Math.round(P + gstAmount).toLocaleString('en-IN')})
       `;
     }
 
-    // 3. Add Local Business Listing
-    function addLocalBusiness() {
+    // 5. Send Local Ad Request Directly to Admin WhatsApp
+    function submitAdToWhatsApp() {
       const name = document.getElementById('bizName').value.trim();
       const area = document.getElementById('bizArea').value.trim();
       const phone = document.getElementById('bizPhone').value.trim();
       const desc = document.getElementById('bizDesc').value.trim();
 
-      if (!name || !phone) {
-        alert('கடையின் பெயர் மற்றும் தொலைபேசி எண்ணை உள்ளிடவும்.');
-        return;
-      }
+      if (!name || !phone) return alert('கடையின் பெயர் மற்றும் தொலைபேசி எண்ணை உள்ளிடவும்.');
 
-      const cleanPhone = phone.replace(/\D/g, '');
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <span class="biz-tag">🆕 New Listing • ${area || 'Local'}</span>
-        <h3>${name}</h3>
-        <p style="font-size:0.9rem; color:var(--muted);">${desc || 'உள்ளூர் வணிகம் & சேவை'}</p>
-        <div class="biz-actions">
-          <a href="tel:+91${cleanPhone}" class="call-btn">📞 Call Now</a>
-          <a href="https://wa.me/91${cleanPhone}?text=Saw%20your%20ad%20on%20GK%20GALAXY" target="_blank" class="wa-btn">💬 WhatsApp</a>
-        </div>
-      `;
-      document.getElementById('bizList').prepend(card);
-      alert('உங்கள் விளம்பரம் திரையில் சேர்க்கப்பட்டது! நிரந்தரமாக வெளியிட நிர்வாகியைத் தொடர்பு கொள்ளவும்.');
+      const msg = `வணக்கம் GK GALAXY! எங்கள் கடை விளம்பரத்தைப் பதிவு செய்ய விரும்புகிறோம்:\n\n🏪 கடை பெயர்: ${name}\n📍 இடம்: ${area}\n📞 எண்: ${phone}\n📝 விவரம்: ${desc}`;
+      window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
     }
   </script>
-
 </body>
 </html>
