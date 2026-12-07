@@ -318,6 +318,9 @@
   </div>
 
   <script>
+    if (window.location.hash === '#deals') {
+      showTab('deals', document.querySelectorAll('nav button')[1]);
+    }
     // உங்கள் நிர்வாக WhatsApp எண்ணை இங்கே மாற்றவும் (உதா: "919840375625")
     const ADMIN_WHATSAPP = "919840375625";
 
