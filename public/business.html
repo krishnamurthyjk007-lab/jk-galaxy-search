@@ -133,13 +133,12 @@
     .biz-actions a {
       flex: 1;
       text-align: center;
-      padding: 8px;
+      padding: 9px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
     }
-    .call-btn { background: #2563eb; color: #fff; }
     .wa-btn { background: #16a34a; color: #fff; }
   </style>
 </head>
@@ -157,7 +156,7 @@
 
   <div class="ad-banner">
     📢 <strong>உள்ளூர் வணிக விளம்பரம்:</strong> பெருமாள்பட்டு, திருவள்ளூர் & சென்னை வாடிக்கையாளர்களை அடைய உங்கள் கடை விளம்பரத்தை இணையுங்கள் (₹299/மாதம்). 
-    <a href="#register-biz" onclick="showTab('local', document.querySelectorAll('nav button')[2])">உடனே பதிவு செய்யுங்கள் →</a>
+    <a href="#register-biz" onclick="showTab('local', document.querySelectorAll('nav button')[2])">WhatsApp மூலம் பதிவு செய்யுங்கள் →</a>
   </div>
 
   <div class="container">
@@ -269,28 +268,17 @@
       <div class="grid" id="bizList">
         
         <div class="card">
-          <span class="biz-tag">⭐ Featured Sponsor • Perumalpattu</span>
-          <h3>Sri Balaji Electricals & Hardware</h3>
-          <p style="font-size:0.9rem; color:var(--muted);">வீடு மற்றும் கட்டுமானப் பொருட்கள், பிளம்பிங் & எலக்ட்ரிக்கல் சாதனங்கள் மொத்தமாகவும் சில்லறையாகவும் கிடைக்கும்.</p>
+          <span class="biz-tag">⭐ Featured Ad Slot • Perumalpattu / Tiruvallur</span>
+          <h3>உங்கள் கடை / நிறுவனம் இங்கே இடம்பெறலாம்</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">உங்கள் கடை பெயர், முகவரி மற்றும் நேரடி WhatsApp இணைப்புடன் தினமும் நூற்றுக்கணக்கான உள்ளூர் வாடிக்கையாளர்களை அடையுங்கள்.</p>
           <div class="biz-actions">
-            <a href="tel:+919840000000" class="call-btn">📞 Call Now</a>
-            <a href="https://wa.me/919840000000?text=Saw%20your%20ad%20on%20GK%20GALAXY" target="_blank" class="wa-btn">💬 WhatsApp</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <span class="biz-tag">⭐ Featured Sponsor • Tiruvallur</span>
-          <h3>A1 Computer & Online E-Sevai Center</h3>
-          <p style="font-size:0.9rem; color:var(--muted);">பட்டா, சிட்டா, ஆதார், பாஸ்போர்ட் மற்றும் அனைத்து அரசு ஆன்லைன் சேவைகளும் உடனுக்குடன் செய்து தரப்படும்.</p>
-          <div class="biz-actions">
-            <a href="tel:+919840000000" class="call-btn">📞 Call Now</a>
-            <a href="https://wa.me/919840000000?text=Saw%20your%20ad%20on%20GK%20GALAXY" target="_blank" class="wa-btn">💬 WhatsApp</a>
+            <a href="#register-biz" class="wa-btn">💬 கீழே பதிவு செய்யுங்கள் ↓</a>
           </div>
         </div>
 
       </div>
 
-      <!-- New Business Ad Registration Box (Sends directly to Admin WhatsApp) -->
+      <!-- New Business Ad Registration Box (Sends directly to Admin WhatsApp Business) -->
       <div class="card" id="register-biz" style="margin-top:24px; border-color: var(--gold);">
         <h3>📢 உங்கள் கடை / தொழிலை GK GALAXY-இல் விளம்பரம் செய்யுங்கள் (₹299/மாதம்)</h3>
         <div class="grid">
@@ -303,7 +291,7 @@
             <input type="text" id="bizArea" placeholder="உதா: பெருமாள்பட்டு / திருவள்ளூர்" />
           </div>
           <div>
-            <label>கடை தொலைபேசி / WhatsApp எண்:</label>
+            <label>கடை WhatsApp எண்:</label>
             <input type="tel" id="bizPhone" placeholder="உதா: 98400XXXXX" />
           </div>
           <div>
@@ -311,17 +299,14 @@
             <input type="text" id="bizDesc" placeholder="உதா: மளிகை, காய்கறிகள் & இலவச டோர் டெலிவரி" />
           </div>
         </div>
-        <button class="btn btn-green" onclick="submitAdToWhatsApp()">WhatsApp மூலம் விளம்பரத்தைப் பதிவு செய் →</button>
+        <button class="btn btn-green" onclick="submitAdToWhatsApp()">💬 WhatsApp Business மூலம் விளம்பரத்தைப் பதிவு செய் →</button>
       </div>
     </div>
 
   </div>
 
   <script>
-    if (window.location.hash === '#deals') {
-      showTab('deals', document.querySelectorAll('nav button')[1]);
-    }
-    // உங்கள் நிர்வாக WhatsApp எண்ணை இங்கே மாற்றவும் (உதா: "919840375625")
+    // உங்கள் WhatsApp Business எண்ணை இங்கே மாற்றவும் (உதா: "919840375625")
     const ADMIN_WHATSAPP = "919840375625";
 
     function showTab(tabId, btn) {
@@ -329,6 +314,10 @@
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       if (btn) btn.classList.add('active');
+    }
+
+    if (window.location.hash === '#deals') {
+      showTab('deals', document.querySelectorAll('nav button')[1]);
     }
 
     // 1. Tanglish to Tamil Transliteration via Google Input API
@@ -422,16 +411,16 @@
       `;
     }
 
-    // 5. Send Local Ad Request Directly to Admin WhatsApp
+    // 5. Send Local Ad Request Directly to Admin WhatsApp Business
     function submitAdToWhatsApp() {
       const name = document.getElementById('bizName').value.trim();
       const area = document.getElementById('bizArea').value.trim();
       const phone = document.getElementById('bizPhone').value.trim();
       const desc = document.getElementById('bizDesc').value.trim();
 
-      if (!name || !phone) return alert('கடையின் பெயர் மற்றும் தொலைபேசி எண்ணை உள்ளிடவும்.');
+      if (!name || !phone) return alert('கடையின் பெயர் மற்றும் WhatsApp எண்ணை உள்ளிடவும்.');
 
-      const msg = `வணக்கம் GK GALAXY! எங்கள் கடை விளம்பரத்தைப் பதிவு செய்ய விரும்புகிறோம்:\n\n🏪 கடை பெயர்: ${name}\n📍 இடம்: ${area}\n📞 எண்: ${phone}\n📝 விவரம்: ${desc}`;
+      const msg = `வணக்கம் GK GALAXY! எங்கள் கடை விளம்பரத்தைப் பதிவு செய்ய விரும்புகிறோம்:\n\n🏪 கடை பெயர்: ${name}\n📍 இடம்: ${area}\n💬 WhatsApp எண்: ${phone}\n📝 விவரம்: ${desc}`;
       window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
     }
   </script>
