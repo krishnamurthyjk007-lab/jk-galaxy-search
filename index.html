@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy"
+content="
+default-src 'self';
+script-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+img-src 'self' data: blob: https:;
+font-src 'self' data: https://cdnjs.cloudflare.com;
+connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com;
+frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+object-src 'none';
+base-uri 'self';
+form-action 'self';
+">
+<title>GK GALAXY Search</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b24'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black, sans-serif' font-style='italic' font-weight='900' font-size='32' fill='%23fde047'%3EGK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1a73e8">
+<style>
+    .galaxy-browser-cta {
+        display: flex;
+        justify-content: center;
+        margin: 16px auto 6px;
+        padding: 0 12px;
+    }
+    .galaxy-win-download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.92), rgba(124, 58, 237, 0.92));
+        color: #ffffff;
+        padding: 10px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        border: 1px solid rgba(253, 224, 71, 0.45);
+        box-shadow: 0 6px 20px rgba(79, 70, 229, 0.38);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .galaxy-win-download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(124, 58, 237, 0.55);
+        border-color: #fde047;
+    }
+    .galaxy-win-download-btn .win-icon {
+        color: #fde047;
+        font-size: 16px;
+    }
+    .galaxy-win-download-btn .meta-badge {
+        background: rgba(5, 11, 36, 0.55);
+        color: #fde047;
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(253, 224, 71, 0.3);
+    }
+    .nav-download-pill {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #ffffff !important;
+        border: 1px solid rgba(253, 224, 71, 0.45) !important;
+        font-weight: 600;
+    }
+    .nav-download-pill:hover {
+        border-color: #fde047 !important;
+        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.45);
+    }
+    @media (max-width: 640px) {
+        .galaxy-win-download-btn {
+            font-size: 13px;
+            padding: 9px 16px;
+        }
+        .galaxy-win-download-btn .meta-badge {
+            display: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- GALAXY Compact Header -->
+<div id="compactHeader" class="compact-header">
+    <div class="compact-brand-left">
+        <div class="compact-earth-wrapper">
+            <div class="compact-earth-area">
+                <div class="compact-earth"></div>
+            </div>
+        </div>
+        <div class="compact-logo">GK GALAXY</div>
+        <div class="compact-galaxy-wrapper">
+            <div class="compact-galaxy-animation">
+                <svg class="galaxy-svg" viewBox="0 0 200 200">
+                    <defs>
+                        <radialGradient id="compactArmGrad1" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                            <stop offset="35%" stop-color="#fde047" stop-opacity="0.9"/>
+                            <stop offset="70%" stop-color="#f97316" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="compactArmGrad2" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                            <stop offset="45%" stop-color="#c084fc" stop-opacity="0.7"/>
+                            <stop offset="85%" stop-color="#38bdf8" stop-opacity="0.4"/>
+                            <stop offset="100%" stop-color="#020412" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <g>
+                        <path d="M100,100 C125,85 155,105 145,140 C135,175 80,185 50,155 C15,120 25,55 75,30 C125,5 180,45 185,100" fill="none" stroke="url(#compactArmGrad1)" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M100,100 C75,115 45,95 55,60 C65,25 120,15 150,45 C185,80 175,145 125,170 C75,195 20,155 15,100" fill="none" stroke="url(#compactArmGrad1)" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M100,100 C115,75 145,80 155,110 C165,145 125,175 85,165 C40,155 20,105 40,60" fill="none" stroke="url(#compactArmGrad2)" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M100,100 C85,125 55,120 45,90 C35,55 75,25 115,35 C160,45 180,95 160,140" fill="none" stroke="url(#compactArmGrad2)" stroke-width="14" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div id="compactSearchSlot"></div>
+
+    <div class="compact-nav-right">
+        <a href="#searchInput" class="c-nav-btn active" onclick="setSearch('', this)" title="Web">
+            <i class="fa-solid fa-globe"></i> <span>Web</span>
+        </a>
+        <a href="#searchInput" class="c-nav-btn" onclick="setSearch('isch', this)" title="Images">
+            <i class="fa-solid fa-image"></i> <span>Images</span>
+        </a>
+        <a href="#searchInput" class="c-nav-btn" onclick="setSearch('vid', this)" title="Videos">
+            <i class="fa-solid fa-video"></i> <span>Videos</span>
+        </a>
+        <a href="/inventory" class="c-nav-btn c-nav-gold" title="Home Services">
+            <i class="fa-solid fa-screwdriver-wrench"></i> <span>Public Home Services</span>
+        </a>
+        <a href="/business.html" class="c-nav-btn" style="border-color:#38bdf8; color:#38bdf8;" title="Tools & Deals">
+            <i class="fa-solid fa-briefcase"></i> <span>Tools & Deals</span>
+        </a>
+        <a href="/business.html#deals" class="c-nav-btn" style="border-color:#4ade80; color:#4ade80;" title="Amazon Deals">
+            <i class="fa-solid fa-cart-shopping"></i> <span>Amazon Deals</span>
+        </a>
+        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" class="c-nav-btn nav-download-pill" title="Download GK GALAXY Browser for Windows" download>
+            <i class="fa-brands fa-windows" style="color:#fde047;"></i> <span>Get Browser</span>
+        </a>
+        <button type="button" class="c-nav-btn" onclick="openCityModal()" title="Weather">
+            <i class="fa-solid fa-cloud-sun" style="color:#fde047;"></i> <span id="compactWeatherText">29°C</span>
+        </button>
+    </div>
+</div>
+
+<!-- GALAXY Top Navigation -->
+<nav class="galaxy-nav">
+    <div class="nav-left">
+        <div class="top-left-gk">GK</div>
+        <a href="#searchInput" class="nav-item active" onclick="setSearch('', this)">
+            <i class="fa-solid fa-globe"></i> Web
+        </a>
+        <a href="#searchInput" class="nav-item" onclick="setSearch('isch', this)">
+            <i class="fa-solid fa-image"></i> Images
+        </a>
+        <a href="#searchInput" class="nav-item" onclick="setSearch('vid', this)">
+            <i class="fa-solid fa-video"></i> Videos
+        </a>
+        <a href="/inventory" class="nav-item" style="color: #fde047; border-color: rgba(253, 224, 71, 0.4);">
+            <i class="fa-solid fa-screwdriver-wrench"></i> Public Home Services
+        </a>
+        <a href="/business.html" class="nav-item" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.5);">
+            <i class="fa-solid fa-briefcase"></i> Tools & Deals
+        </a>
+        <a href="/business.html#deals" class="nav-item" style="color: #4ade80; border-color: rgba(74, 222, 128, 0.5);">
+            <i class="fa-solid fa-cart-shopping"></i> Amazon Deals
+        </a>
+    </div>
+    
+    <div class="nav-right">
+        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" class="nav-item nav-download-pill" title="Download GK GALAXY Desktop Browser (Windows 64-bit)" download>
+            <i class="fa-brands fa-windows" style="color:#fde047;"></i> Download Browser
+        </a>
+        <div id="liveWeatherWidget" class="weather-pill" onclick="openCityModal()" title="Click to change city">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span id="weatherText">Chennai • --°C</span>
+        </div>
+        <div id="accountNav" class="nav-item">
+            <a href="/login.html" style="color:inherit;text-decoration:none;">
+                <i class="fa-solid fa-right-to-bracket"></i> Login / Register
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <header>
+        <div class="home-brand">
+            <div class="home-earth-wrapper">
+                <div class="home-earth-area">
+                    <div class="home-earth"></div>
+                </div>
+            </div>
+            <div class="brand-center">
+                <div class="logo">GALAXY</div>
+                <div class="tagline">Explore Your Digital Universe</div>
+            </div>
+            <div class="galaxy-wrapper">
+                <div class="galaxy-animation">
+                    <svg class="galaxy-svg" viewBox="0 0 200 200">
+                        <defs>
+                            <radialGradient id="armGrad1" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                                <stop offset="30%" stop-color="#fde047" stop-opacity="0.75"/>
+                                <stop offset="65%" stop-color="#f97316" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="armGrad2" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+                                <stop offset="40%" stop-color="#c084fc" stop-opacity="0.5"/>
+                                <stop offset="80%" stop-color="#38bdf8" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#020412" stop-opacity="0"/>
+                            </radialGradient>
+                            <filter id="nebulaBlur">
+                                <feGaussianBlur stdDeviation="3.2" />
+                            </filter>
+                        </defs>
+                        <g filter="url(#nebulaBlur)">
+                            <path d="M100,100 C125,85 155,105 145,140 C135,175 80,185 50,155 C15,120 25,55 75,30 C125,5 180,45 185,100" fill="none" stroke="url(#armGrad1)" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M100,100 C75,115 45,95 55,60 C65,25 120,15 150,45 C185,80 175,145 125,170 C75,195 20,155 15,100" fill="none" stroke="url(#armGrad1)" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M100,100 C115,75 145,80 155,110 C165,145 125,175 85,165 C40,155 20,105 40,60" fill="none" stroke="url(#armGrad2)" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M100,100 C85,125 55,120 45,90 C35,55 75,25 115,35 C160,45 180,95 160,140" fill="none" stroke="url(#armGrad2)" stroke-width="10" stroke-linecap="round"/>
+                        </g>
+                        <circle cx="135" cy="85" r="1.3" fill="#fff"/>
+                        <circle cx="65" cy="115" r="1.2" fill="#fde047"/>
+                        <circle cx="120" cy="145" r="1.4" fill="#fff"/>
+                        <circle cx="80" cy="55" r="1.2" fill="#bae6fd"/>
+                        <circle cx="155" cy="120" r="1.1" fill="#f5d0fe"/>
+                        <circle cx="45" cy="80" r="1.3" fill="#fff"/>
+                        <circle cx="110" cy="40" r="1.1" fill="#fde047"/>
+                        <circle cx="90" cy="160" r="1.2" fill="#fff"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- GALAXY Search Form -->
+    <form class="search-box" id="galaxySearchForm">
+        <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
+        <input type="text" name="q" id="searchInput" placeholder="Search the Galaxy..." autocomplete="off" required>
+        <button type="button" class="mic-btn" id="voiceBtn" title="Voice Search">
+            <i class="fa-solid fa-microphone"></i>
+        </button>
+        <button type="button" class="lens-btn" onclick="setSearch('isch')" title="Search Images">
+            <i class="fa-solid fa-camera"></i>
+        </button>
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- GK GALAXY Desktop Browser Download Banner -->
+    <div class="galaxy-browser-cta" id="desktopDownloadBanner">
+        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" class="galaxy-win-download-btn" download>
+            <i class="fa-brands fa-windows win-icon"></i>
+            <span>Download GK GALAXY Browser for Windows</span>
+            <span class="meta-badge">v1.0.0 • 64-bit</span>
+            <i class="fa-solid fa-download"></i>
+        </a>
+    </div>
+
+    <div id="suggestions" class="suggestions"></div>
+
+    <!-- 1. GALAXY AI Summary Box -->
+    <div id="aiAnswerBox">
+        <div class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> GALAXY AI Instant Answer</div>
+        <p id="aiAnswerText"></p>
+    </div>
+
+    <div id="resultsCount"></div>
+    <div id="searchResults"></div>
+
+    <div class="history-box">
+        <h3>Recent Searches</h3>
+        <div id="searchHistory"></div>
+        <button type="button" onclick="clearHistory()">Clear History</button>
+    </div>
+
+    <!-- Dynamic Shortcuts + Add Shortcut Button -->
+    <div class="shortcuts" id="shortcutsContainer"></div>
+
+    <!-- 2. GALAXY Cosmic Live News Feed -->
+    <section class="news-section">
+        <div class="news-header">
+            <div class="news-title"><i class="fa-solid fa-satellite-dish"></i> GALAXY Live Cosmic Feed</div>
+            <div class="news-tabs">
+                <button type="button" class="news-tab active" onclick="loadGalaxyNews('Tamil Nadu Chennai India News', this)">Top India</button>
+                <button type="button" class="news-tab" onclick="loadGalaxyNews('Technology AI Innovation', this)">Technology</button>
+                <button type="button" class="news-tab" onclick="loadGalaxyNews('ISRO NASA Space Astronomy', this)">Space</button>
+            </div>
+        </div>
+        <div class="news-grid" id="newsGrid">
+            <div class="news-card"><p>Loading cosmic headlines...</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 8px; font-size: 13px;">
+            <a href="/about#about" style="color:#93c5fd; text-decoration:none; margin:0 10px;">About GALAXY</a> •
+            <a href="/about#privacy" style="color:#93c5fd; text-decoration:none; margin:0 10px;">Privacy Policy</a> •
+            <a href="/about#contact" style="color:#93c5fd; text-decoration:none; margin:0 10px;">Contact Us</a> •
+            <a href="/inventory" style="color:#fde047; text-decoration:none; margin:0 10px;">Public Home Services</a> •
+            <a href="/business.html" style="color:#38bdf8; text-decoration:none; margin:0 10px;">Tools & Deals</a> •
+            <a href="/business.html#deals" style="color:#4ade80; text-decoration:none; margin:0 10px;">Amazon Deals</a> •
+            <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" style="color:#a78bfa; text-decoration:none; margin:0 10px;" download>Download Windows Browser</a>
+        </div>
+        <div>© 2026 GK GALAXY Search – Explore Beyond Limits</div>
+    </footer>
+</div>
+
+<!-- Add Shortcut Modal -->
+<div id="shortcutModal" class="galaxy-modal-overlay">
+    <div class="galaxy-modal">
+        <h3>Add New Shortcut</h3>
+        <input type="text" id="shortcutNameInput" placeholder="Name (e.g., WhatsApp Web)">
+        <input type="url" id="shortcutUrlInput" placeholder="URL (e.g., https://web.whatsapp.com)">
+        <div class="modal-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal('shortcutModal')">Cancel</button>
+            <button type="button" class="btn-save" onclick="saveNewShortcut()">Add</button>
+        </div>
+    </div>
+</div>
+
+<!-- Change Weather City Modal -->
+<div id="cityModal" class="galaxy-modal-overlay">
+    <div class="galaxy-modal">
+        <h3>Set Weather City</h3>
+        <input type="text" id="weatherCityInput" placeholder="Enter city name (e.g., Chennai, Madurai)">
+        <div class="modal-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal('cityModal')">Cancel</button>
+            <button type="button" class="btn-save" onclick="saveWeatherCity()">Update</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+(async function () {
+    const accountNav = document.getElementById("accountNav");
+
+    try {
+        const response = await fetch("/api/me", {
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (data.authenticated && data.user) {
+            accountNav.innerHTML = "";
+
+            const profile = document.createElement("span");
+            profile.innerHTML = '<i class="fa-solid fa-circle-user"></i> My Account';
+
+            const email = document.createElement("span");
+            email.textContent = data.user.email;
+            email.style.marginLeft = "8px";
+
+            const logoutBtn = document.createElement("button");
+            logoutBtn.type = "button";
+            logoutBtn.textContent = "Logout";
+            logoutBtn.style.marginLeft = "12px";
+            logoutBtn.style.cursor = "pointer";
+
+            logoutBtn.addEventListener("click", async function () {
+                try {
+                    await fetch("/api/logout", {
+                        method: "POST",
+                        credentials: "same-origin"
+                    });
+
+                    window.location.reload();
+                } catch (error) {
+                    alert("Logout failed. Please try again.");
+                }
+            });
+
+            accountNav.appendChild(profile);
+            accountNav.appendChild(email);
+            accountNav.appendChild(logoutBtn);
+        }
+    } catch (error) {
+        console.error("GALAXY Account Error:", error);
+    }
+})();
+</script>
+
+<script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+</script>
+
+</body>
+</html>
