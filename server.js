@@ -135,6 +135,45 @@ function getSession(req) {
     return { token, session };
 }
 
+// GALAXY SEO: ROBOTS.TXT & SITEMAP.XML FOR GOOGLE SEARCH INDEXING
+app.get("/robots.txt", (req, res) => {
+    res.type("text/plain");
+    res.send(
+`User-agent: *
+Allow: /
+Sitemap: https://jk-galaxy-search.onrender.com/sitemap.xml`
+    );
+});
+
+app.get("/sitemap.xml", (req, res) => {
+    res.type("application/xml");
+    res.send(
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/inventory</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/business.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>`
+    );
+});
+
 // GALAXY HOME PAGE
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
@@ -458,6 +497,15 @@ app.get("/api/status", (req, res) => {
 const officialSites = {
     "google": { title: "Google", url: "https://www.google.com", host: "google.com" },
     "google search": { title: "Google Search", url: "https://www.google.com", host: "google.com" },
+    "gemini": { title: "Google Gemini AI", url: "https://gemini.google.com", host: "gemini.google.com" },
+    "google gemini": { title: "Google Gemini AI", url: "https://gemini.google.com", host: "gemini.google.com" },
+    "gemini ai": { title: "Google Gemini AI", url: "https://gemini.google.com", host: "gemini.google.com" },
+    "sabarimala": { title: "Sabarimala Online Virtual-Q Booking", url: "https://sabarimalaonline.org", host: "sabarimalaonline.org" },
+    "sabarimala online": { title: "Sabarimala Online Virtual-Q Booking", url: "https://sabarimalaonline.org", host: "sabarimalaonline.org" },
+    "sabarimalai": { title: "Sabarimala Online Virtual-Q Booking", url: "https://sabarimalaonline.org", host: "sabarimalaonline.org" },
+    "sabarimalai online": { title: "Sabarimala Online Virtual-Q Booking", url: "https://sabarimalaonline.org", host: "sabarimalaonline.org" },
+    "sabarimala ticket": { title: "Sabarimala Online Virtual-Q Booking", url: "https://sabarimalaonline.org", host: "sabarimalaonline.org" },
+    "sabarimala virtual q": { title: "Sabarimala Online Virtual-Q Booking", url: "https://sabarimalaonline.org", host: "sabarimalaonline.org" },
     "youtube": { title: "YouTube", url: "https://www.youtube.com", host: "youtube.com" },
     "wikipedia": { title: "Wikipedia", url: "https://www.wikipedia.org", host: "wikipedia.org" },
     "facebook": { title: "Facebook", url: "https://www.facebook.com", host: "facebook.com" },
@@ -710,6 +758,13 @@ app.get("/api/web-search", async (req, res) => {
         let formattedResults = data.results || [];
 
         if (searchType === "") {
+            // தவறான/போலி டொமைன்களை தேடல் முடிவுகளிலிருந்து நீக்கவும்
+            const blockedHosts = ["gemini-ai.co", "sabarimalaonline.com"];
+            formattedResults = formattedResults.filter(item => {
+                const host = getResultHost(item.url);
+                return !blockedHosts.includes(host) && !host.startsWith("translate.google.");
+            });
+
             const normalizedQuery = normalizeSearchText(rawQuery);
             const cleanedQuery = normalizedQuery
                 .replace(/\b(official|website|site|login|home|portal|online)\b/g, "")
@@ -719,9 +774,7 @@ app.get("/api/web-search", async (req, res) => {
 
             if (official) {
                 formattedResults = formattedResults.filter(item => {
-                    const host = getResultHost(item.url);
-                    return !host.startsWith("translate.google.") &&
-                           item.url !== official.url &&
+                    return item.url !== official.url &&
                            item.url !== official.url + "/";
                 });
 
