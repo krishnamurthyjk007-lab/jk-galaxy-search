@@ -1,24 +1,39 @@
 {
+  "id": "https://jk-galaxy-search.onrender.com/",
   "name": "GK GALAXY Search",
   "short_name": "GK GALAXY",
-  "description": "Explore Your Digital Universe with GK GALAXY Search",
+  "description": "Explore Your Digital Universe with GK GALAXY Search, Public Home Services, Tools & Deals.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#050b24",
   "theme_color": "#050b24",
-  "orientation": "portrait-primary",
+  "orientation": "any",
+  "categories": ["utilities", "productivity", "shopping"],
   "icons": [
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
