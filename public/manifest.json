@@ -1,18 +1,24 @@
 {
-    "name": "JK GALAXY Search & Browser",
-    "short_name": "GALAXY",
-    "description": "Explore Your Digital Universe — Fast Search, Live Cosmic Feed & Public Home Services",
-    "start_url": "/",
-    "display": "standalone",
-    "background_color": "#0b0f19",
-    "theme_color": "#1a73e8",
-    "orientation": "any",
-    "icons": [
-      {
-        "src": "https://cdn-icons-png.flaticon.com/512/3212/3212567.png",
-        "sizes": "512x512",
-        "type": "image/png",
-        "purpose": "any maskable"
-      }
-    ]
-  }
+  "name": "GK GALAXY Search",
+  "short_name": "GK GALAXY",
+  "description": "Explore Your Digital Universe with GK GALAXY Search",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b24",
+  "theme_color": "#050b24",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
