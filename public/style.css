@@ -1224,6 +1224,10 @@ footer {
    MOBILE RESPONSIVE NAVIGATION & APP BUTTONS
    ======================================== */
 @media (max-width: 768px) {
+    .container {
+        padding-top: 155px;
+    }
+
     /* 1. மேல் மெனு பட்டன்கள் வெட்டப்படாமல் வரிசையாக மடங்கித் தெரிய (Wrap) */
     .galaxy-nav {
         flex-wrap: wrap;
