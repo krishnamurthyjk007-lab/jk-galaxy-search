@@ -1221,50 +1221,104 @@ footer {
 }
 
 /* ========================================
-   MOBILE RESPONSIVE NAVIGATION & APP BUTTONS
+   MOBILE CLEAN TOP BAR + GLOWING DROPDOWN
    ======================================== */
 @media (max-width: 768px) {
     .container {
-        padding-top: 96px;
+        padding-top: 84px;
     }
 
     .galaxy-nav {
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
-        gap: 8px;
+        justify-content: space-between;
+        gap: 6px;
         padding: 8px 10px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
         pointer-events: auto;
-    }
-
-    .galaxy-nav::-webkit-scrollbar {
-        display: none;
-    }
-
-    .nav-left,
-    .nav-right {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
     }
 
     .top-left-gk {
         font-size: 28px;
-        margin-right: 4px;
+        margin-right: 2px;
         flex-shrink: 0;
     }
 
-    .galaxy-nav .nav-item,
-    .weather-pill {
-        font-size: 12px;
-        padding: 6px 12px;
-        white-space: nowrap;
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 5px;
         flex-shrink: 0;
+    }
+
+    /* Web, Images, Videos மட்டும் மேல் வரியில் சுருக்கமாகத் தெரிய */
+    .galaxy-nav .nav-item {
+        font-size: 11.5px;
+        padding: 6px 9px;
+        white-space: nowrap;
+    }
+
+    /* மற்ற பட்டன்களை ஆரம்பத்தில் மறைத்து, Dropdown திறக்கும்போது மட்டும் காட்ட */
+    .galaxy-nav:not(.mobile-menu-open) .nav-left > a.nav-item:nth-of-type(n+4),
+    .galaxy-nav:not(.mobile-menu-open) .nav-right {
+        display: none;
+    }
+
+    /* வலது ஓரத்தில் பளிச்சென்று தெரியும் Arrow Dropdown பட்டன் */
+    .galaxy-nav::after {
+        content: "More ▼";
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #050b24;
+        background: linear-gradient(135deg, #fde047, #f59e0b);
+        border: 1px solid #ffffff;
+        box-shadow: 0 0 12px rgba(253, 224, 71, 0.7);
+        cursor: pointer;
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    /* Dropdown திறந்த நிலையில் இருக்கும்போது */
+    .galaxy-nav.mobile-menu-open {
+        flex-wrap: wrap;
+        background: rgba(5, 11, 36, 0.96);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(253, 224, 71, 0.45);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+        padding-bottom: 14px;
+    }
+
+    .galaxy-nav.mobile-menu-open::after {
+        content: "Close ▲";
+        background: #ef4444;
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+    }
+
+    .galaxy-nav.mobile-menu-open .nav-left {
+        display: contents;
+    }
+
+    .galaxy-nav.mobile-menu-open .nav-left > a.nav-item:nth-of-type(n+4) {
+        display: inline-flex;
+        order: 3;
+        margin-top: 6px;
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    .galaxy-nav.mobile-menu-open .nav-right {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        order: 4;
+        margin-top: 8px;
     }
 
     /* மொபைலில் Windows (.exe) பட்டனை மறைத்தல் */
