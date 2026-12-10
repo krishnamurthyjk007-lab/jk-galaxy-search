@@ -1225,41 +1225,53 @@ footer {
    ======================================== */
 @media (max-width: 768px) {
     .container {
-        padding-top: 155px;
+        padding-top: 112px;
     }
 
-    /* 1. மேல் மெனு பட்டன்கள் வெட்டப்படாமல் வரிசையாக மடங்கித் தெரிய (Wrap) */
     .galaxy-nav {
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 10px 12px;
-        justify-content: space-between;
-    }
-
-    .nav-left {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
-        width: 100%;
         align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 8px 10px;
     }
 
-    .nav-left .nav-item {
-        font-size: 12px;
-        padding: 6px 11px;
-        white-space: nowrap;
+    /* .nav-left மற்றும் .nav-right இரண்டையும் ஒரே வரிசையில் பகிர்ந்து கொள்ள வைத்தல் */
+    .nav-left {
+        display: contents;
     }
 
     .nav-right {
         display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 100%;
-        justify-content: flex-start;
-        margin-top: 2px;
+        align-items: center;
+        gap: 6px;
+        order: 2;
+        margin-left: auto;
     }
 
-    /* 2. மொபைலில் Windows (.exe) பட்டனை மறைத்து Android & 1-Click Install மட்டும் காட்ட */
+    /* முதல் வரி: GK லோகோ + வலது ஓரத்தில் Weather & Login */
+    .top-left-gk {
+        order: 1;
+        font-size: 28px;
+        margin-right: 4px;
+    }
+
+    .weather-pill,
+    #accountNav.nav-item {
+        padding: 5px 10px;
+        font-size: 11.5px;
+    }
+
+    /* இரண்டாவது வரி: Web, Images, Videos, Public Home Services, Tools & Deals, Amazon Deals */
+    .nav-left .nav-item {
+        order: 3;
+        font-size: 11.5px;
+        padding: 5px 10px;
+        white-space: nowrap;
+    }
+
+    /* மொபைலில் Windows (.exe) பட்டனை மறைத்தல் */
     #winDownloadBtn {
         display: none !important;
     }
