@@ -1219,3 +1219,44 @@ footer {
     .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .image-card img { height: 125px; }
 }
+
+/* ========================================
+   MOBILE RESPONSIVE NAVIGATION & APP BUTTONS
+   ======================================== */
+@media (max-width: 768px) {
+    /* 1. மேல் மெனு பட்டன்கள் வெட்டப்படாமல் வரிசையாக மடங்கித் தெரிய (Wrap) */
+    .galaxy-nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        justify-content: space-between;
+    }
+
+    .nav-left {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+        align-items: center;
+    }
+
+    .nav-left .nav-item {
+        font-size: 12px;
+        padding: 6px 11px;
+        white-space: nowrap;
+    }
+
+    .nav-right {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 2px;
+    }
+
+    /* 2. மொபைலில் Windows (.exe) பட்டனை மறைத்து Android & 1-Click Install மட்டும் காட்ட */
+    #winDownloadBtn {
+        display: none !important;
+    }
+}
