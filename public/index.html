@@ -383,6 +383,16 @@ form-action 'self';
         }
       });
     }
+
+    // Mobile Dropdown Toggle
+    const galaxyNav = document.querySelector(".galaxy-nav");
+    if (galaxyNav) {
+      galaxyNav.addEventListener("click", (e) => {
+        if (e.target === galaxyNav && window.innerWidth <= 768) {
+          galaxyNav.classList.toggle("mobile-menu-open");
+        }
+      });
+    }
 </script>
 
 </body>
