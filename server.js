@@ -510,7 +510,10 @@ const officialSites = {
     "wikipedia": { title: "Wikipedia", url: "https://www.wikipedia.org", host: "wikipedia.org" },
     "facebook": { title: "Facebook", url: "https://www.facebook.com", host: "facebook.com" },
     "instagram": { title: "Instagram", url: "https://www.instagram.com", host: "instagram.com" },
-    "whatsapp": { title: "WhatsApp", url: "https://www.whatsapp.com", host: "whatsapp.com" },
+    "whatsapp": { title: "WhatsApp Web", url: "https://web.whatsapp.com", host: "web.whatsapp.com" },
+    "whatsapp web": { title: "WhatsApp Web", url: "https://web.whatsapp.com", host: "web.whatsapp.com" },
+    "wa web": { title: "WhatsApp Web", url: "https://web.whatsapp.com", host: "web.whatsapp.com" },
+    "whatsapp download": { title: "Download WhatsApp", url: "https://www.whatsapp.com/download", host: "whatsapp.com" },
     "gmail": { title: "Gmail", url: "https://mail.google.com", host: "mail.google.com" },
     "google maps": { title: "Google Maps", url: "https://maps.google.com", host: "maps.google.com" },
     "nasa": { title: "NASA", url: "https://www.nasa.gov", host: "nasa.gov" },
@@ -622,32 +625,36 @@ function getOfficialMatchScore(result, query) {
     let score = 0;
 
     if (compactQuery.length >= 2 && domainName === compactQuery) {
-        score += 150;
+        score += 180;
     } else if (compactQuery.length >= 3 && domainName.includes(compactQuery)) {
-        score += 80;
+        score += 100;
+    }
+
+    if (host.endsWith(".gov.in") || host.endsWith(".nic.in") || host.endsWith(".org")) {
+        score += 45;
     }
 
     const queryWords = normalizedQuery.split(" ").filter(word => word.length >= 3);
     for (const word of queryWords) {
         if (domainName.includes(word)) {
-            score += 30;
+            score += 35;
         }
         if (normalizedTitle.includes(word)) {
-            score += 10;
+            score += 15;
         }
     }
 
     try {
         const parsedUrl = new URL(result.url);
         if (parsedUrl.pathname === "/" || parsedUrl.pathname === "") {
-            score += 50;
+            score += 60;
         } else if (parsedUrl.pathname.split("/").filter(Boolean).length === 1) {
-            score += 20;
+            score += 25;
         }
     } catch (e) {}
 
     if (normalizedTitle.includes("official")) {
-        score += 25;
+        score += 30;
     }
 
     return score;
