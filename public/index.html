@@ -10,7 +10,7 @@ script-src 'self' 'unsafe-inline';
 style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
 img-src 'self' data: blob: https:;
 font-src 'self' data: https://cdnjs.cloudflare.com;
-connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com;
+connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com https://api.github.com;
 frame-src https://www.youtube.com https://www.youtube-nocookie.com;
 object-src 'none';
 base-uri 'self';
@@ -197,18 +197,22 @@ form-action 'self';
         <button type="submit">Search</button>
     </form>
 
-    <!-- GK GALAXY Windows & Android App Download Buttons -->
+    <!-- GK GALAXY Windows, Android & Instant Install Buttons -->
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 4px;">
-        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" download style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
+        <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
             <i class="fa-brands fa-windows" style="color: #fde047;"></i>
             <span>Windows Browser (.exe)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
         </a>
-        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK-GALAXY-Android.apk" download style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
+        <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK-GALAXY-Android.apk" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
             <i class="fa-brands fa-android" style="color: #fde047;"></i>
             <span>Android App (.apk)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
         </a>
+        <button type="button" id="pwaInstallBtn" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(234, 179, 8, 0.92); color: #050b24; border: 1px solid #ffffff; font-size: 13px; font-weight: 700; cursor: pointer;">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Install App (1-Click)</span>
+        </button>
     </div>
 
     <div id="suggestions" class="suggestions"></div>
@@ -340,6 +344,43 @@ form-action 'self';
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+
+    // Auto-detect latest GitHub Release assets (.exe & .apk) so users never see 404
+    (async function () {
+      try {
+        const res = await fetch("https://api.github.com/repos/krishnamurthyjk007-lab/jk-galaxy-search/releases/latest");
+        if (res.ok) {
+          const release = await res.json();
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const exeAsset = assets.find(a => a.name && a.name.toLowerCase().endsWith(".exe"));
+          const apkAsset = assets.find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+          const winBtn = document.getElementById("winDownloadBtn");
+          const apkBtn = document.getElementById("apkDownloadBtn");
+          if (winBtn && exeAsset) winBtn.href = exeAsset.browser_download_url;
+          if (apkBtn && apkAsset) apkBtn.href = apkAsset.browser_download_url;
+        }
+      } catch (e) {}
+    })();
+
+    // 1-Click PWA Install Handler for All Phones & Desktops
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    const pwaInstallBtn = document.getElementById("pwaInstallBtn");
+    if (pwaInstallBtn) {
+      pwaInstallBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        } else {
+          alert("To install GK GALAXY App: Tap the browser menu (⋮ or Share) and select 'Install app' or 'Add to Home screen'.");
+        }
       });
     }
 </script>
