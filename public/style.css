@@ -1225,50 +1225,46 @@ footer {
    ======================================== */
 @media (max-width: 768px) {
     .container {
-        padding-top: 112px;
+        padding-top: 96px;
     }
 
     .galaxy-nav {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 6px;
+        gap: 8px;
         padding: 8px 10px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        pointer-events: auto;
     }
 
-    /* .nav-left மற்றும் .nav-right இரண்டையும் ஒரே வரிசையில் பகிர்ந்து கொள்ள வைத்தல் */
-    .nav-left {
-        display: contents;
+    .galaxy-nav::-webkit-scrollbar {
+        display: none;
     }
 
+    .nav-left,
     .nav-right {
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
-        gap: 6px;
-        order: 2;
-        margin-left: auto;
+        gap: 8px;
+        flex-shrink: 0;
     }
 
-    /* முதல் வரி: GK லோகோ + வலது ஓரத்தில் Weather & Login */
     .top-left-gk {
-        order: 1;
         font-size: 28px;
         margin-right: 4px;
+        flex-shrink: 0;
     }
 
-    .weather-pill,
-    #accountNav.nav-item {
-        padding: 5px 10px;
-        font-size: 11.5px;
-    }
-
-    /* இரண்டாவது வரி: Web, Images, Videos, Public Home Services, Tools & Deals, Amazon Deals */
-    .nav-left .nav-item {
-        order: 3;
-        font-size: 11.5px;
-        padding: 5px 10px;
+    .galaxy-nav .nav-item,
+    .weather-pill {
+        font-size: 12px;
+        padding: 6px 12px;
         white-space: nowrap;
+        flex-shrink: 0;
     }
 
     /* மொபைலில் Windows (.exe) பட்டனை மறைத்தல் */
