@@ -27,18 +27,18 @@ if (!fs.existsSync(SALES_FILE)) {
     fs.writeFileSync(SALES_FILE, JSON.stringify([], null, 2));
 }
 
-// GALAXY CONTENT SECURITY POLICY
+// GALAXY CONTENT SECURITY POLICY (Google AdSense + Tools Compatible)
 app.use((req, res, next) => {
     res.setHeader(
         "Content-Security-Policy",
         [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline'",
+            "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://www.googletagservices.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
             "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
             "img-src 'self' data: blob: https:",
             "font-src 'self' data: https://cdnjs.cloudflare.com",
-            "connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com",
-            "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+            "connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com https://inputtools.google.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
+            "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'"
@@ -47,7 +47,6 @@ app.use((req, res, next) => {
 
     next();
 });
-
 app.use(express.static(__dirname));
 
 // GALAXY SESSION & OTP STORAGE
