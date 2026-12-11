@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GK GALAXY Hub - Free Tools, Deals & Local Business Ads</title>
+  <!-- Google AdSense Verification & Auto Ads -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4642565872776149"
+       crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -245,7 +248,7 @@
       </div>
     </div>
 
-    <!-- 2. AFFILIATE DEALS SECTION (1st Menu = Amazon Home Page + 3 Existing Menus with tag=gkgalaxy07-21) -->
+    <!-- 2. AFFILIATE DEALS SECTION -->
     <div id="deals" class="section">
       <h2 data-ta="🛒 இன்றைய சிறப்பு Amazon சலுகைகள் (Today's Best Deals)" data-en="🛒 Today's Best Amazon Deals">🛒 இன்றைய சிறப்பு Amazon சலுகைகள் (Today's Best Deals)</h2>
       <div class="grid">
@@ -341,7 +344,6 @@
   </div>
 
   <script>
-    // உங்கள் WhatsApp Business எண்ணை இங்கே மாற்றவும் (உதா: "919840375625")
     const ADMIN_WHATSAPP = "919840375625";
     let currentLang = "ta";
 
@@ -375,7 +377,6 @@
       showTab('deals', document.getElementById('navDeals'));
     }
 
-    // 1. Tanglish to Tamil Transliteration via Google Input API
     const tamilBox = document.getElementById('tamilInput');
     tamilBox.addEventListener('keyup', async function(e) {
       if (e.key === ' ' || e.key === 'Enter') {
@@ -401,7 +402,6 @@
       alert(currentLang === 'ta' ? 'தமிழ் உரை Copy செய்யப்பட்டது!' : 'Tamil text copied!');
     }
 
-    // 2. QR Code Generator
     function generateQR() {
       const text = document.getElementById('qrText').value.trim();
       const box = document.getElementById('qrResult');
@@ -414,7 +414,6 @@
       `;
     }
 
-    // 3. Image Compressor
     function compressImage() {
       const fileInput = document.getElementById('imgInput');
       const quality = parseFloat(document.getElementById('imgQuality').value);
@@ -450,7 +449,6 @@
       reader.readAsDataURL(file);
     }
 
-    // 4. EMI & GST Calculator
     function calculateFinance() {
       const P = parseFloat(document.getElementById('calcAmount').value) || 0;
       const annualRate = parseFloat(document.getElementById('calcRate').value) || 0;
@@ -464,7 +462,6 @@
         : `📌 <strong>Monthly EMI:</strong> ₹${Math.round(emi).toLocaleString('en-IN')} / month<br>📌 <strong>GST (${annualRate}%):</strong> ₹${Math.round(gstAmount).toLocaleString('en-IN')} (Total: ₹${Math.round(P + gstAmount).toLocaleString('en-IN')})`;
     }
 
-    // 5. Send Local Ad Request Directly to Admin WhatsApp Business
     function submitAdToWhatsApp() {
       const name = document.getElementById('bizName').value.trim();
       const area = document.getElementById('bizArea').value.trim();
