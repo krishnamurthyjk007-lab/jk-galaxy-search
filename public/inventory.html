@@ -344,7 +344,7 @@
 <div class="modal-overlay" id="adminPinModal">
     <div class="modal-box">
         <h3 id="pinModalTitle">நிர்வாகி சரிபார்ப்பு (Admin Verification)</h3>
-        <p id="pinModalDesc" style="font-size:13px; color:#475569; margin:0 0 12px 0;">உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும் (Default PIN: 1234):</p>
+        <p id="pinModalDesc" style="font-size:13px; color:#475569; margin:0 0 12px 0;">உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும் (Default PIN: 2037):</p>
         <input type="password" id="adminPinInput" maxlength="6" placeholder="PIN உள்ளிடவும்" onkeydown="if(event.key==='Enter') verifyAdminPin()">
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
             <button type="button" class="btn btn-del" id="pinCancelBtn" onclick="closeModal('adminPinModal')">ரத்து செய்</button>
@@ -378,8 +378,8 @@
 </div>
 
 <script>
-    const ADMIN_PIN = "1234"; // Change this PIN anytime
-    const OWNER_WHATSAPP = "919840000000"; // Replace with your WhatsApp number (with 91)
+    const ADMIN_PIN = "2037"; // Change this PIN anytime
+    const OWNER_WHATSAPP = "918608222086"; // Replace with your WhatsApp number (with 91)
 
     let isAdminUnlocked = sessionStorage.getItem('galaxyAdminUnlocked') === 'true';
     let currentLang = localStorage.getItem('galaxyInvLang') || 'ta';
@@ -817,7 +817,7 @@
             thSaleItems: "பொருள் / சர்வீஸ் விவரம்",
             thSaleAmt: "தொகை (Rs.)",
             pinModalTitle: "நிர்வாகி சரிபார்ப்பு",
-            pinModalDesc: "உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும் (Default PIN: 1234):",
+            pinModalDesc: "உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும்:",
             phPin: "PIN உள்ளிடவும்",
             pinCancelBtn: "ரத்து செய்",
             pinUnlockBtn: "உள்நுழைக",
@@ -927,7 +927,7 @@
             thSaleItems: "Items / Services",
             thSaleAmt: "Amount (Rs.)",
             pinModalTitle: "Admin Verification",
-            pinModalDesc: "Enter your 4-digit Admin PIN (Default PIN: 1234):",
+            pinModalDesc: "Enter your 4-digit Admin PIN:",
             phPin: "Enter PIN",
             pinCancelBtn: "Cancel",
             pinUnlockBtn: "Unlock Admin Desk",
