@@ -153,10 +153,10 @@
                 </div>
             </div>
             <div class="brand-center">
-                <h1 class="logo" style="margin:0;">GK GALAXY</h1>
+                <div class="logo">GALAXY</div>
                 <div class="tagline">Explore Your Digital Universe</div>
             </div>
-            <div class="galaxy-wrapper">
+            <div class="galaxy-wrapper" style="pointer-events: none;">
                 <div class="galaxy-animation">
                     <svg class="galaxy-svg" viewBox="0 0 200 200">
                         <defs>
@@ -197,7 +197,7 @@
     </header>
 
     <!-- GALAXY Search Form -->
-    <form class="search-box" id="galaxySearchForm">
+    <form class="search-box" id="galaxySearchForm" style="position: relative; z-index: 20;">
         <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
         <input type="text" name="q" id="searchInput" placeholder="Search the Galaxy..." autocomplete="off" required>
         <button type="button" class="mic-btn" id="voiceBtn" title="Voice Search">
@@ -210,21 +210,21 @@
     </form>
 
     <!-- GK GALAXY Windows, Android & Instant Install Buttons -->
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 4px;">
+    <div style="position: relative; z-index: 999; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 4px;">
         <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/latest" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
             <i class="fa-brands fa-windows" style="color: #fde047;"></i>
             <span>Windows Browser (.exe)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
         </a>
-        <button type="button" id="apkDownloadBtn" onclick="triggerGalaxyInstall('android')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); font-size: 13px; font-weight: 600; cursor: pointer;">
+        <a id="apkDownloadBtn" href="#install-android" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer;">
             <i class="fa-brands fa-android" style="color: #fde047;"></i>
             <span>Android App (.apk / PWA)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
-        </button>
-        <button type="button" id="pwaInstallBtn" onclick="triggerGalaxyInstall('all')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(234, 179, 8, 0.92); color: #050b24; border: 1px solid #ffffff; font-size: 13px; font-weight: 700; cursor: pointer;">
+        </a>
+        <a id="pwaInstallBtn" href="#install-app" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(234, 179, 8, 0.92); color: #050b24; border: 1px solid #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; cursor: pointer;">
             <i class="fa-solid fa-mobile-screen-button"></i>
             <span>Install App (1-Click)</span>
-        </button>
+        </a>
     </div>
 
     <div id="suggestions" class="suggestions"></div>
@@ -301,18 +301,6 @@
     </div>
 </div>
 
-<!-- Install GK GALAXY App Guide Modal -->
-<div id="installGuideModal" class="galaxy-modal-overlay">
-    <div class="galaxy-modal" style="max-width: 420px; text-align: left;">
-        <h3 style="color:#fde047; margin-top:0;"><i class="fa-solid fa-rocket"></i> Install GK GALAXY App</h3>
-        <p id="installGuideText" style="font-size: 13.5px; line-height: 1.6; color: #e2e8f0;"></p>
-        <div class="modal-actions" style="margin-top: 14px;">
-            <a id="directApkFallbackLink" href="#" target="_blank" rel="noopener" style="display:none; padding:8px 14px; border-radius:8px; background:#10b981; color:#fff; text-decoration:none; font-size:13px; font-weight:600;">Download .APK</a>
-            <button type="button" class="btn-save" onclick="closeModal('installGuideModal')">OK, Got It</button>
-        </div>
-    </div>
-</div>
-
 <script src="script.js"></script>
 
 <script>
@@ -380,7 +368,6 @@
       deferredInstallPrompt = e;
     });
 
-    // Auto-detect latest GitHub Release assets (.exe & .apk)
     (async function () {
       try {
         const res = await fetch("https://api.github.com/repos/krishnamurthyjk007-lab/jk-galaxy-search/releases/latest");
@@ -396,36 +383,25 @@
       } catch (e) {}
     })();
 
-    async function triggerGalaxyInstall(mode) {
-      if (mode === "android" && latestApkUrl) {
-        window.open(latestApkUrl, "_blank");
+    async function handleInstallClick(e, type) {
+      e.preventDefault();
+      if (type === "android" && latestApkUrl) {
+        window.location.href = latestApkUrl;
         return;
       }
-
       if (deferredInstallPrompt) {
-        try {
-          deferredInstallPrompt.prompt();
-          await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          return;
-        } catch (err) {}
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
       }
-
-      const modal = document.getElementById("installGuideModal");
-      const text = document.getElementById("installGuideText");
-      const apkLink = document.getElementById("directApkFallbackLink");
-
-      if (latestApkUrl && apkLink) {
-        apkLink.href = latestApkUrl;
-        apkLink.style.display = "inline-block";
-      }
-
-      text.innerHTML =
-        "<strong>1. Android / Mobile:</strong> Chrome பிரவுசரின் மேல் வலது மூலையில் உள்ள <b>⋮ (3 புள்ளிகள்)</b> அழுத்தி <b>'Install app'</b> அல்லது <b>'Add to Home screen'</b> தேர்ந்தெடுக்கவும்.<br><br>" +
-        "<strong>2. Windows PC (Chrome / Edge):</strong> முகவரிப் பட்டியின் (Address Bar) வலது ஓரத்தில் உள்ள <b>Install (⊕ / 💻)</b> ஐகானை கிளிக் செய்யவும் — GK GALAXY App உடனடியாக Desktop-இல் நிறுவப்படும்!";
-
-      if (modal) modal.style.display = "flex";
+      alert("GK GALAXY App Install:\n\n1. இந்த முகவரியை Google Chrome பிரவுசரில் திறக்கவும்.\n2. மேல் வலது மூலையில் உள்ள 3 புள்ளிகளை (⋮) அழுத்தி 'Install app' அல்லது 'Add to Home screen' தேர்ந்தெடுக்கவும்.");
     }
+
+    const apkBtn = document.getElementById("apkDownloadBtn");
+    const pwaBtn = document.getElementById("pwaInstallBtn");
+    if (apkBtn) apkBtn.addEventListener("click", (e) => handleInstallClick(e, "android"));
+    if (pwaBtn) pwaBtn.addEventListener("click", (e) => handleInstallClick(e, "pwa"));
 
     // Mobile Dropdown Toggle
     const galaxyNav = document.querySelector(".galaxy-nav");
