@@ -15,20 +15,54 @@ const PORT = process.env.PORT || 3001;
 // REQUEST HANDLING
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static("public"));
 
-const DATA_FILE = path.join(__dirname, "inventory.json");
-const SALES_FILE = path.join(__dirname, "sales.json");
+// GALAXY SEO: ROBOTS.TXT & SITEMAP.XML FOR GOOGLE SEARCH INDEXING (HIGH PRIORITY)
+app.get("/robots.txt", (req, res) => {
+    res.setHeader("X-Robots-Tag", "all");
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.type("text/plain");
+    res.send(
+`User-agent: *
+Allow: /
 
-if (!fs.existsSync(DATA_FILE)) {
-    fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2));
-}
-if (!fs.existsSync(SALES_FILE)) {
-    fs.writeFileSync(SALES_FILE, JSON.stringify([], null, 2));
-}
+Sitemap: https://jk-galaxy-search.onrender.com/sitemap.xml`
+    );
+});
 
-// GALAXY CONTENT SECURITY POLICY (Google AdSense + Tools Compatible)
+app.get("/sitemap.xml", (req, res) => {
+    res.setHeader("X-Robots-Tag", "all");
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.type("application/xml");
+    res.send(
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/inventory</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/business.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jk-galaxy-search.onrender.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>`
+    );
+});
+
+// GALAXY CONTENT SECURITY POLICY & GOOGLE BOT ALLOW HEADER
 app.use((req, res, next) => {
+    res.setHeader("X-Robots-Tag", "all");
     res.setHeader(
         "Content-Security-Policy",
         [
@@ -47,7 +81,19 @@ app.use((req, res, next) => {
 
     next();
 });
+
+app.use(express.static("public"));
 app.use(express.static(__dirname));
+
+const DATA_FILE = path.join(__dirname, "inventory.json");
+const SALES_FILE = path.join(__dirname, "sales.json");
+
+if (!fs.existsSync(DATA_FILE)) {
+    fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2));
+}
+if (!fs.existsSync(SALES_FILE)) {
+    fs.writeFileSync(SALES_FILE, JSON.stringify([], null, 2));
+}
 
 // GALAXY SESSION & OTP STORAGE
 const sessions = new Map();
@@ -133,45 +179,6 @@ function getSession(req) {
 
     return { token, session };
 }
-
-// GALAXY SEO: ROBOTS.TXT & SITEMAP.XML FOR GOOGLE SEARCH INDEXING
-app.get("/robots.txt", (req, res) => {
-    res.type("text/plain");
-    res.send(
-`User-agent: *
-Allow: /
-Sitemap: https://jk-galaxy-search.onrender.com/sitemap.xml`
-    );
-});
-
-app.get("/sitemap.xml", (req, res) => {
-    res.type("application/xml");
-    res.send(
-`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://jk-galaxy-search.onrender.com/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://jk-galaxy-search.onrender.com/inventory</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jk-galaxy-search.onrender.com/business.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jk-galaxy-search.onrender.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-</urlset>`
-    );
-});
 
 // GALAXY HOME PAGE
 app.get("/", (req, res) => {
