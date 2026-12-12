@@ -92,7 +92,7 @@
 <body>
 
 <div class="top-bar">
-    <h1><span id="brandMainTitle">GALAXY Public & My Home Services</span> <span id="headerSubtitle">| கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக்ஸ்</span></h1>
+    <h1><span id="brandMainTitle">GALAXY பொது & எனது வீட்டு சேவைகள்</span> <span id="headerSubtitle">| கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக்ஸ்</span></h1>
     <div class="top-actions">
         <div class="lang-switch">
             <button type="button" class="lang-btn active" id="btnTa" onclick="setLanguage('ta')">தமிழ்</button>
@@ -104,11 +104,11 @@
 </div>
 
 <!-- =========================================================
-     1. PUBLIC HOME SERVICES VIEW (Category-Wise Customer Portal)
+1. PUBLIC HOME SERVICES VIEW (Category-Wise Customer Portal)
      ========================================================= -->
 <div class="public-container" id="publicPortalView">
     <div class="hero-banner">
-        <h2 id="pubHeroTitle">GALAXY கணினி உதிரிபாகங்கள், CCTV & வீட்டு சேவைகள்</h2>
+        <h2 id="pubHeroTitle">GALAXY பொது & எனது வீட்டு சேவைகள் — கணினி உதிரிபாகங்கள் & CCTV</h2>
         <p id="pubHeroSub">உங்கள் வீடு மற்றும் அலுவலகத்திற்குத் தேவையான கணினி உதிரிபாகங்கள், CCTV அமைப்பு, எலக்ட்ரானிக் பொருட்கள், லேப்டாப்/பிரிண்டர் சர்வீஸ் மற்றும் பில்லிங் மென்பொருள் சேவைகளைத் தேர்ந்தெடுக்கவும்.</p>
         <div class="coverage-badges">
             <span class="cov-badge" id="covBadge1">நேரடி சேவை: பெருமாள்பட்டு, திருவள்ளூர் மாவட்டம் & சென்னை</span>
@@ -165,7 +165,7 @@
 </div>
 
 <!-- =========================================================
-     2. ADMIN WORKSPACE VIEW (Profit Calculator, Stock & Billing)
+2. ADMIN WORKSPACE VIEW (Profit Calculator, Stock & Billing)
      ========================================================= -->
 <div class="admin-grid" id="adminWorkspaceView">
     <!-- Left Side: Profit Margin Calculator & Service/Spares Entry -->
@@ -274,7 +274,7 @@
         <div class="card bill-box" id="printableInvoice">
             <div style="display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:10px; margin-bottom:12px;">
                 <div>
-                    <h2 style="border:none; margin:0; color:#0f172a;">GALAXY COMPUTERS SPARES, CCTV & IT SOLUTIONS</h2>
+                    <h2 style="border:none; margin:0; color:#0f172a;">GALAXY PUBLIC & MY HOME SERVICES — IT & CCTV</h2>
                     <div style="font-size:12px; color:#475569;">Perumalpattu, Thiruvallur Dist & Chennai Service | All Over Tamil Nadu Spares & Electronics Supply</div>
                 </div>
                 <div style="text-align:right; font-size:12px;">
@@ -344,7 +344,7 @@
 <div class="modal-overlay" id="adminPinModal">
     <div class="modal-box">
         <h3 id="pinModalTitle">நிர்வாகி சரிபார்ப்பு (Admin Verification)</h3>
-        <p id="pinModalDesc" style="font-size:13px; color:#475569; margin:0 0 12px 0;">உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும் (Default PIN: 2037):</p>
+        <p id="pinModalDesc" style="font-size:13px; color:#475569; margin:0 0 12px 0;">உங்கள் 4-இலக்க Admin PIN-ஐ உள்ளிடவும்:</p>
         <input type="password" id="adminPinInput" maxlength="6" placeholder="PIN உள்ளிடவும்" onkeydown="if(event.key==='Enter') verifyAdminPin()">
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
             <button type="button" class="btn btn-del" id="pinCancelBtn" onclick="closeModal('adminPinModal')">ரத்து செய்</button>
@@ -378,8 +378,8 @@
 </div>
 
 <script>
-    const ADMIN_PIN = "2037"; // Change this PIN anytime
-    const OWNER_WHATSAPP = "918608222086"; // Replace with your WhatsApp number (with 91)
+    const ADMIN_PIN = "2037";
+    const OWNER_WHATSAPP = "918608222086";
 
     let isAdminUnlocked = sessionStorage.getItem('galaxyAdminUnlocked') === 'true';
     let currentLang = localStorage.getItem('galaxyInvLang') || 'ta';
@@ -390,7 +390,6 @@
     let allSales = [];
     let uploadedBase64Image = "";
 
-    // Default Pre-loaded Catalog so Public View is NEVER empty on first launch!
     const defaultCatalogItems = [
         {
             id: 1001,
@@ -707,7 +706,7 @@
             loadSales();
         } catch (e) {}
 
-        const msg = `*GALAXY PUBLIC HOME SERVICES — NEW BOOKING*\n` +
+        const msg = `*GALAXY PUBLIC & MY HOME SERVICES — NEW BOOKING*\n` +
                     `Order Ref: ${orderNo}\n` +
                     `Service / Spare: ${disp.name} (${selectedBookingItem.sku})\n` +
                     `Category: ${disp.catDisplay}\n` +
@@ -725,7 +724,7 @@
             brandMainTitle: "GALAXY பொது & எனது வீட்டு சேவைகள்",
             headerSubtitle: "| கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக்ஸ்",
             backHomeBtn: "← GALAXY Search முகப்பு",
-            pubHeroTitle: "GALAXY கணினி உதிரிபாகங்கள், CCTV & வீட்டு சேவைகள்",
+            pubHeroTitle: "GALAXY பொது & எனது வீட்டு சேவைகள் — கணினி உதிரிபாகங்கள் & CCTV",
             pubHeroSub: "உங்கள் வீடு மற்றும் அலுவலகத்திற்குத் தேவையான கணினி உதிரிபாகங்கள், CCTV அமைப்பு, எலக்ட்ரானிக் பொருட்கள், லேப்டாப்/பிரிண்டர் சர்வீஸ் மற்றும் பில்லிங் மென்பொருள் சேவைகளைத் தேர்ந்தெடுக்கவும்.",
             covBadge1: "நேரடி சேவை: பெருமாள்பட்டு, திருவள்ளூர் மாவட்டம் & சென்னை",
             covBadge2: "கணினி உதிரிபாகங்கள், CCTV & எலக்ட்ரானிக் பொருட்கள் விநியோகம்: தமிழ்நாடு முழுவதும்",
@@ -832,10 +831,10 @@
             bookConfirmBtn: "WhatsApp மூலம் ஆர்டர் செய்"
         },
         en: {
-            brandMainTitle: "GALAXY Public Home Services",
+            brandMainTitle: "GALAXY Public & My Home Services",
             headerSubtitle: "| Computers Spares, CCTV & Electronic Accessories",
             backHomeBtn: "← GALAXY Search Home",
-            pubHeroTitle: "GALAXY Computers Spares, CCTV & Home Services",
+            pubHeroTitle: "GALAXY Public & My Home Services — Computers Spares & CCTV",
             pubHeroSub: "Select from computer spares, CCTV systems, electronic accessories, PC/laptop/printer repair & AMC, or custom billing software.",
             covBadge1: "On-Site Service: Perumalpattu, Thiruvallur Dist & Chennai",
             covBadge2: "Computers Spares, CCTV & All Electronic Accessories Supply: All Over Tamil Nadu",
@@ -1304,7 +1303,7 @@
         const itemsText = billCart.map(b => `• ${b.name} (${b.sku}) x ${b.qty} = Rs. ${b.price * b.qty}`).join('\n');
         const mapRoute = "https://www.google.com/maps/dir/?api=1&destination=Perumalpattu,Thiruvallur";
 
-        const msg = `*GALAXY COMPUTERS SPARES, CCTV & IT SOLUTIONS*\n` +
+        const msg = `*GALAXY PUBLIC & MY HOME SERVICES — IT & CCTV*\n` +
                     `Quotation / Bill No: ${billNo}\n` +
                     `Hello ${cust},\n\n` +
                     `${itemsText}\n\n` +
