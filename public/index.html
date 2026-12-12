@@ -211,12 +211,12 @@
 
     <!-- GK GALAXY Windows, Android & Instant Install Buttons -->
     <div style="position: relative; z-index: 999; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 4px;">
-        <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/latest" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
+        <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK.GALAXY.Setup.1.0.0.exe" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
             <i class="fa-brands fa-windows" style="color: #fde047;"></i>
             <span>Windows Browser (.exe)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
         </a>
-        <a id="apkDownloadBtn" href="#install-android" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer;">
+        <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer;">
             <i class="fa-brands fa-android" style="color: #fde047;"></i>
             <span>Android App (.apk / PWA)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
@@ -360,7 +360,7 @@
       });
     }
 
-    let latestApkUrl = "";
+    let latestApkUrl = "https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk";
     let deferredInstallPrompt = null;
 
     window.addEventListener("beforeinstallprompt", (e) => {
