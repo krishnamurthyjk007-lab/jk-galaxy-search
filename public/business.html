@@ -473,6 +473,195 @@
       const msg = `வணக்கம் GK GALAXY! எங்கள் கடை விளம்பரத்தைப் பதிவு செய்ய விரும்புகிறோம்:\n\n🏪 கடை பெயர்: ${name}\n📍 இடம்: ${area}\n💬 WhatsApp எண்: ${phone}\n📝 விவரம்: ${desc}`;
       window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
     }
+
+    <!-- ============================================================
+     GK GALAXY: ALL-INDIA METRO OFFER & FARE ESTIMATOR TOOL
+     ============================================================ -->
+<div class="tool-card" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(253,224,71,0.38); border-radius: 16px; padding: 22px; margin-top: 22px;">
+    <h3 style="margin-top: 0; color: #fde047; font-size: 19px;">
+        <span class="lang-ta">🚇 மெட்ரோ டிக்கெட் சலுகை & கட்டணக் கணிப்பான் (All-India Metro Tool)</span>
+        <span class="lang-en" style="display:none;">🚇 Metro Ticket Offers & Fare Estimator (All-India)</span>
+    </h3>
+    <p style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.5;">
+        <span class="lang-ta">உங்கள் நகரத்தைத் தேர்ந்தெடுத்து தோராயக் கட்டணம், 20% QR/Smart Card தள்ளுபடி சேமிப்பு மற்றும் சலுகை டிக்கெட் இணைப்புகளை உடனே பெறுங்கள்.</span>
+        <span class="lang-en" style="display:none;">Select your city to estimate ticket fare, 20% QR/Smart Card savings, and book via official or cashback offer platforms.</span>
+    </p>
+
+    <!-- CITY & OFFER PLATFORM SELECTION -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+        <div>
+            <label style="font-size: 12px; color: #94a3b8; display: block; margin-bottom: 5px;">
+                <span class="lang-ta">நகரம் (Select City)</span>
+                <span class="lang-en" style="display:none;">Select City</span>
+            </label>
+            <select id="gkMetroCity" onchange="updateMetroInfo()" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13.5px;">
+                <option value="chennai">Chennai Metro (CMRL)</option>
+                <option value="bengaluru">Bengaluru Metro (Namma Metro)</option>
+                <option value="delhi">Delhi Metro (DMRC)</option>
+                <option value="mumbai">Mumbai Metro</option>
+                <option value="hyderabad">Hyderabad Metro</option>
+                <option value="kochi">Kochi Metro (KMRL)</option>
+                <option value="kolkata">Kolkata Metro</option>
+                <option value="pune">Pune Metro</option>
+            </select>
+        </div>
+
+        <div>
+            <label style="font-size: 12px; color: #94a3b8; display: block; margin-bottom: 5px;">
+                <span class="lang-ta">புக்கிங் தளம் & சலுகை (Offer Platform)</span>
+                <span class="lang-en" style="display:none;">Booking Platform & Offers</span>
+            </label>
+            <select id="gkMetroPlatform" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13.5px;">
+                <option value="official">Official Metro Portal (Up to 20% QR / Card Discount)</option>
+                <option value="paytm">Paytm Metro (Cashback & Promo Offers)</option>
+                <option value="redbus">redBus / ONDC Metro QR Ticket</option>
+                <option value="rapido">Rapido / ONDC Metro & Bike Ride Offer</option>
+            </select>
+        </div>
+
+        <div>
+            <label style="font-size: 12px; color: #94a3b8; display: block; margin-bottom: 5px;">
+                <span class="lang-ta">பயண நிறுத்தங்கள் (Approx. Stops: 1 - 25)</span>
+                <span class="lang-en" style="display:none;">Approx. Number of Stops (1 - 25)</span>
+            </label>
+            <input id="gkMetroStops" type="number" min="1" max="35" value="6" oninput="calculateMetroFare()" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13.5px; box-sizing: border-box;" />
+        </div>
+    </div>
+
+    <!-- LIVE FARE & SAVINGS RESULT BOX -->
+    <div id="gkMetroFareBox" style="margin-top: 14px; padding: 12px 16px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+        <div>
+            <div style="font-size: 12px; color: #a7f3d0;">
+                <span class="lang-ta">தோராய டிக்கெட் கட்டணம் & சலுகை சேமிப்பு:</span>
+                <span class="lang-en" style="display:none;">Estimated Ticket Fare & Offer Savings:</span>
+            </div>
+            <div id="gkMetroFareText" style="font-size: 15px; font-weight: 700; color: #ffffff; margin-top: 3px;">
+                Regular: ₹30 | Offer Price (20% Off): ₹24 (Save ₹6)
+            </div>
+        </div>
+        <div style="font-size: 11.5px; color: #94a3b8;">
+            <span class="lang-ta">*நகரத்திற்கு ஏற்ப கட்டணம் சற்று மாறுபடலாம்</span>
+            <span class="lang-en" style="display:none;">*Actual fare varies slightly by city</span>
+        </div>
+    </div>
+
+    <!-- CITY OFFER TIP -->
+    <div id="gkMetroTipBox" style="margin-top: 12px; padding: 10px 14px; background: rgba(56, 189, 248, 0.12); border-left: 3px solid #38bdf8; border-radius: 6px; font-size: 13px; color: #e0f2fe;">
+        💡 Chennai Metro (CMRL): Official QR Ticket, WhatsApp (+91 83000 86000) & Singara Chennai Card மூலம் 20% வரை கட்டணத் தள்ளுபடி கிடைக்கும்.
+    </div>
+
+    <!-- ACTION & AFFILIATE BUTTONS -->
+    <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <button type="button" onclick="launchMetroBooking()" style="background: linear-gradient(90deg, #4f46e5, #0ea5e9); color: #fff; border: none; padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: 13.5px; cursor: pointer;">
+            <span class="lang-ta">🎟️ சலுகை டிக்கெட் புக் செய் (Book Offer Ticket)</span>
+            <span class="lang-en" style="display:none;">🎟️ Book Offer Ticket Now</span>
+        </button>
+
+        <a id="gkBusTrainAffiliate" href="https://www.redbus.in/" target="_blank" rel="noopener" style="text-decoration: none; background: rgba(244, 63, 94, 0.16); border: 1px solid #fb7185; color: #fecdd3; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;">
+            <span class="lang-ta">🚌 Bus / Train Offers</span>
+            <span class="lang-en" style="display:none;">🚌 Bus / Train Offers</span>
+        </a>
+
+        <a href="https://www.amazon.in/s?k=travel+backpack+powerbank+wireless+earbuds&tag=gkgalaxy07-21" target="_blank" rel="noopener" style="text-decoration: none; background: rgba(253, 224, 71, 0.15); border: 1px solid #fde047; color: #fde047; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;">
+            <span class="lang-ta">🛍️ Travel Deals (Amazon)</span>
+            <span class="lang-en" style="display:none;">🛍️ Travel Deals (Amazon)</span>
+        </a>
+    </div>
+</div>
+
+<script>
+// எதிர்காலத்தில் EarnKaro / Cuelinks Affiliate Link பெற்றவுடன் கீழே உள்ள URL-களை மாற்றினால் போதும்
+const GK_TRAVEL_AFFILIATES = {
+    paytm: "https://paytm.com/metro-card-recharge",
+    redbus: "https://www.redbus.in/",
+    rapido: "https://www.rapido.bike/"
+};
+
+const GK_METRO_CITIES = {
+    chennai: {
+        official: "https://tickets.chennaimetrorail.org/",
+        discountPct: 20,
+        tip: "💡 Chennai Metro (CMRL): Official QR Ticket, WhatsApp (+91 83000 86000) & Singara Chennai Card மூலம் 20% வரை கட்டணத் தள்ளுபடி கிடைக்கும்."
+    },
+    bengaluru: {
+        official: "https://english.bmrc.co.in/",
+        discountPct: 5,
+        tip: "💡 Bengaluru Metro: Namma Metro QR Ticket / WhatsApp (+91 81055 56677) & ONDC ஆப்களில் 5%–10% தள்ளுபடி கிடைக்கும்."
+    },
+    delhi: {
+        official: "https://www.delhimetrorail.com/",
+        discountPct: 10,
+        tip: "💡 Delhi Metro (DMRC): Momentum 2.0 / Smart Card மூலம் Peak & Off-Peak நேரங்களில் 10%–20% வரை தள்ளுபடி உண்டு."
+    },
+    mumbai: {
+        official: "https://www.mmmocl.co.in/",
+        discountPct: 10,
+        tip: "💡 Mumbai Metro: Mumbai 1 Card & WhatsApp QR டிக்கெட்டுகளில் சலுகைகள் கிடைக்கும்."
+    },
+    hyderabad: {
+        official: "https://www.ltmetro.com/",
+        discountPct: 10,
+        tip: "💡 Hyderabad Metro: TSavaari / Paytm / PhonePe QR டிக்கெட்டுகளில் 10% வரை தள்ளுபடி சலுகைகள் உண்டு."
+    },
+    kochi: {
+        official: "https://kochimetro.org/",
+        discountPct: 10,
+        tip: "💡 Kochi Metro (KMRL): Kochi1 Card & WhatsApp QR டிக்கெட்டுகளில் சிறப்பு சலுகைகள் கிடைக்கும்."
+    },
+    kolkata: {
+        official: "https://mtp.indianrailways.gov.in/",
+        discountPct: 10,
+        tip: "💡 Kolkata Metro: Metro Ride Kolkata App மூலம் QR டிக்கெட் மற்றும் Smart Card Recharge சலுகை பெறலாம்."
+    },
+    pune: {
+        official: "https://www.punemetrorail.org/",
+        discountPct: 10,
+        tip: "💡 Pune Metro: Ek Pune Card & WhatsApp QR மூலம் மாணவர்கள் மற்றும் தினசரி பயணிகளுக்கு 10%–30% தள்ளுபடி உண்டு."
+    }
+};
+
+function calculateMetroFare() {
+    const cityKey = document.getElementById("gkMetroCity").value;
+    const stops = Math.max(1, parseInt(document.getElementById("gkMetroStops").value || "1", 10));
+    const discountPct = GK_METRO_CITIES[cityKey].discountPct;
+
+    // தோராய மெட்ரோ கட்டண அடுக்கு (₹10 முதல் ₹60 வரை)
+    let baseFare = 10;
+    if (stops <= 2) baseFare = 10;
+    else if (stops <= 5) baseFare = 20;
+    else if (stops <= 9) baseFare = 30;
+    else if (stops <= 14) baseFare = 40;
+    else if (stops <= 20) baseFare = 50;
+    else baseFare = 60;
+
+    const offerFare = Math.max(10, Math.round(baseFare * (1 - discountPct / 100)));
+    const saved = baseFare - offerFare;
+
+    document.getElementById("gkMetroFareText").textContent =
+        `Regular: ₹${baseFare}  |  Offer Price (${discountPct}% Off): ₹${offerFare}  (Save ₹${saved})`;
+}
+
+function updateMetroInfo() {
+    const cityKey = document.getElementById("gkMetroCity").value;
+    document.getElementById("gkMetroTipBox").textContent = GK_METRO_CITIES[cityKey].tip;
+    calculateMetroFare();
+}
+
+function launchMetroBooking() {
+    const cityKey = document.getElementById("gkMetroCity").value;
+    const platform = document.getElementById("gkMetroPlatform").value;
+
+    let url = GK_METRO_CITIES[cityKey].official;
+    if (platform === "paytm") url = GK_TRAVEL_AFFILIATES.paytm;
+    else if (platform === "redbus") url = GK_TRAVEL_AFFILIATES.redbus;
+    else if (platform === "rapido") url = GK_TRAVEL_AFFILIATES.rapido;
+
+    window.open(url, "_blank", "noopener");
+}
+
+// Initial calculation on load
+calculateMetroFare();
+</script>
   </script>
 </body>
 </html>
