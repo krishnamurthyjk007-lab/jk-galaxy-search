@@ -3,84 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy"
-content="
-default-src 'self';
-script-src 'self' 'unsafe-inline';
-style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
-img-src 'self' data: blob: https:;
-font-src 'self' data: https://cdnjs.cloudflare.com;
-connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com;
-frame-src https://www.youtube.com https://www.youtube-nocookie.com;
-object-src 'none';
-base-uri 'self';
-form-action 'self';
-">
-<title>GK GALAXY Search</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b24'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black, sans-serif' font-style='italic' font-weight='900' font-size='32' fill='%23fde047'%3EGK%3C/text%3E%3C/svg%3E">
+<title>GK Galaxy Browser — Indian Search Engine & Home Services</title>
+<meta name="description" content="GK Galaxy Browser, Search Engine & Android App – Fast, secure Indian search engine, public home services, tools, and deals.">
+<meta name="keywords" content="GK Galaxy Browser, GK GALAXY, GK GALAXY Search, GK GALAXY Android App, jk-galaxy-search, Indian Search Engine">
+<meta name="application-name" content="GK Galaxy Browser">
+<meta property="og:site_name" content="GK Galaxy Browser">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GK Galaxy Browser — Search Engine, Desktop Browser & Android App">
+<meta property="og:description" content="Explore your digital universe with GK Galaxy Browser, Search Engine, and Public Home Services.">
+<meta property="og:url" content="https://jk-galaxy-search.onrender.com/">
+<link rel="canonical" href="https://jk-galaxy-search.onrender.com/">
+
+<!-- Google Search Site Name Schema (Replaces 'Render' with 'GK Galaxy Browser') -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GK Galaxy Browser",
+  "alternateName": ["GK GALAXY", "GK GALAXY Search", "GK GALAXY Search & Browser"],
+  "url": "https://jk-galaxy-search.onrender.com/"
+}
+</script>
+
+<!-- Google Search & Browser Favicon (Direct PNG URL for Google Crawler) -->
+<link rel="icon" type="image/png" sizes="192x192" href="https://jk-galaxy-search.onrender.com/icon-192.png">
+<link rel="shortcut icon" href="https://jk-galaxy-search.onrender.com/icon-192.png">
+<link rel="apple-touch-icon" href="https://jk-galaxy-search.onrender.com/icon-192.png">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#1a73e8">
+<meta name="theme-color" content="#050b24">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4642565872776149"
+       crossorigin="anonymous"></script>
+
 <style>
-    .galaxy-browser-cta {
-        display: flex;
-        justify-content: center;
-        margin: 16px auto 6px;
-        padding: 0 12px;
-    }
-    .galaxy-win-download-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: linear-gradient(135deg, rgba(79, 70, 229, 0.92), rgba(124, 58, 237, 0.92));
-        color: #ffffff;
-        padding: 10px 22px;
-        border-radius: 999px;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        letter-spacing: 0.2px;
-        border: 1px solid rgba(253, 224, 71, 0.45);
-        box-shadow: 0 6px 20px rgba(79, 70, 229, 0.38);
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .galaxy-win-download-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 26px rgba(124, 58, 237, 0.55);
-        border-color: #fde047;
-    }
-    .galaxy-win-download-btn .win-icon {
-        color: #fde047;
-        font-size: 16px;
-    }
-    .galaxy-win-download-btn .meta-badge {
-        background: rgba(5, 11, 36, 0.55);
-        color: #fde047;
-        font-size: 11px;
-        padding: 3px 9px;
-        border-radius: 999px;
-        border: 1px solid rgba(253, 224, 71, 0.3);
-    }
-    .nav-download-pill {
-        background: linear-gradient(135deg, #4f46e5, #7c3aed);
-        color: #ffffff !important;
-        border: 1px solid rgba(253, 224, 71, 0.45) !important;
-        font-weight: 600;
-    }
-    .nav-download-pill:hover {
-        border-color: #fde047 !important;
-        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.45);
-    }
-    @media (max-width: 640px) {
-        .galaxy-win-download-btn {
-            font-size: 13px;
-            padding: 9px 16px;
-        }
-        .galaxy-win-download-btn .meta-badge {
-            display: none;
-        }
-    }
+  .gk-promo-strip {
+    position: relative;
+    z-index: 20;
+    max-width: 820px;
+    margin: 14px auto 8px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.92));
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .gk-promo-badge {
+    background: #fde047;
+    color: #050b24;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .gk-promo-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .gk-promo-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .gk-promo-card:hover {
+    transform: translateY(-2px);
+  }
+  .gk-card-deals {
+    background: rgba(74, 222, 128, 0.14);
+    color: #4ade80;
+    border: 1px solid rgba(74, 222, 128, 0.45);
+  }
+  .gk-card-metro {
+    background: rgba(56, 189, 248, 0.14);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+  }
+  .gk-card-service {
+    background: rgba(253, 224, 71, 0.14);
+    color: #fde047;
+    border: 1px solid rgba(253, 224, 71, 0.45);
+  }
 </style>
 </head>
 
@@ -135,17 +156,17 @@ form-action 'self';
         <a href="#searchInput" class="c-nav-btn" onclick="setSearch('vid', this)" title="Videos">
             <i class="fa-solid fa-video"></i> <span>Videos</span>
         </a>
-        <a href="/inventory" class="c-nav-btn c-nav-gold" title="Home Services">
-            <i class="fa-solid fa-screwdriver-wrench"></i> <span>Public Home Services</span>
+        <a href="/inventory" class="c-nav-btn c-nav-gold" title="GALAXY Public & My Home Services">
+            <i class="fa-solid fa-screwdriver-wrench"></i> <span>GALAXY Public & My Home Services</span>
         </a>
         <a href="/business.html" class="c-nav-btn" style="border-color:#38bdf8; color:#38bdf8;" title="Tools & Deals">
             <i class="fa-solid fa-briefcase"></i> <span>Tools & Deals</span>
         </a>
-        <a href="/business.html#deals" class="c-nav-btn" style="border-color:#4ade80; color:#4ade80;" title="Amazon Deals">
-            <i class="fa-solid fa-cart-shopping"></i> <span>Amazon Deals</span>
+        <a href="/business.html#gkMetroCity" class="c-nav-btn" style="border-color:#fde047; color:#fde047;" title="Metro Ticket Offers">
+            <i class="fa-solid fa-train-subway"></i> <span>Metro Offers</span>
         </a>
-        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" class="c-nav-btn nav-download-pill" title="Download GK GALAXY Browser for Windows" download>
-            <i class="fa-brands fa-windows" style="color:#fde047;"></i> <span>Get Browser</span>
+        <a href="/business.html#deals" class="c-nav-btn" style="border-color:#4ade80; color:#4ade80;" title="Amazon & Flipkart Deals">
+            <i class="fa-solid fa-cart-shopping"></i> <span>Amazon & Flipkart Deals</span>
         </a>
         <button type="button" class="c-nav-btn" onclick="openCityModal()" title="Weather">
             <i class="fa-solid fa-cloud-sun" style="color:#fde047;"></i> <span id="compactWeatherText">29°C</span>
@@ -167,20 +188,20 @@ form-action 'self';
             <i class="fa-solid fa-video"></i> Videos
         </a>
         <a href="/inventory" class="nav-item" style="color: #fde047; border-color: rgba(253, 224, 71, 0.4);">
-            <i class="fa-solid fa-screwdriver-wrench"></i> Public Home Services
+            <i class="fa-solid fa-screwdriver-wrench"></i> GALAXY Public & My Home Services
         </a>
         <a href="/business.html" class="nav-item" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.5);">
             <i class="fa-solid fa-briefcase"></i> Tools & Deals
         </a>
+        <a href="/business.html#gkMetroCity" class="nav-item" style="color: #fde047; border-color: rgba(253, 224, 71, 0.5);">
+            <i class="fa-solid fa-train-subway"></i> Metro Ticket Offers
+        </a>
         <a href="/business.html#deals" class="nav-item" style="color: #4ade80; border-color: rgba(74, 222, 128, 0.5);">
-            <i class="fa-solid fa-cart-shopping"></i> Amazon Deals
+            <i class="fa-solid fa-cart-shopping"></i> Amazon & Flipkart Deals
         </a>
     </div>
     
     <div class="nav-right">
-        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" class="nav-item nav-download-pill" title="Download GK GALAXY Desktop Browser (Windows 64-bit)" download>
-            <i class="fa-brands fa-windows" style="color:#fde047;"></i> Download Browser
-        </a>
         <div id="liveWeatherWidget" class="weather-pill" onclick="openCityModal()" title="Click to change city">
             <i class="fa-solid fa-cloud-sun"></i>
             <span id="weatherText">Chennai • --°C</span>
@@ -205,7 +226,7 @@ form-action 'self';
                 <div class="logo">GALAXY</div>
                 <div class="tagline">Explore Your Digital Universe</div>
             </div>
-            <div class="galaxy-wrapper">
+            <div class="galaxy-wrapper" style="pointer-events: none;">
                 <div class="galaxy-animation">
                     <svg class="galaxy-svg" viewBox="0 0 200 200">
                         <defs>
@@ -246,7 +267,7 @@ form-action 'self';
     </header>
 
     <!-- GALAXY Search Form -->
-    <form class="search-box" id="galaxySearchForm">
+    <form class="search-box" id="galaxySearchForm" style="position: relative; z-index: 20;">
         <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
         <input type="text" name="q" id="searchInput" placeholder="Search the Galaxy..." autocomplete="off" required>
         <button type="button" class="mic-btn" id="voiceBtn" title="Voice Search">
@@ -258,14 +279,38 @@ form-action 'self';
         <button type="submit">Search</button>
     </form>
 
-    <!-- GK GALAXY Desktop Browser Download Banner -->
-    <div class="galaxy-browser-cta" id="desktopDownloadBanner">
-        <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" class="galaxy-win-download-btn" download>
-            <i class="fa-brands fa-windows win-icon"></i>
-            <span>Download GK GALAXY Browser for Windows</span>
-            <span class="meta-badge">v1.0.0 • 64-bit</span>
-            <i class="fa-solid fa-download"></i>
+    <!-- GK GALAXY Windows, Android & Instant Install Buttons -->
+    <div style="position: relative; z-index: 999; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 4px;">
+        <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK.GALAXY.Setup.1.0.0.exe" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
+            <i class="fa-brands fa-windows" style="color: #fde047;"></i>
+            <span>Windows Browser (.exe)</span>
+            <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
         </a>
+        <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer;">
+            <i class="fa-brands fa-android" style="color: #fde047;"></i>
+            <span>Android App (.apk / PWA)</span>
+            <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
+        </a>
+        <a id="pwaInstallBtn" href="#install-app" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(234, 179, 8, 0.92); color: #050b24; border: 1px solid #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; cursor: pointer;">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Install App (1-Click)</span>
+        </a>
+    </div>
+
+    <!-- GK GALAXY Live Deals & Services Promo Banner -->
+    <div class="gk-promo-strip">
+        <span class="gk-promo-badge"><i class="fa-solid fa-bolt"></i> Today's Highlights</span>
+        <div class="gk-promo-links">
+            <a href="/business.html#deals" class="gk-promo-card gk-card-deals">
+                <i class="fa-solid fa-tags"></i> Amazon & Flipkart Top Offers →
+            </a>
+            <a href="/business.html#gkMetroCity" class="gk-promo-card gk-card-metro">
+                <i class="fa-solid fa-train-subway"></i> Metro Ticket Discounts →
+            </a>
+            <a href="/inventory" class="gk-promo-card gk-card-service">
+                <i class="fa-solid fa-house-chimney-crack"></i> Book Public & Home Services →
+            </a>
+        </div>
     </div>
 
     <div id="suggestions" class="suggestions"></div>
@@ -294,6 +339,7 @@ form-action 'self';
             <div class="news-title"><i class="fa-solid fa-satellite-dish"></i> GALAXY Live Cosmic Feed</div>
             <div class="news-tabs">
                 <button type="button" class="news-tab active" onclick="loadGalaxyNews('Tamil Nadu Chennai India News', this)">Top India</button>
+                <button type="button" class="news-tab" onclick="loadGalaxyNews('Tamil News Chennai Tamil Nadu', this)">தமிழ் செய்திகள்</button>
                 <button type="button" class="news-tab" onclick="loadGalaxyNews('Technology AI Innovation', this)">Technology</button>
                 <button type="button" class="news-tab" onclick="loadGalaxyNews('ISRO NASA Space Astronomy', this)">Space</button>
             </div>
@@ -308,12 +354,12 @@ form-action 'self';
             <a href="/about#about" style="color:#93c5fd; text-decoration:none; margin:0 10px;">About GALAXY</a> •
             <a href="/about#privacy" style="color:#93c5fd; text-decoration:none; margin:0 10px;">Privacy Policy</a> •
             <a href="/about#contact" style="color:#93c5fd; text-decoration:none; margin:0 10px;">Contact Us</a> •
-            <a href="/inventory" style="color:#fde047; text-decoration:none; margin:0 10px;">Public Home Services</a> •
+            <a href="/inventory" style="color:#fde047; text-decoration:none; margin:0 10px;">GALAXY Public & My Home Services</a> •
             <a href="/business.html" style="color:#38bdf8; text-decoration:none; margin:0 10px;">Tools & Deals</a> •
-            <a href="/business.html#deals" style="color:#4ade80; text-decoration:none; margin:0 10px;">Amazon Deals</a> •
-            <a href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" style="color:#a78bfa; text-decoration:none; margin:0 10px;" download>Download Windows Browser</a>
+            <a href="/business.html#gkMetroCity" style="color:#fde047; text-decoration:none; margin:0 10px;">Metro Ticket Offers</a> •
+            <a href="/business.html#deals" style="color:#4ade80; text-decoration:none; margin:0 10px;">Amazon & Flipkart Deals</a>
         </div>
-        <div>© 2026 GK GALAXY Search – Explore Beyond Limits</div>
+        <div>© 2026 GK Galaxy Browser – Explore Beyond Limits</div>
     </footer>
 </div>
 
@@ -398,6 +444,59 @@ form-action 'self';
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+
+    let latestApkUrl = "https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk";
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    (async function () {
+      try {
+        const res = await fetch("https://api.github.com/repos/krishnamurthyjk007-lab/jk-galaxy-search/releases/latest");
+        if (res.ok) {
+          const release = await res.json();
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const exeAsset = assets.find(a => a.name && a.name.toLowerCase().endsWith(".exe"));
+          const apkAsset = assets.find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+          const winBtn = document.getElementById("winDownloadBtn");
+          if (winBtn && exeAsset) winBtn.href = exeAsset.browser_download_url;
+          if (apkAsset) latestApkUrl = apkAsset.browser_download_url;
+        }
+      } catch (e) {}
+    })();
+
+    async function handleInstallClick(e, type) {
+      e.preventDefault();
+      if (type === "android" && latestApkUrl) {
+        window.location.href = latestApkUrl;
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      alert("GK GALAXY App Install:\n\n1. இந்த முகவரியை Google Chrome பிரவுசரில் திறக்கவும்.\n2. மேல் வலது மூலையில் உள்ள 3 புள்ளிகளை (⋮) அழுத்தி 'Install app' அல்லது 'Add to Home screen' தேர்ந்தெடுக்கவும்.");
+    }
+
+    const apkBtn = document.getElementById("apkDownloadBtn");
+    const pwaBtn = document.getElementById("pwaInstallBtn");
+    if (apkBtn) apkBtn.addEventListener("click", (e) => handleInstallClick(e, "android"));
+    if (pwaBtn) pwaBtn.addEventListener("click", (e) => handleInstallClick(e, "pwa"));
+
+    // Mobile Dropdown Toggle
+    const galaxyNav = document.querySelector(".galaxy-nav");
+    if (galaxyNav) {
+      galaxyNav.addEventListener("click", (e) => {
+        if (e.target === galaxyNav && window.innerWidth <= 768) {
+          galaxyNav.classList.toggle("mobile-menu-open");
+        }
       });
     }
 </script>
