@@ -3,30 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy"
-content="
-default-src 'self';
-script-src 'self' 'unsafe-inline';
-style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
-img-src 'self' data: blob: https:;
-font-src 'self' data: https://cdnjs.cloudflare.com;
-connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com https://api.github.com;
-frame-src https://www.youtube.com https://www.youtube-nocookie.com;
-object-src 'none';
-base-uri 'self';
-form-action 'self';
-">
-<title>GK GALAXY Search & Browser</title>
+<title>GK GALAXY — Indian Search Engine, Browser & Home Services</title>
 <meta name="description" content="GK GALAXY Search, Windows Desktop Browser & Android App – Fast, secure Indian search engine, public home services, tools, and deals.">
-<meta name="keywords" content="GK GALAXY Browser, GK GALAXY Search, GK GALAXY Android App, jk-galaxy-search, Indian Search Engine">
-<meta property="og:title" content="GK GALAXY Search, Desktop Browser & Android App">
-<meta property="og:description" content="Explore your digital universe with GK GALAXY Search and download the official Windows Browser or Android App.">
-<meta property="og:url" content="https://jk-galaxy-search.onrender.com">
+<meta name="keywords" content="GK GALAXY, GK GALAXY Browser, GK GALAXY Search, GK GALAXY Android App, jk-galaxy-search, Indian Search Engine">
+<meta name="application-name" content="GK GALAXY">
+<meta property="og:site_name" content="GK GALAXY">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GK GALAXY — Search Engine, Desktop Browser & Android App">
+<meta property="og:description" content="Explore your digital universe with GK GALAXY Search, Windows Browser, and Public Home Services.">
+<meta property="og:url" content="https://jk-galaxy-search.onrender.com/">
+<link rel="canonical" href="https://jk-galaxy-search.onrender.com/">
+
+<!-- Google Search Site Name Schema (Replaces 'Render' with 'GK GALAXY') -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GK GALAXY",
+  "alternateName": ["GK Galaxy Search", "GK GALAXY Search & Browser"],
+  "url": "https://jk-galaxy-search.onrender.com/"
+}
+</script>
+
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b24'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black, sans-serif' font-style='italic' font-weight='900' font-size='32' fill='%23fde047'%3EGK%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#1a73e8">
+<meta name="theme-color" content="#050b24">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4642565872776149"
        crossorigin="anonymous"></script>
 </head>
@@ -149,7 +153,7 @@ form-action 'self';
                 </div>
             </div>
             <div class="brand-center">
-                <div class="logo">GALAXY</div>
+                <h1 class="logo" style="margin:0;">GK GALAXY</h1>
                 <div class="tagline">Explore Your Digital Universe</div>
             </div>
             <div class="galaxy-wrapper">
@@ -207,17 +211,17 @@ form-action 'self';
 
     <!-- GK GALAXY Windows, Android & Instant Install Buttons -->
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 4px;">
-        <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK.GALAXY.Setup.1.0.0.exe" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
+        <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/latest" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(79, 70, 229, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
             <i class="fa-brands fa-windows" style="color: #fde047;"></i>
             <span>Windows Browser (.exe)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
         </a>
-        <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.0/GK-GALAXY-Android.apk" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); text-decoration: none; font-size: 13px; font-weight: 600;">
+        <button type="button" id="apkDownloadBtn" onclick="triggerGalaxyInstall('android')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.88); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.45); font-size: 13px; font-weight: 600; cursor: pointer;">
             <i class="fa-brands fa-android" style="color: #fde047;"></i>
-            <span>Android App (.apk)</span>
+            <span>Android App (.apk / PWA)</span>
             <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
-        </a>
-        <button type="button" id="pwaInstallBtn" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(234, 179, 8, 0.92); color: #050b24; border: 1px solid #ffffff; font-size: 13px; font-weight: 700; cursor: pointer;">
+        </button>
+        <button type="button" id="pwaInstallBtn" onclick="triggerGalaxyInstall('all')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(234, 179, 8, 0.92); color: #050b24; border: 1px solid #ffffff; font-size: 13px; font-weight: 700; cursor: pointer;">
             <i class="fa-solid fa-mobile-screen-button"></i>
             <span>Install App (1-Click)</span>
         </button>
@@ -297,6 +301,18 @@ form-action 'self';
     </div>
 </div>
 
+<!-- Install GK GALAXY App Guide Modal -->
+<div id="installGuideModal" class="galaxy-modal-overlay">
+    <div class="galaxy-modal" style="max-width: 420px; text-align: left;">
+        <h3 style="color:#fde047; margin-top:0;"><i class="fa-solid fa-rocket"></i> Install GK GALAXY App</h3>
+        <p id="installGuideText" style="font-size: 13.5px; line-height: 1.6; color: #e2e8f0;"></p>
+        <div class="modal-actions" style="margin-top: 14px;">
+            <a id="directApkFallbackLink" href="#" target="_blank" rel="noopener" style="display:none; padding:8px 14px; border-radius:8px; background:#10b981; color:#fff; text-decoration:none; font-size:13px; font-weight:600;">Download .APK</a>
+            <button type="button" class="btn-save" onclick="closeModal('installGuideModal')">OK, Got It</button>
+        </div>
+    </div>
+</div>
+
 <script src="script.js"></script>
 
 <script>
@@ -356,7 +372,15 @@ form-action 'self';
       });
     }
 
-    // Auto-detect latest GitHub Release assets (.exe & .apk) so users never see 404
+    let latestApkUrl = "";
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    // Auto-detect latest GitHub Release assets (.exe & .apk)
     (async function () {
       try {
         const res = await fetch("https://api.github.com/repos/krishnamurthyjk007-lab/jk-galaxy-search/releases/latest");
@@ -366,31 +390,41 @@ form-action 'self';
           const exeAsset = assets.find(a => a.name && a.name.toLowerCase().endsWith(".exe"));
           const apkAsset = assets.find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
           const winBtn = document.getElementById("winDownloadBtn");
-          const apkBtn = document.getElementById("apkDownloadBtn");
           if (winBtn && exeAsset) winBtn.href = exeAsset.browser_download_url;
-          if (apkBtn && apkAsset) apkBtn.href = apkAsset.browser_download_url;
+          if (apkAsset) latestApkUrl = apkAsset.browser_download_url;
         }
       } catch (e) {}
     })();
 
-    // 1-Click PWA Install Handler for All Phones & Desktops
-    let deferredInstallPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
+    async function triggerGalaxyInstall(mode) {
+      if (mode === "android" && latestApkUrl) {
+        window.open(latestApkUrl, "_blank");
+        return;
+      }
 
-    const pwaInstallBtn = document.getElementById("pwaInstallBtn");
-    if (pwaInstallBtn) {
-      pwaInstallBtn.addEventListener("click", async () => {
-        if (deferredInstallPrompt) {
+      if (deferredInstallPrompt) {
+        try {
           deferredInstallPrompt.prompt();
           await deferredInstallPrompt.userChoice;
           deferredInstallPrompt = null;
-        } else {
-          alert("To install GK GALAXY App: Tap the browser menu (⋮ or Share) and select 'Install app' or 'Add to Home screen'.");
-        }
-      });
+          return;
+        } catch (err) {}
+      }
+
+      const modal = document.getElementById("installGuideModal");
+      const text = document.getElementById("installGuideText");
+      const apkLink = document.getElementById("directApkFallbackLink");
+
+      if (latestApkUrl && apkLink) {
+        apkLink.href = latestApkUrl;
+        apkLink.style.display = "inline-block";
+      }
+
+      text.innerHTML =
+        "<strong>1. Android / Mobile:</strong> Chrome பிரவுசரின் மேல் வலது மூலையில் உள்ள <b>⋮ (3 புள்ளிகள்)</b> அழுத்தி <b>'Install app'</b> அல்லது <b>'Add to Home screen'</b> தேர்ந்தெடுக்கவும்.<br><br>" +
+        "<strong>2. Windows PC (Chrome / Edge):</strong> முகவரிப் பட்டியின் (Address Bar) வலது ஓரத்தில் உள்ள <b>Install (⊕ / 💻)</b> ஐகானை கிளிக் செய்யவும் — GK GALAXY App உடனடியாக Desktop-இல் நிறுவப்படும்!";
+
+      if (modal) modal.style.display = "flex";
     }
 
     // Mobile Dropdown Toggle
