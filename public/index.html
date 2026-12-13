@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GK Galaxy Browser — Indian Search Engine & Home Services</title>
-<meta name="description" content="GK Galaxy Browser, Search Engine & Android App – Fast, secure Indian search engine, public home services, tools, and deals.">
+<meta name="description" content="GK Galaxy Browser, Search Engine & Android App – Fast, secure Indian search engine, maps, public home services, tools, and deals.">
 <meta name="keywords" content="GK Galaxy Browser, GK GALAXY, GK GALAXY Search, GK GALAXY Android App, jk-galaxy-search, Indian Search Engine">
 <meta name="application-name" content="GK Galaxy Browser">
 <meta property="og:site_name" content="GK Galaxy Browser">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GK Galaxy Browser — Search Engine, Desktop Browser & Android App">
-<meta property="og:description" content="Explore your digital universe with GK Galaxy Browser, Search Engine, and Public Home Services.">
+<meta property="og:description" content="Explore your digital universe with GK Galaxy Browser, Maps, Search Engine, and Public Home Services.">
 <meta property="og:url" content="https://jk-galaxy-search.onrender.com/">
 <link rel="canonical" href="https://jk-galaxy-search.onrender.com/">
 
-<!-- Google Search Site Name Schema (Replaces 'Render' with 'GK Galaxy Browser') -->
+<!-- Google Search Site Name Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,7 +25,7 @@
 }
 </script>
 
-<!-- Google Search & Browser Favicon (Direct PNG URL for Google Crawler) -->
+<!-- Google Search & Browser Favicon -->
 <link rel="icon" type="image/png" sizes="192x192" href="https://jk-galaxy-search.onrender.com/icon-192.png">
 <link rel="shortcut icon" href="https://jk-galaxy-search.onrender.com/icon-192.png">
 <link rel="apple-touch-icon" href="https://jk-galaxy-search.onrender.com/icon-192.png">
@@ -134,6 +134,23 @@
     animation: gkStarSparkle 1.4s infinite ease-in-out !important;
     font-size: 13px !important;
   }
+
+  .gk-lang-pill {
+    background: rgba(253, 224, 71, 0.2);
+    color: #fde047;
+    border: 1px solid rgba(253, 224, 71, 0.65);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .gk-lang-pill.tamil-active {
+    background: #fde047;
+    color: #050b24;
+  }
 </style>
 </head>
 
@@ -188,6 +205,9 @@
         <a href="#searchInput" class="c-nav-btn" onclick="setSearch('vid', this)" title="Videos">
             <i class="fa-solid fa-video"></i> <span>Videos</span>
         </a>
+        <a href="#maps" class="c-nav-btn" onclick="openGalaxyMaps(event)" title="Maps">
+            <i class="fa-solid fa-location-dot" style="color:#4ade80;"></i> <span>Maps</span>
+        </a>
         <a href="/inventory" class="c-nav-btn c-nav-gold" title="Home & Public Services">
             <i class="fa-solid fa-screwdriver-wrench"></i> <span>Home & Public Services</span>
         </a>
@@ -218,6 +238,9 @@
         </a>
         <a href="#searchInput" class="nav-item" onclick="setSearch('vid', this)">
             <i class="fa-solid fa-video"></i> Videos
+        </a>
+        <a href="#maps" class="nav-item" onclick="openGalaxyMaps(event)" style="color: #4ade80; border-color: rgba(74, 222, 128, 0.5);">
+            <i class="fa-solid fa-location-dot"></i> Maps
         </a>
         <a href="/business.html#deals" class="nav-item" style="color: #fde047; border-color: rgba(253, 224, 71, 0.6);">
             <i class="fa-solid fa-star"></i> Amazon & Flipkart Offers
@@ -298,15 +321,16 @@
         </div>
     </header>
 
-    <!-- GALAXY Search Form -->
+    <!-- GALAXY Search Form with Tamil/EN Voice Switch -->
     <form class="search-box" id="galaxySearchForm" style="position: relative; z-index: 20;">
         <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
-        <input type="text" name="q" id="searchInput" placeholder="Search the Galaxy..." autocomplete="off" required>
-        <button type="button" class="mic-btn" id="voiceBtn" title="Voice Search">
+        <input type="text" name="q" id="searchInput" placeholder="Search or speak in Tamil / English..." autocomplete="off" required>
+        <button type="button" id="voiceLangToggle" class="gk-lang-pill tamil-active" onclick="toggleVoiceLang()" title="Switch Voice Language (Tamil / English)">தமிழ்</button>
+        <button type="button" class="mic-btn" id="gkTamilVoiceBtn" onclick="startGalaxyVoiceSearch()" title="Speak in Tamil or English">
             <i class="fa-solid fa-microphone"></i>
         </button>
-        <button type="button" class="lens-btn" onclick="setSearch('isch')" title="Search Images">
-            <i class="fa-solid fa-camera"></i>
+        <button type="button" class="lens-btn" onclick="openGalaxyMaps(event)" title="Search on Maps">
+            <i class="fa-solid fa-location-dot" style="color:#16a34a;"></i>
         </button>
         <button type="submit">Search</button>
     </form>
@@ -330,7 +354,7 @@
             <span>Install App (1-Click)</span>
         </a>
 
-        <!-- Right side of Install App: Shining Gold Star Buttons -->
+        <!-- Shining Gold Star Buttons -->
         <a href="/business.html#deals" class="gk-gold-star-btn">
             <i class="fa-solid fa-star gk-twinkle-star-dark"></i>
             <i class="fa-solid fa-cart-shopping"></i>
@@ -345,14 +369,20 @@
             <i class="fa-solid fa-star gk-twinkle-star"></i>
         </a>
 
-        <a href="/business.html#gkMetroCity" class="gk-gold-star-btn">
+        <a href="#maps" onclick="openGalaxyMaps(event)" class="gk-gold-star-btn">
             <i class="fa-solid fa-star gk-twinkle-star-dark"></i>
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Live Maps & Near Me</span>
+        </a>
+
+        <a href="/business.html#gkMetroCity" class="gk-gold-royal-btn">
+            <i class="fa-solid fa-star gk-twinkle-star"></i>
             <i class="fa-solid fa-train-subway"></i>
             <span>Metro Ticket Offers</span>
         </a>
 
-        <a href="/business.html" class="gk-gold-royal-btn">
-            <i class="fa-solid fa-star gk-twinkle-star"></i>
+        <a href="/business.html" class="gk-gold-star-btn">
+            <i class="fa-solid fa-star gk-twinkle-star-dark"></i>
             <i class="fa-solid fa-briefcase"></i>
             <span>Free Tools & Business</span>
         </a>
@@ -434,6 +464,68 @@
 </div>
 
 <script src="script.js"></script>
+
+<script>
+// 1. Live Maps Search Function
+function openGalaxyMaps(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById("searchInput");
+    const q = input && input.value.trim() ? input.value.trim() : "Perumalpattu Tiruvallur Chennai";
+    const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+    window.open(mapUrl, "_blank", "noopener");
+}
+
+// 2. Tamil & English Voice Search
+let currentVoiceLang = "ta-IN";
+
+function toggleVoiceLang() {
+    const btn = document.getElementById("voiceLangToggle");
+    if (currentVoiceLang === "ta-IN") {
+        currentVoiceLang = "en-IN";
+        btn.textContent = "EN";
+        btn.classList.remove("tamil-active");
+    } else {
+        currentVoiceLang = "ta-IN";
+        btn.textContent = "தமிழ்";
+        btn.classList.add("tamil-active");
+    }
+}
+
+function startGalaxyVoiceSearch() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        alert("உங்கள் பிரவுசரில் Voice Search ஆதரவு இல்லை. Google Chrome பயன்படுத்தவும்.");
+        return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = currentVoiceLang;
+    recognition.interimResults = false;
+
+    const micBtn = document.getElementById("gkTamilVoiceBtn");
+    const input = document.getElementById("searchInput");
+    micBtn.style.color = "#ef4444";
+    input.placeholder = currentVoiceLang === "ta-IN" ? "தமிழில் பேசுங்கள்..." : "Speak now...";
+
+    recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        input.value = transcript;
+        micBtn.style.color = "";
+        input.placeholder = "Search or speak in Tamil / English...";
+        document.getElementById("galaxySearchForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    };
+
+    recognition.onerror = function () {
+        micBtn.style.color = "";
+        input.placeholder = "Search or speak in Tamil / English...";
+    };
+
+    recognition.onend = function () {
+        micBtn.style.color = "";
+    };
+
+    recognition.start();
+}
+</script>
 
 <script>
 (async function () {
