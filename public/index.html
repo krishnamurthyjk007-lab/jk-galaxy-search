@@ -151,6 +151,106 @@
     background: #fde047;
     color: #050b24;
   }
+
+  /* Daily Info Bar & Quick Govt Services Styles */
+  .gk-daily-hub {
+    max-width: 960px;
+    margin: 14px auto;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    color: #f8fafc;
+  }
+
+  .gk-daily-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  .gk-kural-box {
+    flex: 1 1 320px;
+    text-align: left;
+  }
+
+  .gk-kural-badge {
+    display: inline-block;
+    background: rgba(253, 224, 71, 0.2);
+    color: #fde047;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  .gk-kural-lines {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.5;
+  }
+
+  .gk-kural-meaning {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 3px;
+  }
+
+  .gk-gold-rate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(253, 224, 71, 0.2), rgba(245, 158, 11, 0.25));
+    border: 1px solid #fde047;
+    color: #fde047;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .gk-gold-rate-btn:hover {
+    background: rgba(253, 224, 71, 0.32);
+  }
+
+  .gk-quick-services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .gk-srv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .gk-srv-chip:hover {
+    border-color: #fde047;
+    color: #fde047;
+    transform: translateY(-1px);
+  }
 </style>
 </head>
 
@@ -388,6 +488,43 @@
         </a>
     </div>
 
+    <!-- Daily Info Bar (Thirukkural + Gold Rate) & 1-Tap Govt/Essential Services -->
+    <div class="gk-daily-hub">
+        <div class="gk-daily-top">
+            <div class="gk-kural-box">
+                <span class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> இன்றைய திருக்குறள்</span>
+                <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
+                <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
+            </div>
+            <a href="https://www.google.com/search?q=today+gold+and+silver+rate+in+chennai" target="_blank" rel="noopener" class="gk-gold-rate-btn">
+                <i class="fa-solid fa-coins"></i>
+                <span>இன்றைய தங்கம் & வெள்ளி விலை (Chennai)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="gk-quick-services">
+            <a href="https://www.tnebnet.org/awp/login" target="_blank" rel="noopener" class="gk-srv-chip">
+                <i class="fa-solid fa-bolt" style="color:#fde047;"></i> TNEB மின் கட்டணம்
+            </a>
+            <a href="https://www.tnstc.in/" target="_blank" rel="noopener" class="gk-srv-chip">
+                <i class="fa-solid fa-bus" style="color:#4ade80;"></i> TNSTC பேருந்து
+            </a>
+            <a href="https://chennaimetrorail.org/" target="_blank" rel="noopener" class="gk-srv-chip">
+                <i class="fa-solid fa-train-subway" style="color:#38bdf8;"></i> சென்னை மெட்ரோ
+            </a>
+            <a href="https://eservices.tn.gov.in/" target="_blank" rel="noopener" class="gk-srv-chip">
+                <i class="fa-solid fa-landmark" style="color:#c084fc;"></i> பட்டா / அரசு e-Sevai
+            </a>
+            <a href="https://www.irctc.co.in/" target="_blank" rel="noopener" class="gk-srv-chip">
+                <i class="fa-solid fa-train" style="color:#fb923c;"></i> IRCTC ரயில் டிக்கெட்
+            </a>
+            <button type="button" class="gk-srv-chip" onclick="alert('அவசர உதவி எண்கள் (Tamil Nadu):\n\n• ஆம்புலன்ஸ் (Ambulance): 108\n• காவல்துறை (Police): 100 / 112\n• தீயணைப்பு (Fire): 101\n• TNEB மின்தடைப் புகார்: 94987 94987\n• பெண்கள் உதவி எண்: 181')">
+                <i class="fa-solid fa-phone-volume" style="color:#f87171;"></i> அவசர எண்கள் (108 / 100)
+            </button>
+        </div>
+    </div>
+
     <div id="suggestions" class="suggestions"></div>
 
     <!-- 1. GALAXY AI Summary Box -->
@@ -466,6 +603,47 @@
 <script src="script.js"></script>
 
 <script>
+// Daily Rotating Thirukkural
+(function () {
+    const kurals = [
+        {
+            lines: "அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.",
+            meaning: "பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது."
+        },
+        {
+            lines: "கற்க கசடறக் கற்பவை கற்றபின்<br>நிற்க அதற்குத் தக.",
+            meaning: "பொருள்: கற்க வேண்டிய நூல்களைக் குற்றமறக் கற்று, கற்றபடி நல்ல வழியில் நடக்க வேண்டும்."
+        },
+        {
+            lines: "செயற்கரிய செய்வார் பெரியர் சிறியர்<br>செயற்கரிய செய்கலா தார்.",
+            meaning: "பொருள்: பிறரால் செய்ய முடியாத அரிய செயல்களைச் செய்பவரே பெரியோர்; செய்ய இயலாதவர் சிறியோர்."
+        },
+        {
+            lines: "முயற்சி திருவினை ஆக்கும் முயற்றின்மை<br>இன்மை புகுத்தி விடும்.",
+            meaning: "பொருள்: விடாமுயற்சி ஒருவருக்குச் செல்வத்தைப் பெருக்கும்; முயற்சி இல்லாமை வறுமையைக் கொண்டு வந்து சேர்க்கும்."
+        },
+        {
+            lines: "இனிய உளவாக இன்னாத கூறல்<br>கனியிருப்பக் காய்கவர்ந் தற்று.",
+            meaning: "பொருள்: இனிய சொற்கள் இருக்கும்போது கடுஞ்சொற்களைப் பேசுவது, நல்ல கனி இருக்கும்போது காயைத் தின்பதற்குச் சமம்."
+        },
+        {
+            lines: "எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார்<br>திண்ணியர் ஆகப் பெறின்.",
+            meaning: "பொருள்: எண்ணியவர் மனஉறுதி உடையவராக இருந்தால், அவர் எண்ணியவற்றை எண்ணியபடியே அடைவார்."
+        },
+        {
+            lines: "உள்ளுவ தெல்லாம் உயர்வுள்ளல் மற்றது<br>தள்ளினும் தள்ளாமை நீர்த்து.",
+            meaning: "பொருள்: எப்போதும் உயர்ந்த எண்ணங்களையே எண்ண வேண்டும்; அது கைகூடாவிட்டாலும் அந்த எண்ணமே பெருமை தரும்."
+        }
+    ];
+    const dayIndex = Math.floor(Date.now() / 86400000) % kurals.length;
+    const textEl = document.getElementById("gkKuralText");
+    const meanEl = document.getElementById("gkKuralMeaning");
+    if (textEl && meanEl) {
+        textEl.innerHTML = kurals[dayIndex].lines;
+        meanEl.textContent = kurals[dayIndex].meaning;
+    }
+})();
+
 // 1. Live Maps Search Function
 function openGalaxyMaps(e) {
     if (e) e.preventDefault();
