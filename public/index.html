@@ -320,6 +320,11 @@
     background: rgba(253, 224, 71, 0.18);
     color: #fde047;
   }
+
+  /* Smooth scroll target offset for search results */
+  #gkResultsAnchor {
+    scroll-margin-top: 85px;
+  }
 </style>
 </head>
 
@@ -601,6 +606,9 @@
 
     <div id="suggestions" class="suggestions"></div>
 
+    <!-- Auto-Scroll Anchor for Search Results -->
+    <div id="gkResultsAnchor"></div>
+
     <!-- 1. GALAXY AI Summary Box -->
     <div id="aiAnswerBox">
         <div class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> GALAXY AI Instant Answer</div>
@@ -742,6 +750,32 @@
 <script src="script.js"></script>
 
 <script>
+// Auto-Scroll smoothly to search results when user submits search
+function scrollToSearchResults() {
+    const anchor = document.getElementById("gkResultsAnchor") || document.getElementById("searchResults");
+    if (anchor) {
+        setTimeout(() => {
+            anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 250);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const searchForm = document.getElementById("galaxySearchForm");
+    if (searchForm) {
+        searchForm.addEventListener("submit", function () {
+            scrollToSearchResults();
+        });
+    }
+
+    const suggestionsBox = document.getElementById("suggestions");
+    if (suggestionsBox) {
+        suggestionsBox.addEventListener("click", function () {
+            scrollToSearchResults();
+        });
+    }
+});
+
 // Bilingual (Tamil / English) Daily Hub & Thirukkural
 let hubLang = "ta";
 
