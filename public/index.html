@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GK Galaxy Browser — Indian Search Engine & Home Services</title>
-<meta name="description" content="GK Galaxy Browser, Search Engine & Android App – Fast, secure Indian search engine, maps, public home services, tools, and deals.">
+<meta name="description" content="GK Galaxy Browser, Search Engine & Android App – Fast, secure Indian se<!-- In-App Multi-City Gold & Silver Rate Modal -->arch engine, maps, public home services, tools, and deals.">
 <meta name="keywords" content="GK Galaxy Browser, GK GALAXY, GK GALAXY Search, GK GALAXY Android App, jk-galaxy-search, Indian Search Engine">
 <meta name="application-name" content="GK Galaxy Browser">
 <meta property="og:site_name" content="GK Galaxy Browser">
@@ -566,6 +566,7 @@
     <div class="gk-daily-hub">
         <div class="gk-daily-top">
             <div class="gk-kural-box">
+              <button type="button" onclick="loadNextKural()" style="margin-left:8px; background:rgba(253,224,71,0.18); color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; cursor:pointer;">Next ↻</button>
                 <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> இன்றைய திருக்குறள்</span>
                 <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
                 <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
@@ -657,29 +658,62 @@
     </footer>
 </div>
 
-<!-- In-App Multi-City Gold & Silver Rate Modal -->
+<!-- In-App All India State & District Gold & Silver Rate Modal -->
 <div id="goldRateModal" class="galaxy-modal-overlay">
-    <div class="galaxy-modal" style="max-width: 470px;">
-        <h3 id="goldModalTitle" style="color:#fde047;"><i class="fa-solid fa-coins"></i> தங்கம் & வெள்ளி நிலவரம்</h3>
+    <div class="galaxy-modal" style="max-width: 490px;">
+        <h3 id="goldModalTitle" style="color:#fde047;"><i class="fa-solid fa-coins"></i> இன்றைய தங்கம் & வெள்ளி நிலவரம்</h3>
         <p id="goldModalDate" style="font-size: 12px; color: #94a3b8; margin-bottom: 6px;"></p>
 
         <div class="gk-city-select-row">
-            <label for="goldCitySelect" id="goldCityLabel"><i class="fa-solid fa-location-dot"></i> நகரம் (Select City):</label>
-            <select id="goldCitySelect" onchange="updateGoldCityRates()">
-                <option value="Chennai" selected>சென்னை (Chennai)</option>
-                <option value="Tiruvallur">திருவள்ளூர் (Tiruvallur)</option>
-                <option value="Madurai">மதுரை (Madurai)</option>
-                <option value="Coimbatore">கோயம்புத்தூர் (Coimbatore)</option>
-                <option value="Trichy">திருச்சி (Trichy)</option>
-                <option value="Salem">சேலம் (Salem)</option>
-                <option value="Tirunelveli">திருநெல்வேலி (Tirunelveli)</option>
-                <option value="Vellore">வேலூர் (Vellore)</option>
-                <option value="Thanjavur">தஞ்சாவூர் (Thanjavur)</option>
-                <option value="Erode">ஈரோடு (Erode)</option>
-                <option value="Bengaluru">பெங்களூரு (Bengaluru)</option>
-                <option value="Mumbai">மும்பை (Mumbai)</option>
-            </select>
+            <label for="goldStateSelect" id="goldStateLabel"><i class="fa-solid fa-map"></i> மாநிலம் (State):</label>
+            <select id="goldStateSelect" onchange="populateGoldDistricts()" style="max-width: 220px;"></select>
         </div>
+
+        <div class="gk-city-select-row">
+            <label for="goldCitySelect" id="goldCityLabel"><i class="fa-solid fa-location-dot"></i> மாவட்டம் (District):</label>
+            <select id="goldCitySelect" onchange="updateGoldCityRates()" style="max-width: 220px;"></select>
+        </div>
+
+        <table class="gk-gold-table">
+            <thead>
+                <tr>
+                    <th id="thMetal">வகை (Metal)</th>
+                    <th id="thGram">1 கிராம் (1g)</th>
+                    <th id="thSovereign">1 சவரன் (8g)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>22K Gold (ஆபரணத் தங்கம்)</strong></td>
+                    <td id="rate22g">₹9,150</td>
+                    <td id="rate22s">₹73,200</td>
+                </tr>
+                <tr>
+                    <td><strong>24K Gold (சுத்தத் தங்கம்)</strong></td>
+                    <td id="rate24g">₹9,982</td>
+                    <td id="rate24s">₹79,856</td>
+                </tr>
+                <tr>
+                    <td><strong>18K Gold</strong></td>
+                    <td id="rate18g">₹7,540</td>
+                    <td id="rate18s">₹60,320</td>
+                </tr>
+                <tr>
+                    <td><strong>Silver (வெள்ளி)</strong></td>
+                    <td id="rateSilverG">₹108 / g</td>
+                    <td id="rateSilverKg">₹1,08,000 / kg</td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="goldRateStatus" style="font-size: 11.5px; color: #4ade80; margin-bottom: 10px;">GK Galaxy Bullion Desk • Live Reference</div>
+        <div class="modal-actions" style="justify-content: space-between;">
+            <button type="button" class="btn-save" style="background:#f59e0b; color:#050b24;" onclick="searchGoldInGalaxy()">
+                <i class="fa-solid fa-magnifying-glass"></i> <span id="goldSearchInsideBtn">GK Galaxy-ல் நேரடி விலை தேடு</span>
+            </button>
+            <button type="button" class="btn-cancel" onclick="closeModal('goldRateModal')">Close</button>
+        </div>
+    </div>
+</div>
 
         <table class="gk-gold-table">
             <thead>
