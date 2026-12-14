@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://jk-galaxy-search.onrender.com/">
 <link rel="canonical" href="https://jk-galaxy-search.onrender.com/">
 
-<!-- Google Search Site Name Schema -->
+<!-- Google Search Site Name & App Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,6 +22,21 @@
   "name": "GK Galaxy Browser",
   "alternateName": ["GK GALAXY", "GK GALAXY Search", "GK GALAXY Search & Browser"],
   "url": "https://jk-galaxy-search.onrender.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GK Galaxy Browser",
+  "operatingSystem": "Android, Windows, Web",
+  "applicationCategory": "BrowserApplication",
+  "url": "https://jk-galaxy-search.onrender.com/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
 }
 </script>
 
@@ -325,23 +340,69 @@
   #gkResultsAnchor {
     scroll-margin-top: 85px;
   }
-  /* Fix Login / Register button clipping on top right */
+
+  /* Single-line top navigation & right-side GK brand badge beside GALAXY */
   .galaxy-nav {
-    flex-wrap: wrap !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
     gap: 6px !important;
     padding: 8px 12px !important;
+    overflow-x: auto !important;
   }
   .nav-left {
-    flex-wrap: wrap !important;
-    gap: 6px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  .nav-left .nav-item {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
   }
   .nav-right {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
     margin-left: auto !important;
     flex-shrink: 0 !important;
   }
   #accountNav {
     white-space: nowrap !important;
     flex-shrink: 0 !important;
+    padding: 6px 11px !important;
+    font-size: 12px !important;
+  }
+  .hero-logo-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+  .hero-gk-badge {
+    font-size: 40px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px !important;
+    background: linear-gradient(180deg, #fef08a 0%, #fde047 45%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.7)) !important;
+    line-height: 1 !important;
+    user-select: none !important;
+  }
+  @media (max-width: 768px) {
+    .galaxy-nav {
+      flex-wrap: wrap !important;
+    }
+    .nav-left {
+      flex-wrap: wrap !important;
+    }
+    .hero-gk-badge {
+      font-size: 30px !important;
+    }
   }
 </style>
 </head>
@@ -418,10 +479,9 @@
     </div>
 </div>
 
-<!-- GALAXY Top Navigation -->
+<!-- GALAXY Top Navigation (Clean Single-Line with Full Login/Register) -->
 <nav class="galaxy-nav">
     <div class="nav-left">
-        <div class="top-left-gk">GK</div>
         <a href="#searchInput" class="nav-item active" onclick="setSearch('', this)">
             <i class="fa-solid fa-globe"></i> Web
         </a>
@@ -470,7 +530,10 @@
                 </div>
             </div>
             <div class="brand-center">
-                <div class="logo">GALAXY</div>
+                <div class="hero-logo-row">
+                    <div class="logo">GALAXY</div>
+                    <div class="hero-gk-badge">GK</div>
+                </div>
                 <div class="tagline">Explore Your Digital Universe</div>
             </div>
             <div class="galaxy-wrapper" style="pointer-events: none;">
@@ -927,11 +990,9 @@ let currentKuralObj = getKuralData(1);
 async function fetchThirukkuralByNumber(num) {
     const kuralNum = ((Math.floor(num) - 1 + 1330) % 1330) + 1;
     currentKuralNumber = kuralNum;
-    // Instant local update first so Next button works in 0ms
     currentKuralObj = getKuralData(kuralNum);
     renderDailyHub();
 
-    // Try live API in background to enrich exact verse text if available
     try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 2500);
