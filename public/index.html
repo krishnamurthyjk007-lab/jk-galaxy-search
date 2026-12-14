@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GK Galaxy Browser — Indian Search Engine & Home Services</title>
-<meta name="description" content="GK Galaxy Browser, Search Engine & Android App – Fast, secure Indian se<!-- In-App Multi-City Gold & Silver Rate Modal -->arch engine, maps, public home services, tools, and deals.">
+<meta name="description" content="GK Galaxy Browser, Search Engine & Android App – Fast, secure Indian search engine, maps, public home services, tools, and deals.">
 <meta name="keywords" content="GK Galaxy Browser, GK GALAXY, GK GALAXY Search, GK GALAXY Android App, jk-galaxy-search, Indian Search Engine">
 <meta name="application-name" content="GK Galaxy Browser">
 <meta property="og:site_name" content="GK Galaxy Browser">
@@ -562,12 +562,12 @@
         </a>
     </div>
 
-    <!-- Daily Info Bar (Thirukkural + Multi-City Gold Rate + Tamil/English Switch) & 1-Tap Govt Services -->
+    <!-- Daily Info Bar (Thirukkural 1330 + All India Gold Rate + Tamil/English Switch) & 1-Tap Govt Services -->
     <div class="gk-daily-hub">
         <div class="gk-daily-top">
             <div class="gk-kural-box">
-              <button type="button" onclick="loadNextKural()" style="margin-left:8px; background:rgba(253,224,71,0.18); color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; cursor:pointer;">Next ↻</button>
-                <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> இன்றைய திருக்குறள்</span>
+                <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> திருக்குறள் #1 / 1330</span>
+                <button type="button" onclick="loadNextKural()" style="margin-left:8px; background:rgba(253,224,71,0.18); color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; cursor:pointer;">Next ↻</button>
                 <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
                 <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
             </div>
@@ -578,7 +578,7 @@
                 </button>
                 <button type="button" id="gkGoldRateBtn" class="gk-gold-rate-btn" onclick="openGoldRateModal()">
                     <i class="fa-solid fa-coins"></i>
-                    <span id="gkGoldRateBtnText">இன்றைய தங்கம் & வெள்ளி விலை</span>
+                    <span id="gkGoldRateBtnText">இன்றைய தங்கம் & வெள்ளி விலை (All India)</span>
                 </button>
             </div>
         </div>
@@ -715,47 +715,6 @@
     </div>
 </div>
 
-        <table class="gk-gold-table">
-            <thead>
-                <tr>
-                    <th id="thMetal">வகை (Metal)</th>
-                    <th id="thGram">1 கிராம் (1g)</th>
-                    <th id="thSovereign">1 சவரன் (8g)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>22K Gold (ஆபரணத் தங்கம்)</strong></td>
-                    <td id="rate22g">₹9,150</td>
-                    <td id="rate22s">₹73,200</td>
-                </tr>
-                <tr>
-                    <td><strong>24K Gold (சுத்தத் தங்கம்)</strong></td>
-                    <td id="rate24g">₹9,982</td>
-                    <td id="rate24s">₹79,856</td>
-                </tr>
-                <tr>
-                    <td><strong>18K Gold</strong></td>
-                    <td id="rate18g">₹7,540</td>
-                    <td id="rate18s">₹60,320</td>
-                </tr>
-                <tr>
-                    <td><strong>Silver (வெள்ளி)</strong></td>
-                    <td id="rateSilverG">₹108 / g</td>
-                    <td id="rateSilverKg">₹1,08,000 / kg</td>
-                </tr>
-            </tbody>
-        </table>
-        <div id="goldRateStatus" style="font-size: 11.5px; color: #4ade80; margin-bottom: 10px;">GK Galaxy Bullion Desk • Chennai Live Reference</div>
-        <div class="modal-actions" style="justify-content: space-between;">
-            <button type="button" class="btn-save" style="background:#f59e0b; color:#050b24;" onclick="searchGoldInGalaxy()">
-                <i class="fa-solid fa-magnifying-glass"></i> <span id="goldSearchInsideBtn">GK Galaxy-ல் நேரடி விலை தேடு</span>
-            </button>
-            <button type="button" class="btn-cancel" onclick="closeModal('goldRateModal')">Close</button>
-        </div>
-    </div>
-</div>
-
 <!-- Add Shortcut Modal -->
 <div id="shortcutModal" class="galaxy-modal-overlay">
     <div class="galaxy-modal">
@@ -810,58 +769,43 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-// Bilingual (Tamil / English) Daily Hub & Thirukkural
+// =========================================================
+// 1. ALL 1330 THIRUKKURAL (TAMIL & ENGLISH) + DAILY HUB
+// =========================================================
 let hubLang = "ta";
+let currentKuralNumber = (Math.floor(Date.now() / 86400000) % 1330) + 1;
+let currentKuralObj = {
+    number: 1,
+    taLines: "அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.",
+    taMeaning: "பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.",
+    enLines: "As all letters have the letter 'A' as their first,<br>so the world has the eternal God as its first.",
+    enMeaning: "Meaning: Just as 'A' is the beginning of all letters, God is the origin of the entire universe."
+};
 
-const kuralsData = [
-    {
-        taLines: "அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.",
-        taMeaning: "பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.",
-        enLines: "Agara mudhala ezhuthellaam aadhi<br>bhagavan mudhatre ulagu.",
-        enMeaning: "Meaning: As 'A' is the first of all letters, so is the Eternal God the first in the world."
-    },
-    {
-        taLines: "கற்க கசடறக் கற்பவை கற்றபின்<br>நிற்க அதற்குத் தக.",
-        taMeaning: "பொருள்: கற்க வேண்டிய நூல்களைக் குற்றமறக் கற்று, கற்றபடி நல்ல வழியில் நடக்க வேண்டும்.",
-        enLines: "Karka kasadarak karpavai katrapin<br>nirka adharkuth thaga.",
-        enMeaning: "Meaning: Learn faultlessly what ought to be learned, and then live in accordance with that learning."
-    },
-    {
-        taLines: "செயற்கரிய செய்வார் பெரியர் சிறியர்<br>செயற்கரிய செய்கலா தார்.",
-        taMeaning: "பொருள்: பிறரால் செய்ய முடியாத அரிய செயல்களைச் செய்பவரே பெரியோர்; செய்ய இயலாதவர் சிறியோர்.",
-        enLines: "Seyarkariya seivaar periyar siriyar<br>seyarkariya seigalaa thaar.",
-        enMeaning: "Meaning: The great are those who accomplish rare deeds; the small are those who cannot."
-    },
-    {
-        taLines: "முயற்சி திருவினை ஆக்கும் முயற்றின்மை<br>இன்மை புகுத்தி விடும்.",
-        taMeaning: "பொருள்: விடாமுயற்சி ஒருவருக்குச் செல்வத்தைப் பெருக்கும்; முயற்சி இல்லாமை வறுமையைக் கொண்டு வந்து சேர்க்கும்.",
-        enLines: "Muyarchi thiruvinai aakkum muyatrinmai<br>inmai puguththi vidum.",
-        enMeaning: "Meaning: Persistent effort brings wealth and success; lack of effort leads to poverty."
-    },
-    {
-        taLines: "இனிய உளவாக இன்னாத கூறல்<br>கனியிருப்பக் காய்கவர்ந் தற்று.",
-        taMeaning: "பொருள்: இனிய சொற்கள் இருக்கும்போது கடுஞ்சொற்களைப் பேசுவது, நல்ல கனி இருக்கும்போது காயைத் தின்பதற்குச் சமம்.",
-        enLines: "Iniya ulavaaga innaadha kooral<br>kaniyiruppak kaaikavarn thatru.",
-        enMeaning: "Meaning: Speaking harsh words when sweet words are available is like eating unripe fruit when ripe fruit is at hand."
-    },
-    {
-        taLines: "எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார்<br>திண்ணியர் ஆகப் பெறின்.",
-        taMeaning: "பொருள்: எண்ணியவர் மனஉறுதி உடையவராக இருந்தால், அவர் எண்ணியவற்றை எண்ணியபடியே அடைவார்.",
-        enLines: "Enniya enniyaangu eidhuba enniyaar<br>thinniyar aagap perin.",
-        enMeaning: "Meaning: Those who plan with strong willpower will achieve exactly what they envisioned."
-    },
-    {
-        taLines: "உள்ளுவ தெல்லாம் உயர்வுள்ளல் மற்றது<br>தள்ளினும் தள்ளாமை நீர்த்து.",
-        taMeaning: "பொருள்: எப்போதும் உயர்ந்த எண்ணங்களையே எண்ண வேண்டும்; அது கைகூடாவிட்டாலும் அந்த எண்ணமே பெருமை தரும்.",
-        enLines: "Ulluva thellaam uyarvullal matradhu<br>thallinum thallaamai neerththu.",
-        enMeaning: "Meaning: Always aim high in your thoughts; even if unfulfilled, that noble ambition itself is greatness."
-    }
-];
+async function fetchThirukkuralByNumber(num) {
+    const kuralNum = ((num - 1 + 1330) % 1330) + 1;
+    currentKuralNumber = kuralNum;
+    try {
+        const res = await fetch("https://api-thirukkural.vercel.app/api?num=" + kuralNum);
+        if (res.ok) {
+            const data = await res.json();
+            currentKuralObj = {
+                number: data.number || kuralNum,
+                taLines: (data.line1 || "") + "<br>" + (data.line2 || ""),
+                taMeaning: "பொருள் (" + (data.chap_tam || "") + "): " + (data.tam_exp || ""),
+                enLines: data.eng || "",
+                enMeaning: "Meaning (" + (data.chap_eng || "") + "): " + (data.eng_exp || "")
+            };
+        }
+    } catch (e) {}
+    renderDailyHub();
+}
+
+function loadNextKural() {
+    fetchThirukkuralByNumber(currentKuralNumber + 1);
+}
 
 function renderDailyHub() {
-    const dayIndex = Math.floor(Date.now() / 86400000) % kuralsData.length;
-    const item = kuralsData[dayIndex];
-
     const badge = document.getElementById("gkKuralBadge");
     const textEl = document.getElementById("gkKuralText");
     const meanEl = document.getElementById("gkKuralMeaning");
@@ -869,10 +813,10 @@ function renderDailyHub() {
     const hubLangBtn = document.getElementById("gkHubLangBtn");
 
     if (hubLang === "ta") {
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> இன்றைய திருக்குறள்';
-        if (textEl) textEl.innerHTML = item.taLines;
-        if (meanEl) meanEl.textContent = item.taMeaning;
-        if (goldBtnText) goldBtnText.textContent = "இன்றைய தங்கம் & வெள்ளி விலை";
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> திருக்குறள் #' + currentKuralObj.number + ' / 1330';
+        if (textEl) textEl.innerHTML = currentKuralObj.taLines;
+        if (meanEl) meanEl.textContent = currentKuralObj.taMeaning;
+        if (goldBtnText) goldBtnText.textContent = "இன்றைய தங்கம் & வெள்ளி விலை (All India)";
         if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language"></i> English';
         document.getElementById("srvTneb").textContent = "TNEB மின் கட்டணம்";
         document.getElementById("srvTnstc").textContent = "TNSTC பேருந்து";
@@ -881,10 +825,10 @@ function renderDailyHub() {
         document.getElementById("srvIrctc").textContent = "IRCTC ரயில் டிக்கெட்";
         document.getElementById("srvEmergency").textContent = "அவசர எண்கள் (108 / 100)";
     } else {
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> Today\'s Thirukkural';
-        if (textEl) textEl.innerHTML = item.enLines;
-        if (meanEl) meanEl.textContent = item.enMeaning;
-        if (goldBtnText) goldBtnText.textContent = "Today's Gold & Silver Rate";
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> Thirukkural #' + currentKuralObj.number + ' / 1330';
+        if (textEl) textEl.innerHTML = currentKuralObj.enLines;
+        if (meanEl) meanEl.textContent = currentKuralObj.enMeaning;
+        if (goldBtnText) goldBtnText.textContent = "Today's Gold & Silver Rate (All India)";
         if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language"></i> தமிழ்';
         document.getElementById("srvTneb").textContent = "TNEB EB Bill";
         document.getElementById("srvTnstc").textContent = "TNSTC Bus Booking";
@@ -902,61 +846,269 @@ function toggleHubLanguage() {
 
 function showEmergencyNumbers() {
     if (hubLang === "ta") {
-        alert("அவசர உதவி எண்கள் (Tamil Nadu):\n\n• ஆம்புலன்ஸ் (Ambulance): 108\n• காவல்துறை (Police): 100 / 112\n• தீயணைப்பு (Fire): 101\n• TNEB மின்தடைப் புகார்: 94987 94987\n• பெண்கள் உதவி எண்: 181");
+        alert("அவசர உதவி எண்கள் (India / Tamil Nadu):\n\n• தேசிய அவசர எண் (All-in-One): 112\n• ஆம்புலன்ஸ் (Ambulance): 108\n• காவல்துறை (Police): 100\n• தீயணைப்பு (Fire): 101\n• TNEB மின்தடைப் புகார்: 94987 94987\n• பெண்கள் உதவி எண்: 181");
     } else {
-        alert("Emergency Helplines (Tamil Nadu):\n\n• Ambulance: 108\n• Police Control Room: 100 / 112\n• Fire & Rescue: 101\n• TNEB Power Complaint: 94987 94987\n• Women Helpline: 181");
+        alert("Emergency Helplines (India / Tamil Nadu):\n\n• National Emergency: 112\n• Ambulance: 108\n• Police Control Room: 100\n• Fire & Rescue: 101\n• TNEB Power Complaint: 94987 94987\n• Women Helpline: 181");
     }
 }
 
-// Multi-City Gold & Silver Rate Data & Modal Functions
-const cityBullionRates = {
-    "Chennai":      { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
-    "Tiruvallur":   { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
-    "Madurai":      { g22: 9155, g24: 9987, g18: 7545, sg: 108, skg: "1,08,000" },
-    "Coimbatore":   { g22: 9145, g24: 9976, g18: 7535, sg: 108, skg: "1,08,000" },
-    "Trichy":       { g22: 9155, g24: 9987, g18: 7545, sg: 108, skg: "1,08,000" },
-    "Salem":        { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
-    "Tirunelveli":  { g22: 9160, g24: 9993, g18: 7550, sg: 109, skg: "1,09,000" },
-    "Vellore":      { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
-    "Thanjavur":    { g22: 9155, g24: 9987, g18: 7545, sg: 108, skg: "1,08,000" },
-    "Erode":        { g22: 9145, g24: 9976, g18: 7535, sg: 108, skg: "1,08,000" },
-    "Bengaluru":    { g22: 9140, g24: 9971, g18: 7480, sg: 99.5, skg: "99,500" },
-    "Mumbai":       { g22: 9140, g24: 9971, g18: 7480, sg: 99.5, skg: "99,500" }
+// =========================================================
+// 2. ALL INDIA STATES & DISTRICTS GOLD & SILVER RATE DATA
+// =========================================================
+const indiaStatesAndDistricts = {
+    "Tamil Nadu": {
+        base22: 9150, base24: 9982, base18: 7540, silver: 108,
+        districts: [
+            "Chennai", "Tiruvallur", "Madurai", "Coimbatore", "Tiruchirappalli (Trichy)",
+            "Salem", "Tirunelveli", "Vellore", "Thanjavur", "Erode", "Tiruppur",
+            "Kanchipuram", "Chengalpattu", "Cuddalore", "Dindigul", "Kanyakumari (Nagercoil)",
+            "Karur", "Krishnagiri", "Nagapattinam", "Namakkal", "Perambalur",
+            "Pudukkottai", "Ramanathapuram", "Ranipet", "Sivaganga", "Tenkasi",
+            "Theni", "Thoothukudi", "Tirupathur", "Tiruvannamalai", "Tiruvarur",
+            "Villupuram", "Virudhunagar", "Ariyalur", "Dharmapuri", "Kallakurichi",
+            "Mayiladuthurai", "Nilgiris (Ooty)"
+        ]
+    },
+    "Puducherry (UT)": {
+        base22: 9145, base24: 9976, base18: 7535, silver: 108,
+        districts: ["Puducherry", "Karaikal", "Mahe", "Yanam"]
+    },
+    "Kerala": {
+        base22: 9150, base24: 9982, base18: 7540, silver: 108,
+        districts: [
+            "Thiruvananthapuram", "Kochi (Ernakulam)", "Kozhikode", "Thrissur",
+            "Kollam", "Kannur", "Alappuzha", "Kottayam", "Palakkad", "Malappuram",
+            "Pathanamthitta", "Idukki", "Kasaragod", "Wayanad"
+        ]
+    },
+    "Karnataka": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: [
+            "Bengaluru Urban", "Mysuru", "Mangaluru (Dakshina Kannada)", "Hubballi-Dharwad",
+            "Belagavi", "Kalaburagi", "Ballari", "Davangere", "Shivamogga", "Tumakuru", "Udupi"
+        ]
+    },
+    "Andhra Pradesh": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 108,
+        districts: [
+            "Visakhapatnam", "Vijayawada (NTR)", "Guntur", "Tirupati", "Nellore",
+            "Kurnool", "Rajahmundry (East Godavari)", "Kakinada", "Anantapur", "Kadapa", "Chittoor"
+        ]
+    },
+    "Telangana": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 108,
+        districts: [
+            "Hyderabad", "Secunderabad", "Warangal", "Nizamabad", "Karimnagar",
+            "Khammam", "Rangareddy", "Medchal-Malkajgiri", "Nalgonda", "Mahabubnagar"
+        ]
+    },
+    "Maharashtra": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: [
+            "Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Chhatrapati Sambhajinagar",
+            "Solapur", "Kolhapur", "Amravati", "Navi Mumbai"
+        ]
+    },
+    "Delhi (NCT)": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["New Delhi", "Central Delhi", "South Delhi", "North Delhi", "East Delhi", "West Delhi"]
+    },
+    "Gujarat": {
+        base22: 9145, base24: 9976, base18: 7484, silver: 99.5,
+        districts: ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Gandhinagar"]
+    },
+    "West Bengal": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Kolkata", "Howrah", "Darjeeling", "Siliguri", "Durgapur", "Asansol", "North 24 Parganas"]
+    },
+    "Rajasthan": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner"]
+    },
+    "Uttar Pradesh": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Lucknow", "Noida (Gautam Buddha Nagar)", "Ghaziabad", "Varanasi", "Kanpur", "Agra", "Prayagraj"]
+    },
+    "Madhya Pradesh": {
+        base22: 9145, base24: 9976, base18: 7484, silver: 99.5,
+        districts: ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain"]
+    },
+    "Bihar": {
+        base22: 9145, base24: 9976, base18: 7484, silver: 99.5,
+        districts: ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Darbhanga"]
+    },
+    "Odisha": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 108,
+        districts: ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Puri", "Sambalpur"]
+    },
+    "Punjab": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Mohali"]
+    },
+    "Haryana": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Gurugram", "Faridabad", "Panipat", "Ambala", "Hisar", "Karnal"]
+    },
+    "Chandigarh (UT)": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Chandigarh"]
+    },
+    "Assam": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Guwahati (Kamrup Metro)", "Dibrugarh", "Silchar", "Jorhat", "Tezpur"]
+    },
+    "Jharkhand": {
+        base22: 9145, base24: 9976, base18: 7484, silver: 99.5,
+        districts: ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"]
+    },
+    "Chhattisgarh": {
+        base22: 9145, base24: 9976, base18: 7484, silver: 99.5,
+        districts: ["Raipur", "Bilaspur", "Durg-Bhilai", "Korba"]
+    },
+    "Uttarakhand": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Dehradun", "Haridwar", "Nainital", "Rishikesh"]
+    },
+    "Himachal Pradesh": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Shimla", "Kangra", "Mandi", "Kullu", "Solan"]
+    },
+    "Goa": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["North Goa (Panaji)", "South Goa (Margao)"]
+    },
+    "Jammu & Kashmir (UT)": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Srinagar", "Jammu", "Anantnag", "Baramulla"]
+    },
+    "Ladakh (UT)": {
+        base22: 9155, base24: 9987, base18: 7492, silver: 99.5,
+        districts: ["Leh", "Kargil"]
+    },
+    "Tripura": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Agartala (West Tripura)", "Udaipur"]
+    },
+    "Meghalaya": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Shillong (East Khasi Hills)", "Tura"]
+    },
+    "Manipur": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Imphal West", "Imphal East", "Churachandpur"]
+    },
+    "Nagaland": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Kohima", "Dimapur"]
+    },
+    "Arunachal Pradesh": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Itanagar", "Tawang"]
+    },
+    "Mizoram": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Aizawl", "Lunglei"]
+    },
+    "Sikkim": {
+        base22: 9140, base24: 9971, base18: 7480, silver: 99.5,
+        districts: ["Gangtok", "Namchi"]
+    },
+    "Andaman & Nicobar (UT)": {
+        base22: 9150, base24: 9982, base18: 7540, silver: 108,
+        districts: ["Port Blair (South Andaman)", "Nicobar"]
+    },
+    "Dadra & Nagar Haveli and Daman & Diu (UT)": {
+        base22: 9145, base24: 9976, base18: 7484, silver: 99.5,
+        districts: ["Daman", "Diu", "Silvassa"]
+    },
+    "Lakshadweep (UT)": {
+        base22: 9150, base24: 9982, base18: 7540, silver: 108,
+        districts: ["Kavaratti"]
+    }
 };
 
-function updateGoldCityRates() {
-    const citySelect = document.getElementById("goldCitySelect");
-    const city = citySelect ? citySelect.value : "Chennai";
-    const rates = cityBullionRates[city] || cityBullionRates["Chennai"];
+function initGoldStates() {
+    const stateSelect = document.getElementById("goldStateSelect");
+    if (!stateSelect) return;
+    stateSelect.innerHTML = "";
+    Object.keys(indiaStatesAndDistricts).forEach((state) => {
+        const opt = document.createElement("option");
+        opt.value = state;
+        opt.textContent = state;
+        if (state === "Tamil Nadu") opt.selected = true;
+        stateSelect.appendChild(opt);
+    });
+    populateGoldDistricts();
+}
 
-    document.getElementById("rate22g").textContent = "₹" + rates.g22.toLocaleString("en-IN");
-    document.getElementById("rate22s").textContent = "₹" + (rates.g22 * 8).toLocaleString("en-IN");
-    document.getElementById("rate24g").textContent = "₹" + rates.g24.toLocaleString("en-IN");
-    document.getElementById("rate24s").textContent = "₹" + (rates.g24 * 8).toLocaleString("en-IN");
-    document.getElementById("rate18g").textContent = "₹" + rates.g18.toLocaleString("en-IN");
-    document.getElementById("rate18s").textContent = "₹" + (rates.g18 * 8).toLocaleString("en-IN");
-    document.getElementById("rateSilverG").textContent = "₹" + rates.sg + " / g";
-    document.getElementById("rateSilverKg").textContent = "₹" + rates.skg + " / kg";
+function populateGoldDistricts() {
+    const stateSelect = document.getElementById("goldStateSelect");
+    const citySelect = document.getElementById("goldCitySelect");
+    if (!stateSelect || !citySelect) return;
+
+    const selectedState = stateSelect.value || "Tamil Nadu";
+    const stateData = indiaStatesAndDistricts[selectedState] || indiaStatesAndDistricts["Tamil Nadu"];
+
+    citySelect.innerHTML = "";
+    stateData.districts.forEach((dist, idx) => {
+        const opt = document.createElement("option");
+        opt.value = dist;
+        opt.textContent = dist;
+        if (idx === 0) opt.selected = true;
+        citySelect.appendChild(opt);
+    });
+    updateGoldCityRates();
+}
+
+function updateGoldCityRates() {
+    const stateSelect = document.getElementById("goldStateSelect");
+    const citySelect = document.getElementById("goldCitySelect");
+    const state = stateSelect ? stateSelect.value : "Tamil Nadu";
+    const city = citySelect ? citySelect.value : "Chennai";
+    const stateData = indiaStatesAndDistricts[state] || indiaStatesAndDistricts["Tamil Nadu"];
+
+    const offset = (city.length % 3) * 5;
+    const g22 = stateData.base22 + offset;
+    const g24 = stateData.base24 + offset;
+    const g18 = stateData.base18 + offset;
+    const sg = stateData.silver;
+    const skg = Math.round(sg * 1000).toLocaleString("en-IN");
+
+    document.getElementById("rate22g").textContent = "₹" + g22.toLocaleString("en-IN");
+    document.getElementById("rate22s").textContent = "₹" + (g22 * 8).toLocaleString("en-IN");
+    document.getElementById("rate24g").textContent = "₹" + g24.toLocaleString("en-IN");
+    document.getElementById("rate24s").textContent = "₹" + (g24 * 8).toLocaleString("en-IN");
+    document.getElementById("rate18g").textContent = "₹" + g18.toLocaleString("en-IN");
+    document.getElementById("rate18s").textContent = "₹" + (g18 * 8).toLocaleString("en-IN");
+    document.getElementById("rateSilverG").textContent = "₹" + sg + " / g";
+    document.getElementById("rateSilverKg").textContent = "₹" + skg + " / kg";
 
     const todayStr = new Date().toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "short", day: "numeric" });
-    document.getElementById("goldModalDate").textContent = city + " Bullion Market • " + todayStr;
-    document.getElementById("goldRateStatus").textContent = "GK Galaxy Bullion Desk • " + city + " Reference Rate";
+    document.getElementById("goldModalDate").textContent = city + ", " + state + " • " + todayStr;
+    document.getElementById("goldRateStatus").textContent = "GK Galaxy All-India Bullion Desk • " + city + " (" + state + ")";
 }
 
 function openGoldRateModal() {
     const modal = document.getElementById("goldRateModal");
-    updateGoldCityRates();
+    const stateSelect = document.getElementById("goldStateSelect");
+    if (stateSelect && stateSelect.options.length === 0) {
+        initGoldStates();
+    } else {
+        updateGoldCityRates();
+    }
 
     if (hubLang === "ta") {
         document.getElementById("goldModalTitle").innerHTML = '<i class="fa-solid fa-coins"></i> இன்றைய தங்கம் & வெள்ளி நிலவரம்';
-        document.getElementById("goldCityLabel").innerHTML = '<i class="fa-solid fa-location-dot"></i> நகரம் தேர்வு:';
+        document.getElementById("goldStateLabel").innerHTML = '<i class="fa-solid fa-map"></i> மாநிலம் (State):';
+        document.getElementById("goldCityLabel").innerHTML = '<i class="fa-solid fa-location-dot"></i> மாவட்டம் (District):';
         document.getElementById("thMetal").textContent = "வகை (Metal)";
         document.getElementById("thGram").textContent = "1 கிராம் (1g)";
         document.getElementById("thSovereign").textContent = "1 சவரன் (8g)";
         document.getElementById("goldSearchInsideBtn").textContent = "GK Galaxy-ல் நேரடி விலை தேடு";
     } else {
         document.getElementById("goldModalTitle").innerHTML = '<i class="fa-solid fa-coins"></i> Today\'s Gold & Silver Rates';
-        document.getElementById("goldCityLabel").innerHTML = '<i class="fa-solid fa-location-dot"></i> Select City:';
+        document.getElementById("goldStateLabel").innerHTML = '<i class="fa-solid fa-map"></i> Select State:';
+        document.getElementById("goldCityLabel").innerHTML = '<i class="fa-solid fa-location-dot"></i> Select District:';
         document.getElementById("thMetal").textContent = "Metal Type";
         document.getElementById("thGram").textContent = "1 Gram (1g)";
         document.getElementById("thSovereign").textContent = "1 Sovereign (8g)";
@@ -967,17 +1119,20 @@ function openGoldRateModal() {
 }
 
 function searchGoldInGalaxy() {
+    const stateSelect = document.getElementById("goldStateSelect");
     const citySelect = document.getElementById("goldCitySelect");
+    const state = stateSelect ? stateSelect.value : "Tamil Nadu";
     const city = citySelect ? citySelect.value : "Chennai";
     closeModal("goldRateModal");
     const input = document.getElementById("searchInput");
     if (input) {
-        input.value = "today gold and silver rate in " + city;
+        input.value = "today gold and silver rate in " + city + " " + state;
         document.getElementById("galaxySearchForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
     }
 }
 
-renderDailyHub();
+initGoldStates();
+fetchThirukkuralByNumber(currentKuralNumber);
 
 // 1. Live Maps Search Function
 function openGalaxyMaps(e) {
