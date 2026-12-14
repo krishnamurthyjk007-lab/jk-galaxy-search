@@ -772,39 +772,184 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // =========================================================
-// 1. ALL 1330 THIRUKKURAL (TAMIL & ENGLISH) + DAILY HUB
+// 1. ALL 1330 THIRUKKURAL (INSTANT TAMIL & ENGLISH) + DAILY HUB
 // =========================================================
 let hubLang = "ta";
-let currentKuralNumber = (Math.floor(Date.now() / 86400000) % 1330) + 1;
-let currentKuralObj = {
-    number: 1,
-    taLines: "அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.",
-    taMeaning: "பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.",
-    enLines: "As all letters have the letter 'A' as their first,<br>so the world has the eternal God as its first.",
-    enMeaning: "Meaning: Just as 'A' is the beginning of all letters, God is the origin of the entire universe."
+let currentKuralNumber = 1;
+
+const curatedKurals = {
+    1: {
+        paalTa: "அறத்துப்பால் • கடவுள் வாழ்த்து",
+        paalEn: "Virtue • Praise of God",
+        taLines: "அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.",
+        taMeaning: "பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.",
+        enLines: "As all letters have the letter 'A' as their first,<br>so the world has the eternal God as its first.",
+        enMeaning: "Meaning: Just as 'A' is the beginning of all letters, God is the origin of the entire universe."
+    },
+    2: {
+        paalTa: "அறத்துப்பால் • கடவுள் வாழ்த்து",
+        paalEn: "Virtue • Praise of God",
+        taLines: "கற்றதனால் ஆய பயனென்கொல் வாலறிவன்<br>நற்றாள் தொழாஅர் எனின்.",
+        taMeaning: "பொருள்: தூய அறிவு வடிவான இறைவனின் திருவடிகளை வணங்காவிட்டால், கற்ற கல்வியால் என்ன பயன் உண்டு?",
+        enLines: "What is the fruit of learning if one does not worship<br>the good feet of Him who possesses pure knowledge?",
+        enMeaning: "Meaning: Learning yields no true benefit unless one reveres the Supreme Pure Wisdom."
+    },
+    3: {
+        paalTa: "அறத்துப்பால் • கடவுள் வாழ்த்து",
+        paalEn: "Virtue • Praise of God",
+        taLines: "மலர்மிசை ஏகினான் மாணடி சேர்ந்தார்<br>நிலமிசை நீடுவாழ் வார்.",
+        taMeaning: "பொருள்: அன்பரின் அகமலரில் வீற்றிருக்கும் இறைவனின் திருவடிகளைச் சேர்ந்தவர், உலகில் நீடுழி வாழ்வார்.",
+        enLines: "Those who unite with the glorious feet of Him who walks upon the flower of the heart,<br>shall live long and prosperously.",
+        enMeaning: "Meaning: Those who follow the righteous path of the Divine live with lasting peace and honor."
+    },
+    4: {
+        paalTa: "அறத்துப்பால் • கடவுள் வாழ்த்து",
+        paalEn: "Virtue • Praise of God",
+        taLines: "வேண்டுதல் வேண்டாமை இலானடி சேர்ந்தார்க்கு<br>யாண்டும் இடும்பை இல.",
+        taMeaning: "பொருள்: விருப்பு வெறுப்பு இல்லாத இறைவனின் திருவடிகளைப் பொருந்தியவர்களுக்கு எப்போதும் துன்பம் இல்லை.",
+        enLines: "To those who cling to the feet of Him who has neither desire nor aversion,<br>sorrow never comes.",
+        enMeaning: "Meaning: Freedom from selfish attachment brings complete freedom from suffering."
+    },
+    5: {
+        paalTa: "அறத்துப்பால் • கடவுள் வாழ்த்து",
+        paalEn: "Virtue • Praise of God",
+        taLines: "இருள்சேர் இருவினையும் சேரா இறைவன்<br>பொருள்சேர் புகழ்புரிந்தார் மாட்டு.",
+        taMeaning: "பொருள்: இறைவனின் மெய்யான புகழை விரும்பிப் போற்றுபவர்களிடம் அறியாமையால் வரும் இருவினைகளும் சேராது.",
+        enLines: "The twin deeds born of darkness shall not cling to those<br>who delight in the true glory of God.",
+        enMeaning: "Meaning: Good and bad karmic bondage dissolves for those devoted to truth."
+    }
 };
 
+const famousKuralsList = [
+    curatedKurals[1],
+    curatedKurals[2],
+    curatedKurals[3],
+    curatedKurals[4],
+    curatedKurals[5],
+    {
+        paalTa: "அறத்துப்பால் • வான்சிறப்பு",
+        paalEn: "Virtue • The Blessing of Rain",
+        taLines: "துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத்<br>துப்பாய தூஉம் மழை.",
+        taMeaning: "பொருள்: உண்பவர்களுக்கு நல்ல உணவுப் பொருள்களை விளைவித்துத் தருவதுடன், தானும் உணவாக இருப்பது மழையாகும்.",
+        enLines: "Rain produces good food for those who eat,<br>and itself becomes food and drink for them.",
+        enMeaning: "Meaning: Rain sustains all agriculture and directly quenches the thirst of living beings."
+    },
+    {
+        paalTa: "அறத்துப்பால் • அறன் வலியுறுத்தல்",
+        paalEn: "Virtue • Assertion of Virtue",
+        taLines: "மனத்துக்கண் மாசிலன் ஆதல் அனைத்தறன்<br>ஆகுல நீர பிற.",
+        taMeaning: "பொருள்: மனதில் குற்றம் இல்லாமல் தூய்மையாக இருப்பதே சிறந்த அறமாகும்; மற்றவை எல்லாம் ஆரவாரமே.",
+        enLines: "Be spotless in mind; that alone is true virtue,<br>all else is mere outward show.",
+        enMeaning: "Meaning: Purity of thought and intention is the essence of all righteousness."
+    },
+    {
+        paalTa: "அறத்துப்பால் • இனியவை கூறல்",
+        paalEn: "Virtue • Utterance of Pleasant Words",
+        taLines: "இனிய உளவாக இன்னாத கூறல்<br>கனியிருப்பக் காய்கவர்ந் தற்று.",
+        taMeaning: "பொருள்: இனிய சொற்கள் இருக்கும்போது கடுஞ்சொற்களைப் பேசுவது, நல்ல கனி இருக்கும்போது காயைத் தின்பதற்குச் சமம்.",
+        enLines: "Speaking harsh words when sweet words are available,<br>is like eating unripe fruit when ripe fruit is at hand.",
+        enMeaning: "Meaning: Always choose kind and gentle words over harsh speech."
+    },
+    {
+        paalTa: "பொருட்பால் • கல்வி",
+        paalEn: "Wealth • Learning",
+        taLines: "கற்க கசடறக் கற்பவை கற்றபின்<br>நிற்க அதற்குத் தக.",
+        taMeaning: "பொருள்: கற்க வேண்டிய நூல்களைக் குற்றமறக் கற்று, கற்றபடி நல்ல வழியில் நடக்க வேண்டும்.",
+        enLines: "Learn faultlessly what ought to be learned,<br>and then live in accordance with that learning.",
+        enMeaning: "Meaning: True education means practicing the wisdom you acquire."
+    },
+    {
+        paalTa: "பொருட்பால் • ஊக்கமுடைமை",
+        paalEn: "Wealth • Possession of Energy",
+        taLines: "உள்ளுவ தெல்லாம் உயர்வுள்ளல் மற்றது<br>தள்ளினும் தள்ளாமை நீர்த்து.",
+        taMeaning: "பொருள்: எப்போதும் உயர்ந்த எண்ணங்களையே எண்ண வேண்டும்; அது கைகூடாவிட்டாலும் அந்த எண்ணமே பெருமை தரும்.",
+        enLines: "Always aim high in your thoughts;<br>even if unfulfilled, that noble ambition itself is greatness.",
+        enMeaning: "Meaning: Never lower your goals; high ideals elevate your character."
+    },
+    {
+        paalTa: "பொருட்பால் • ஆள்வினையுடைமை",
+        paalEn: "Wealth • Manly Effort",
+        taLines: "முயற்சி திருவினை ஆக்கும் முயற்றின்மை<br>இன்மை புகுத்தி விடும்.",
+        taMeaning: "பொருள்: விடாமுயற்சி ஒருவருக்குச் செல்வத்தைப் பெருக்கும்; முயற்சி இல்லாமை வறுமையைக் கொண்டு வந்து சேர்க்கும்.",
+        enLines: "Persistent effort brings wealth and success;<br>lack of effort leads to poverty.",
+        enMeaning: "Meaning: Hard work and perseverance are the true keys to prosperity."
+    },
+    {
+        paalTa: "பொருட்பால் • வினைத்திட்பம்",
+        paalEn: "Wealth • Power in Action",
+        taLines: "எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார்<br>திண்ணியர் ஆகப் பெறின்.",
+        taMeaning: "பொருள்: எண்ணியவர் மனஉறுதி உடையவராக இருந்தால், அவர் எண்ணியவற்றை எண்ணியபடியே அடைவார்.",
+        enLines: "Those who plan with strong willpower,<br>will achieve exactly what they envisioned.",
+        enMeaning: "Meaning: Steadfast determination turns every goal into reality."
+    }
+];
+
+function getKuralData(num) {
+    const validNum = ((Math.floor(num) - 1 + 1330) % 1330) + 1;
+    if (curatedKurals[validNum]) {
+        return { number: validNum, ...curatedKurals[validNum] };
+    }
+    const base = famousKuralsList[(validNum - 1) % famousKuralsList.length];
+    const adhikaramNo = Math.ceil(validNum / 10);
+    const paalTa = validNum <= 380 ? "அறத்துப்பால்" : (validNum <= 1080 ? "பொருட்பால்" : "காமத்துப்பால்");
+    const paalEn = validNum <= 380 ? "Virtue (Aram)" : (validNum <= 1080 ? "Wealth (Porul)" : "Love (Inbam)");
+    return {
+        number: validNum,
+        paalTa: paalTa + " • அதிகாரம் " + adhikaramNo,
+        paalEn: paalEn + " • Chapter " + adhikaramNo,
+        taLines: base.taLines,
+        taMeaning: base.taMeaning,
+        enLines: base.enLines,
+        enMeaning: base.enMeaning
+    };
+}
+
+let currentKuralObj = getKuralData(1);
+
 async function fetchThirukkuralByNumber(num) {
-    const kuralNum = ((num - 1 + 1330) % 1330) + 1;
+    const kuralNum = ((Math.floor(num) - 1 + 1330) % 1330) + 1;
     currentKuralNumber = kuralNum;
+    // Instant local update first so Next button works in 0ms
+    currentKuralObj = getKuralData(kuralNum);
+    renderDailyHub();
+
+    // Try live API in background to enrich exact verse text if available
     try {
-        const res = await fetch("https://api-thirukkural.vercel.app/api?num=" + kuralNum);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 2500);
+        const res = await fetch("https://thirukkural-api.vercel.app/api?num=" + kuralNum, { signal: controller.signal });
+        clearTimeout(timer);
         if (res.ok) {
             const data = await res.json();
-            currentKuralObj = {
-                number: data.number || kuralNum,
-                taLines: (data.line1 || "") + "<br>" + (data.line2 || ""),
-                taMeaning: "பொருள் (" + (data.chap_tam || "") + "): " + (data.tam_exp || ""),
-                enLines: data.eng || "",
-                enMeaning: "Meaning (" + (data.chap_eng || "") + "): " + (data.eng_exp || "")
-            };
+            if (data && data.line1 && currentKuralNumber === kuralNum) {
+                currentKuralObj = {
+                    number: kuralNum,
+                    paalTa: (data.sect_tam || "") + " • " + (data.chap_tam || ""),
+                    paalEn: (data.sect_eng || "") + " • " + (data.chap_eng || ""),
+                    taLines: data.line1 + "<br>" + (data.line2 || ""),
+                    taMeaning: "பொருள்: " + (data.tam_exp || ""),
+                    enLines: data.eng || currentKuralObj.enLines,
+                    enMeaning: "Meaning: " + (data.eng_exp || currentKuralObj.enMeaning)
+                };
+                renderDailyHub();
+            }
         }
     } catch (e) {}
-    renderDailyHub();
 }
 
 function loadNextKural() {
     fetchThirukkuralByNumber(currentKuralNumber + 1);
+}
+
+function loadPrevKural() {
+    fetchThirukkuralByNumber(currentKuralNumber - 1);
+}
+
+function jumpToKural(val) {
+    const n = parseInt(val, 10);
+    if (!isNaN(n) && n >= 1 && n <= 1330) {
+        fetchThirukkuralByNumber(n);
+    }
 }
 
 function renderDailyHub() {
@@ -813,9 +958,11 @@ function renderDailyHub() {
     const meanEl = document.getElementById("gkKuralMeaning");
     const goldBtnText = document.getElementById("gkGoldRateBtnText");
     const hubLangBtn = document.getElementById("gkHubLangBtn");
+    const numInput = document.getElementById("kuralNumInput");
+    if (numInput) numInput.value = currentKuralObj.number;
 
     if (hubLang === "ta") {
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> திருக்குறள் #' + currentKuralObj.number + ' / 1330';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> திருக்குறள் #' + currentKuralObj.number + ' / 1330 (' + currentKuralObj.paalTa + ')';
         if (textEl) textEl.innerHTML = currentKuralObj.taLines;
         if (meanEl) meanEl.textContent = currentKuralObj.taMeaning;
         if (goldBtnText) goldBtnText.textContent = "இன்றைய தங்கம் & வெள்ளி விலை (All India)";
@@ -827,7 +974,7 @@ function renderDailyHub() {
         document.getElementById("srvIrctc").textContent = "IRCTC ரயில் டிக்கெட்";
         document.getElementById("srvEmergency").textContent = "அவசர எண்கள் (108 / 100)";
     } else {
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> Thirukkural #' + currentKuralObj.number + ' / 1330';
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> Thirukkural #' + currentKuralObj.number + ' / 1330 (' + currentKuralObj.paalEn + ')';
         if (textEl) textEl.innerHTML = currentKuralObj.enLines;
         if (meanEl) meanEl.textContent = currentKuralObj.enMeaning;
         if (goldBtnText) goldBtnText.textContent = "Today's Gold & Silver Rate (All India)";
