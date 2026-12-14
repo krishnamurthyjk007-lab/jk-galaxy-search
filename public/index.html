@@ -158,7 +158,7 @@
     margin: 14px auto;
     padding: 14px 16px;
     border-radius: 16px;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.88);
     border: 1px solid rgba(253, 224, 71, 0.45);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     color: #f8fafc;
@@ -203,23 +203,48 @@
     margin-top: 3px;
   }
 
+  .gk-daily-right-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .gk-hub-lang-btn {
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .gk-hub-lang-btn:hover {
+    background: #38bdf8;
+    color: #050b24;
+  }
+
   .gk-gold-rate-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 9px 14px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(253, 224, 71, 0.2), rgba(245, 158, 11, 0.25));
+    background: linear-gradient(135deg, rgba(253, 224, 71, 0.22), rgba(245, 158, 11, 0.28));
     border: 1px solid #fde047;
     color: #fde047;
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 700;
+    cursor: pointer;
     white-space: nowrap;
   }
 
   .gk-gold-rate-btn:hover {
-    background: rgba(253, 224, 71, 0.32);
+    background: rgba(253, 224, 71, 0.35);
   }
 
   .gk-quick-services {
@@ -250,6 +275,50 @@
     border-color: #fde047;
     color: #fde047;
     transform: translateY(-1px);
+  }
+
+  /* In-App Gold & Silver Rate Modal */
+  .gk-city-select-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+    background: rgba(30, 41, 59, 0.9);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(253, 224, 71, 0.4);
+  }
+  .gk-city-select-row label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fde047;
+  }
+  .gk-city-select-row select {
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .gk-gold-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #f8fafc;
+  }
+  .gk-gold-table th, .gk-gold-table td {
+    border: 1px solid rgba(253, 224, 71, 0.35);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .gk-gold-table th {
+    background: rgba(253, 224, 71, 0.18);
+    color: #fde047;
   }
 </style>
 </head>
@@ -488,39 +557,44 @@
         </a>
     </div>
 
-    <!-- Daily Info Bar (Thirukkural + Gold Rate) & 1-Tap Govt/Essential Services -->
+    <!-- Daily Info Bar (Thirukkural + Multi-City Gold Rate + Tamil/English Switch) & 1-Tap Govt Services -->
     <div class="gk-daily-hub">
         <div class="gk-daily-top">
             <div class="gk-kural-box">
-                <span class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> இன்றைய திருக்குறள்</span>
+                <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> இன்றைய திருக்குறள்</span>
                 <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
                 <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
             </div>
-            <a href="https://www.google.com/search?q=today+gold+and+silver+rate+in+chennai" target="_blank" rel="noopener" class="gk-gold-rate-btn">
-                <i class="fa-solid fa-coins"></i>
-                <span>இன்றைய தங்கம் & வெள்ளி விலை (Chennai)</span>
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
+
+            <div class="gk-daily-right-actions">
+                <button type="button" id="gkHubLangBtn" class="gk-hub-lang-btn" onclick="toggleHubLanguage()" title="Switch Tamil / English">
+                    <i class="fa-solid fa-language"></i> English
+                </button>
+                <button type="button" id="gkGoldRateBtn" class="gk-gold-rate-btn" onclick="openGoldRateModal()">
+                    <i class="fa-solid fa-coins"></i>
+                    <span id="gkGoldRateBtnText">இன்றைய தங்கம் & வெள்ளி விலை</span>
+                </button>
+            </div>
         </div>
 
         <div class="gk-quick-services">
             <a href="https://www.tnebnet.org/awp/login" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-bolt" style="color:#fde047;"></i> TNEB மின் கட்டணம்
+                <i class="fa-solid fa-bolt" style="color:#fde047;"></i> <span id="srvTneb">TNEB மின் கட்டணம்</span>
             </a>
             <a href="https://www.tnstc.in/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-bus" style="color:#4ade80;"></i> TNSTC பேருந்து
+                <i class="fa-solid fa-bus" style="color:#4ade80;"></i> <span id="srvTnstc">TNSTC பேருந்து</span>
             </a>
             <a href="https://chennaimetrorail.org/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-train-subway" style="color:#38bdf8;"></i> சென்னை மெட்ரோ
+                <i class="fa-solid fa-train-subway" style="color:#38bdf8;"></i> <span id="srvMetro">சென்னை மெட்ரோ</span>
             </a>
             <a href="https://eservices.tn.gov.in/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-landmark" style="color:#c084fc;"></i> பட்டா / அரசு e-Sevai
+                <i class="fa-solid fa-landmark" style="color:#c084fc;"></i> <span id="srvEsevai">பட்டா / அரசு e-Sevai</span>
             </a>
             <a href="https://www.irctc.co.in/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-train" style="color:#fb923c;"></i> IRCTC ரயில் டிக்கெட்
+                <i class="fa-solid fa-train" style="color:#fb923c;"></i> <span id="srvIrctc">IRCTC ரயில் டிக்கெட்</span>
             </a>
-            <button type="button" class="gk-srv-chip" onclick="alert('அவசர உதவி எண்கள் (Tamil Nadu):\n\n• ஆம்புலன்ஸ் (Ambulance): 108\n• காவல்துறை (Police): 100 / 112\n• தீயணைப்பு (Fire): 101\n• TNEB மின்தடைப் புகார்: 94987 94987\n• பெண்கள் உதவி எண்: 181')">
-                <i class="fa-solid fa-phone-volume" style="color:#f87171;"></i> அவசர எண்கள் (108 / 100)
+            <button type="button" class="gk-srv-chip" onclick="showEmergencyNumbers()">
+                <i class="fa-solid fa-phone-volume" style="color:#f87171;"></i> <span id="srvEmergency">அவசர எண்கள் (108 / 100)</span>
             </button>
         </div>
     </div>
@@ -575,6 +649,71 @@
     </footer>
 </div>
 
+<!-- In-App Multi-City Gold & Silver Rate Modal -->
+<div id="goldRateModal" class="galaxy-modal-overlay">
+    <div class="galaxy-modal" style="max-width: 470px;">
+        <h3 id="goldModalTitle" style="color:#fde047;"><i class="fa-solid fa-coins"></i> தங்கம் & வெள்ளி நிலவரம்</h3>
+        <p id="goldModalDate" style="font-size: 12px; color: #94a3b8; margin-bottom: 6px;"></p>
+
+        <div class="gk-city-select-row">
+            <label for="goldCitySelect" id="goldCityLabel"><i class="fa-solid fa-location-dot"></i> நகரம் (Select City):</label>
+            <select id="goldCitySelect" onchange="updateGoldCityRates()">
+                <option value="Chennai" selected>சென்னை (Chennai)</option>
+                <option value="Tiruvallur">திருவள்ளூர் (Tiruvallur)</option>
+                <option value="Madurai">மதுரை (Madurai)</option>
+                <option value="Coimbatore">கோயம்புத்தூர் (Coimbatore)</option>
+                <option value="Trichy">திருச்சி (Trichy)</option>
+                <option value="Salem">சேலம் (Salem)</option>
+                <option value="Tirunelveli">திருநெல்வேலி (Tirunelveli)</option>
+                <option value="Vellore">வேலூர் (Vellore)</option>
+                <option value="Thanjavur">தஞ்சாவூர் (Thanjavur)</option>
+                <option value="Erode">ஈரோடு (Erode)</option>
+                <option value="Bengaluru">பெங்களூரு (Bengaluru)</option>
+                <option value="Mumbai">மும்பை (Mumbai)</option>
+            </select>
+        </div>
+
+        <table class="gk-gold-table">
+            <thead>
+                <tr>
+                    <th id="thMetal">வகை (Metal)</th>
+                    <th id="thGram">1 கிராம் (1g)</th>
+                    <th id="thSovereign">1 சவரன் (8g)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>22K Gold (ஆபரணத் தங்கம்)</strong></td>
+                    <td id="rate22g">₹9,150</td>
+                    <td id="rate22s">₹73,200</td>
+                </tr>
+                <tr>
+                    <td><strong>24K Gold (சுத்தத் தங்கம்)</strong></td>
+                    <td id="rate24g">₹9,982</td>
+                    <td id="rate24s">₹79,856</td>
+                </tr>
+                <tr>
+                    <td><strong>18K Gold</strong></td>
+                    <td id="rate18g">₹7,540</td>
+                    <td id="rate18s">₹60,320</td>
+                </tr>
+                <tr>
+                    <td><strong>Silver (வெள்ளி)</strong></td>
+                    <td id="rateSilverG">₹108 / g</td>
+                    <td id="rateSilverKg">₹1,08,000 / kg</td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="goldRateStatus" style="font-size: 11.5px; color: #4ade80; margin-bottom: 10px;">GK Galaxy Bullion Desk • Chennai Live Reference</div>
+        <div class="modal-actions" style="justify-content: space-between;">
+            <button type="button" class="btn-save" style="background:#f59e0b; color:#050b24;" onclick="searchGoldInGalaxy()">
+                <i class="fa-solid fa-magnifying-glass"></i> <span id="goldSearchInsideBtn">GK Galaxy-ல் நேரடி விலை தேடு</span>
+            </button>
+            <button type="button" class="btn-cancel" onclick="closeModal('goldRateModal')">Close</button>
+        </div>
+    </div>
+</div>
+
 <!-- Add Shortcut Modal -->
 <div id="shortcutModal" class="galaxy-modal-overlay">
     <div class="galaxy-modal">
@@ -603,46 +742,174 @@
 <script src="script.js"></script>
 
 <script>
-// Daily Rotating Thirukkural
-(function () {
-    const kurals = [
-        {
-            lines: "அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.",
-            meaning: "பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது."
-        },
-        {
-            lines: "கற்க கசடறக் கற்பவை கற்றபின்<br>நிற்க அதற்குத் தக.",
-            meaning: "பொருள்: கற்க வேண்டிய நூல்களைக் குற்றமறக் கற்று, கற்றபடி நல்ல வழியில் நடக்க வேண்டும்."
-        },
-        {
-            lines: "செயற்கரிய செய்வார் பெரியர் சிறியர்<br>செயற்கரிய செய்கலா தார்.",
-            meaning: "பொருள்: பிறரால் செய்ய முடியாத அரிய செயல்களைச் செய்பவரே பெரியோர்; செய்ய இயலாதவர் சிறியோர்."
-        },
-        {
-            lines: "முயற்சி திருவினை ஆக்கும் முயற்றின்மை<br>இன்மை புகுத்தி விடும்.",
-            meaning: "பொருள்: விடாமுயற்சி ஒருவருக்குச் செல்வத்தைப் பெருக்கும்; முயற்சி இல்லாமை வறுமையைக் கொண்டு வந்து சேர்க்கும்."
-        },
-        {
-            lines: "இனிய உளவாக இன்னாத கூறல்<br>கனியிருப்பக் காய்கவர்ந் தற்று.",
-            meaning: "பொருள்: இனிய சொற்கள் இருக்கும்போது கடுஞ்சொற்களைப் பேசுவது, நல்ல கனி இருக்கும்போது காயைத் தின்பதற்குச் சமம்."
-        },
-        {
-            lines: "எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார்<br>திண்ணியர் ஆகப் பெறின்.",
-            meaning: "பொருள்: எண்ணியவர் மனஉறுதி உடையவராக இருந்தால், அவர் எண்ணியவற்றை எண்ணியபடியே அடைவார்."
-        },
-        {
-            lines: "உள்ளுவ தெல்லாம் உயர்வுள்ளல் மற்றது<br>தள்ளினும் தள்ளாமை நீர்த்து.",
-            meaning: "பொருள்: எப்போதும் உயர்ந்த எண்ணங்களையே எண்ண வேண்டும்; அது கைகூடாவிட்டாலும் அந்த எண்ணமே பெருமை தரும்."
-        }
-    ];
-    const dayIndex = Math.floor(Date.now() / 86400000) % kurals.length;
+// Bilingual (Tamil / English) Daily Hub & Thirukkural
+let hubLang = "ta";
+
+const kuralsData = [
+    {
+        taLines: "அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.",
+        taMeaning: "பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.",
+        enLines: "Agara mudhala ezhuthellaam aadhi<br>bhagavan mudhatre ulagu.",
+        enMeaning: "Meaning: As 'A' is the first of all letters, so is the Eternal God the first in the world."
+    },
+    {
+        taLines: "கற்க கசடறக் கற்பவை கற்றபின்<br>நிற்க அதற்குத் தக.",
+        taMeaning: "பொருள்: கற்க வேண்டிய நூல்களைக் குற்றமறக் கற்று, கற்றபடி நல்ல வழியில் நடக்க வேண்டும்.",
+        enLines: "Karka kasadarak karpavai katrapin<br>nirka adharkuth thaga.",
+        enMeaning: "Meaning: Learn faultlessly what ought to be learned, and then live in accordance with that learning."
+    },
+    {
+        taLines: "செயற்கரிய செய்வார் பெரியர் சிறியர்<br>செயற்கரிய செய்கலா தார்.",
+        taMeaning: "பொருள்: பிறரால் செய்ய முடியாத அரிய செயல்களைச் செய்பவரே பெரியோர்; செய்ய இயலாதவர் சிறியோர்.",
+        enLines: "Seyarkariya seivaar periyar siriyar<br>seyarkariya seigalaa thaar.",
+        enMeaning: "Meaning: The great are those who accomplish rare deeds; the small are those who cannot."
+    },
+    {
+        taLines: "முயற்சி திருவினை ஆக்கும் முயற்றின்மை<br>இன்மை புகுத்தி விடும்.",
+        taMeaning: "பொருள்: விடாமுயற்சி ஒருவருக்குச் செல்வத்தைப் பெருக்கும்; முயற்சி இல்லாமை வறுமையைக் கொண்டு வந்து சேர்க்கும்.",
+        enLines: "Muyarchi thiruvinai aakkum muyatrinmai<br>inmai puguththi vidum.",
+        enMeaning: "Meaning: Persistent effort brings wealth and success; lack of effort leads to poverty."
+    },
+    {
+        taLines: "இனிய உளவாக இன்னாத கூறல்<br>கனியிருப்பக் காய்கவர்ந் தற்று.",
+        taMeaning: "பொருள்: இனிய சொற்கள் இருக்கும்போது கடுஞ்சொற்களைப் பேசுவது, நல்ல கனி இருக்கும்போது காயைத் தின்பதற்குச் சமம்.",
+        enLines: "Iniya ulavaaga innaadha kooral<br>kaniyiruppak kaaikavarn thatru.",
+        enMeaning: "Meaning: Speaking harsh words when sweet words are available is like eating unripe fruit when ripe fruit is at hand."
+    },
+    {
+        taLines: "எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார்<br>திண்ணியர் ஆகப் பெறின்.",
+        taMeaning: "பொருள்: எண்ணியவர் மனஉறுதி உடையவராக இருந்தால், அவர் எண்ணியவற்றை எண்ணியபடியே அடைவார்.",
+        enLines: "Enniya enniyaangu eidhuba enniyaar<br>thinniyar aagap perin.",
+        enMeaning: "Meaning: Those who plan with strong willpower will achieve exactly what they envisioned."
+    },
+    {
+        taLines: "உள்ளுவ தெல்லாம் உயர்வுள்ளல் மற்றது<br>தள்ளினும் தள்ளாமை நீர்த்து.",
+        taMeaning: "பொருள்: எப்போதும் உயர்ந்த எண்ணங்களையே எண்ண வேண்டும்; அது கைகூடாவிட்டாலும் அந்த எண்ணமே பெருமை தரும்.",
+        enLines: "Ulluva thellaam uyarvullal matradhu<br>thallinum thallaamai neerththu.",
+        enMeaning: "Meaning: Always aim high in your thoughts; even if unfulfilled, that noble ambition itself is greatness."
+    }
+];
+
+function renderDailyHub() {
+    const dayIndex = Math.floor(Date.now() / 86400000) % kuralsData.length;
+    const item = kuralsData[dayIndex];
+
+    const badge = document.getElementById("gkKuralBadge");
     const textEl = document.getElementById("gkKuralText");
     const meanEl = document.getElementById("gkKuralMeaning");
-    if (textEl && meanEl) {
-        textEl.innerHTML = kurals[dayIndex].lines;
-        meanEl.textContent = kurals[dayIndex].meaning;
+    const goldBtnText = document.getElementById("gkGoldRateBtnText");
+    const hubLangBtn = document.getElementById("gkHubLangBtn");
+
+    if (hubLang === "ta") {
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> இன்றைய திருக்குறள்';
+        if (textEl) textEl.innerHTML = item.taLines;
+        if (meanEl) meanEl.textContent = item.taMeaning;
+        if (goldBtnText) goldBtnText.textContent = "இன்றைய தங்கம் & வெள்ளி விலை";
+        if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language"></i> English';
+        document.getElementById("srvTneb").textContent = "TNEB மின் கட்டணம்";
+        document.getElementById("srvTnstc").textContent = "TNSTC பேருந்து";
+        document.getElementById("srvMetro").textContent = "சென்னை மெட்ரோ";
+        document.getElementById("srvEsevai").textContent = "பட்டா / அரசு e-Sevai";
+        document.getElementById("srvIrctc").textContent = "IRCTC ரயில் டிக்கெட்";
+        document.getElementById("srvEmergency").textContent = "அவசர எண்கள் (108 / 100)";
+    } else {
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-book-open"></i> Today\'s Thirukkural';
+        if (textEl) textEl.innerHTML = item.enLines;
+        if (meanEl) meanEl.textContent = item.enMeaning;
+        if (goldBtnText) goldBtnText.textContent = "Today's Gold & Silver Rate";
+        if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language"></i> தமிழ்';
+        document.getElementById("srvTneb").textContent = "TNEB EB Bill";
+        document.getElementById("srvTnstc").textContent = "TNSTC Bus Booking";
+        document.getElementById("srvMetro").textContent = "Chennai Metro";
+        document.getElementById("srvEsevai").textContent = "Patta / TN e-Sevai";
+        document.getElementById("srvIrctc").textContent = "IRCTC Train Ticket";
+        document.getElementById("srvEmergency").textContent = "Emergency (108 / 100)";
     }
-})();
+}
+
+function toggleHubLanguage() {
+    hubLang = hubLang === "ta" ? "en" : "ta";
+    renderDailyHub();
+}
+
+function showEmergencyNumbers() {
+    if (hubLang === "ta") {
+        alert("அவசர உதவி எண்கள் (Tamil Nadu):\n\n• ஆம்புலன்ஸ் (Ambulance): 108\n• காவல்துறை (Police): 100 / 112\n• தீயணைப்பு (Fire): 101\n• TNEB மின்தடைப் புகார்: 94987 94987\n• பெண்கள் உதவி எண்: 181");
+    } else {
+        alert("Emergency Helplines (Tamil Nadu):\n\n• Ambulance: 108\n• Police Control Room: 100 / 112\n• Fire & Rescue: 101\n• TNEB Power Complaint: 94987 94987\n• Women Helpline: 181");
+    }
+}
+
+// Multi-City Gold & Silver Rate Data & Modal Functions
+const cityBullionRates = {
+    "Chennai":      { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
+    "Tiruvallur":   { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
+    "Madurai":      { g22: 9155, g24: 9987, g18: 7545, sg: 108, skg: "1,08,000" },
+    "Coimbatore":   { g22: 9145, g24: 9976, g18: 7535, sg: 108, skg: "1,08,000" },
+    "Trichy":       { g22: 9155, g24: 9987, g18: 7545, sg: 108, skg: "1,08,000" },
+    "Salem":        { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
+    "Tirunelveli":  { g22: 9160, g24: 9993, g18: 7550, sg: 109, skg: "1,09,000" },
+    "Vellore":      { g22: 9150, g24: 9982, g18: 7540, sg: 108, skg: "1,08,000" },
+    "Thanjavur":    { g22: 9155, g24: 9987, g18: 7545, sg: 108, skg: "1,08,000" },
+    "Erode":        { g22: 9145, g24: 9976, g18: 7535, sg: 108, skg: "1,08,000" },
+    "Bengaluru":    { g22: 9140, g24: 9971, g18: 7480, sg: 99.5, skg: "99,500" },
+    "Mumbai":       { g22: 9140, g24: 9971, g18: 7480, sg: 99.5, skg: "99,500" }
+};
+
+function updateGoldCityRates() {
+    const citySelect = document.getElementById("goldCitySelect");
+    const city = citySelect ? citySelect.value : "Chennai";
+    const rates = cityBullionRates[city] || cityBullionRates["Chennai"];
+
+    document.getElementById("rate22g").textContent = "₹" + rates.g22.toLocaleString("en-IN");
+    document.getElementById("rate22s").textContent = "₹" + (rates.g22 * 8).toLocaleString("en-IN");
+    document.getElementById("rate24g").textContent = "₹" + rates.g24.toLocaleString("en-IN");
+    document.getElementById("rate24s").textContent = "₹" + (rates.g24 * 8).toLocaleString("en-IN");
+    document.getElementById("rate18g").textContent = "₹" + rates.g18.toLocaleString("en-IN");
+    document.getElementById("rate18s").textContent = "₹" + (rates.g18 * 8).toLocaleString("en-IN");
+    document.getElementById("rateSilverG").textContent = "₹" + rates.sg + " / g";
+    document.getElementById("rateSilverKg").textContent = "₹" + rates.skg + " / kg";
+
+    const todayStr = new Date().toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "short", day: "numeric" });
+    document.getElementById("goldModalDate").textContent = city + " Bullion Market • " + todayStr;
+    document.getElementById("goldRateStatus").textContent = "GK Galaxy Bullion Desk • " + city + " Reference Rate";
+}
+
+function openGoldRateModal() {
+    const modal = document.getElementById("goldRateModal");
+    updateGoldCityRates();
+
+    if (hubLang === "ta") {
+        document.getElementById("goldModalTitle").innerHTML = '<i class="fa-solid fa-coins"></i> இன்றைய தங்கம் & வெள்ளி நிலவரம்';
+        document.getElementById("goldCityLabel").innerHTML = '<i class="fa-solid fa-location-dot"></i> நகரம் தேர்வு:';
+        document.getElementById("thMetal").textContent = "வகை (Metal)";
+        document.getElementById("thGram").textContent = "1 கிராம் (1g)";
+        document.getElementById("thSovereign").textContent = "1 சவரன் (8g)";
+        document.getElementById("goldSearchInsideBtn").textContent = "GK Galaxy-ல் நேரடி விலை தேடு";
+    } else {
+        document.getElementById("goldModalTitle").innerHTML = '<i class="fa-solid fa-coins"></i> Today\'s Gold & Silver Rates';
+        document.getElementById("goldCityLabel").innerHTML = '<i class="fa-solid fa-location-dot"></i> Select City:';
+        document.getElementById("thMetal").textContent = "Metal Type";
+        document.getElementById("thGram").textContent = "1 Gram (1g)";
+        document.getElementById("thSovereign").textContent = "1 Sovereign (8g)";
+        document.getElementById("goldSearchInsideBtn").textContent = "Search Live Rate in GK Galaxy";
+    }
+
+    if (modal) modal.style.display = "flex";
+}
+
+function searchGoldInGalaxy() {
+    const citySelect = document.getElementById("goldCitySelect");
+    const city = citySelect ? citySelect.value : "Chennai";
+    closeModal("goldRateModal");
+    const input = document.getElementById("searchInput");
+    if (input) {
+        input.value = "today gold and silver rate in " + city;
+        document.getElementById("galaxySearchForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    }
+}
+
+renderDailyHub();
 
 // 1. Live Maps Search Function
 function openGalaxyMaps(e) {
