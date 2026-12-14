@@ -567,7 +567,9 @@
         <div class="gk-daily-top">
             <div class="gk-kural-box">
                 <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> திருக்குறள் #1 / 1330</span>
-                <button type="button" onclick="loadNextKural()" style="margin-left:8px; background:rgba(253,224,71,0.18); color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; cursor:pointer;">Next ↻</button>
+                <button type="button" onclick="loadPrevKural()" style="margin-left:6px; background:rgba(253,224,71,0.18); color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; cursor:pointer;">◀ Prev</button>
+                <button type="button" onclick="loadNextKural()" style="margin-left:4px; background:#fde047; color:#050b24; border:1px solid #fde047; border-radius:999px; padding:1px 9px; font-size:11px; font-weight:800; cursor:pointer;">Next ↻</button>
+                <input type="number" id="kuralNumInput" min="1" max="1330" placeholder="1-1330" onchange="jumpToKural(this.value)" style="margin-left:6px; width:64px; background:#0f172a; color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; text-align:center;">
                 <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
                 <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
             </div>
