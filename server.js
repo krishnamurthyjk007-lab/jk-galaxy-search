@@ -102,18 +102,61 @@ const SESSION_TIME = 7 * 24 * 60 * 60 * 1000;
 const resetOtpStore = new Map();
 const OTP_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
 
-// GMAIL SMTP TRANSPORTER
-function createMailTransporter() {
-    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-        return null;
+// UNIVERSAL EMAIL SENDER (Brevo HTTPS API + Gmail SMTP Fallback)
+async function sendGalaxyEmail({ to, subject, text, html }) {
+    const senderEmail = (process.env.SMTP_USER || "krishnamurthyjk007@gmail.com").trim();
+
+    // 1. Primary: Brevo HTTP API (1-second fast delivery on Render Free Tier)
+    if (process.env.BREVO_API_KEY) {
+        const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
+            method: "POST",
+            headers: {
+                "accept": "application/json",
+                "api-key": process.env.BREVO_API_KEY.trim(),
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                sender: { name: "GK GALAXY Browser", email: senderEmail },
+                to: [{ email: to }],
+                subject: subject,
+                textContent: text,
+                htmlContent: html
+            })
+        });
+
+        if (!brevoRes.ok) {
+            const errBody = await brevoRes.text();
+            throw new Error("Brevo API Error: " + errBody);
+        }
+        return true;
     }
-    return nodemailer.createTransport({
-        service: "gmail",
+
+    // 2. Fallback: Gmail SMTP with 10s timeout
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+        throw new Error("Email service not configured (Add BREVO_API_KEY or SMTP_USER/SMTP_PASS in Render).");
+    }
+
+    const transporter = nodemailer.createTransport({
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 10000,
         auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS
+            user: senderEmail,
+            pass: process.env.SMTP_PASS.replace(/\s+/g, "")
         }
     });
+
+    await transporter.sendMail({
+        from: `"GK GALAXY Search" <${senderEmail}>`,
+        to,
+        subject,
+        text,
+        html
+    });
+    return true;
 }
 
 // GALAXY BOOKMARK STORAGE
@@ -229,7 +272,7 @@ app.post("/api/login", async (req, res) => {
     }
 });
 
-// SEND 6-DIGIT OTP FOR PASSWORD RESET
+// SEND 6-DIGIT OTP (FOR PASSWORD RESET & DIRECT EMAIL OTP LOGIN)
 app.post("/api/send-reset-otp", async (req, res) => {
     try {
         const email = String((req.body && req.body.email) || "").trim().toLowerCase();
@@ -240,14 +283,6 @@ app.post("/api/send-reset-otp", async (req, res) => {
             });
         }
 
-        const transporter = createMailTransporter();
-        if (!transporter) {
-            return res.status(500).json({
-                success: false,
-                error: "Email OTP service is not configured on server (SMTP_USER / SMTP_PASS missing)."
-            });
-        }
-
         const otp = String(crypto.randomInt(100000, 999999));
         resetOtpStore.set(email, {
             otp,
@@ -255,16 +290,15 @@ app.post("/api/send-reset-otp", async (req, res) => {
             attempts: 0
         });
 
-        await transporter.sendMail({
-            from: `"GK GALAXY Search" <${process.env.SMTP_USER}>`,
+        await sendGalaxyEmail({
             to: email,
-            subject: `${otp} is your GK GALAXY Password Reset OTP`,
-            text: `Your GK GALAXY Search password reset OTP is ${otp}. It is valid for 5 minutes. Do not share this code with anyone.`,
+            subject: `${otp} is your GK GALAXY Verification OTP`,
+            text: `Your GK GALAXY Browser OTP is ${otp}. It is valid for 5 minutes. Do not share this code with anyone.`,
             html: `
-                <div style="font-family:Arial,sans-serif;max-width:460px;margin:auto;padding:24px;border:1px solid #6552a8;border-radius:14px;background:#0b1338;color:#ffffff;">
-                    <h2 style="margin:0 0 10px;color:#e2caff;letter-spacing:2px;">✦ GK GALAXY ✦</h2>
-                    <p style="color:#cbd5e1;font-size:14px;">Use the 6-digit verification code below to reset your account password:</p>
-                    <div style="margin:20px 0;padding:14px;text-align:center;font-size:28px;font-weight:bold;letter-spacing:6px;background:#162259;border-radius:10px;color:#60a5fa;">
+                <div style="font-family:Arial,sans-serif;max-width:460px;margin:auto;padding:24px;border:1px solid #fde047;border-radius:14px;background:#050b24;color:#ffffff;">
+                    <h2 style="margin:0 0 10px;color:#fde047;letter-spacing:2px;">✦ GK GALAXY BROWSER ✦</h2>
+                    <p style="color:#cbd5e1;font-size:14px;">Your 6-digit official verification code is:</p>
+                    <div style="margin:20px 0;padding:14px;text-align:center;font-size:30px;font-weight:bold;letter-spacing:6px;background:#1e1b4b;border:1px solid #fde047;border-radius:10px;color:#fde047;">
                         ${otp}
                     </div>
                     <p style="color:#94a3b8;font-size:12px;">This OTP expires in 5 minutes. If you did not request this, please ignore this email.</p>
@@ -277,10 +311,71 @@ app.post("/api/send-reset-otp", async (req, res) => {
             message: `6-digit OTP sent to ${email}. Please check your Inbox or Spam folder.`
         });
     } catch (error) {
-        console.error("OTP Mail Error:", error);
+        console.error("OTP Mail Error:", error.message);
         res.status(500).json({
             success: false,
-            error: "Unable to send OTP email. Verify Gmail SMTP settings."
+            error: "OTP Send Failed: " + error.message
+        });
+    }
+});
+
+// DIRECT EMAIL + OTP LOGIN (PASSWORDLESS OFFICIAL LOGIN)
+app.post("/api/login-otp", async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || "").trim().toLowerCase();
+        const otp = String((req.body && req.body.otp) || "").trim();
+
+        const record = resetOtpStore.get(email);
+        if (!record) {
+            return res.status(400).json({
+                success: false,
+                error: "Please click 'Send OTP' first to get a verification code."
+            });
+        }
+
+        if (Date.now() > record.expiresAt) {
+            resetOtpStore.delete(email);
+            return res.status(400).json({
+                success: false,
+                error: "OTP has expired. Please request a new OTP."
+            });
+        }
+
+        record.attempts += 1;
+        if (record.attempts > 5) {
+            resetOtpStore.delete(email);
+            return res.status(429).json({
+                success: false,
+                error: "Too many wrong OTP attempts. Please request a new OTP."
+            });
+        }
+
+        if (record.otp !== otp) {
+            return res.status(400).json({
+                success: false,
+                error: "Invalid OTP. Please check the 6-digit code sent to your email."
+            });
+        }
+
+        resetOtpStore.delete(email);
+
+        const users = account.loadUsers();
+        let user = users.find(u => u.email === email);
+        if (!user) {
+            const randomPass = crypto.randomBytes(16).toString("hex");
+            user = await account.registerUser(email, randomPass);
+        }
+
+        createSession({ id: user.id, email: user.email }, res, req);
+        res.json({
+            success: true,
+            message: "Logged in successfully via Email OTP!",
+            user: { id: user.id, email: user.email }
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            error: error.message
         });
     }
 });
@@ -492,7 +587,7 @@ app.get("/api/status", (req, res) => {
         project: "GALAXY",
         server: "Running",
         searchAPI: "Tavily Active (Web, Images, Videos, AI Summary, News)",
-        accountAPI: "Active (OTP Reset Enabled)"
+        accountAPI: "Active (Brevo OTP Enabled)"
     });
 });
 
@@ -771,7 +866,6 @@ app.get("/api/web-search", async (req, res) => {
         let formattedResults = data.results || [];
 
         if (searchType === "") {
-            // தவறான/போலி டொமைன்களை தேடல் முடிவுகளிலிருந்து நீக்கவும்
             const blockedHosts = ["gemini-ai.co", "sabarimalaonline.com"];
             formattedResults = formattedResults.filter(item => {
                 const host = getResultHost(item.url);
@@ -1090,7 +1184,7 @@ app.get("/about", (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`GALAXY Server running at http://localhost:${PORT}`);
-    console.log("GALAXY Account API: Active (OTP Enabled)");
+    console.log("GALAXY Account API: Active (Brevo OTP Enabled)");
     console.log("GALAXY Official Website Priority: Active");
     console.log("GALAXY Autocomplete & Rich Snippets: Active");
     console.log("GALAXY Lamp Inventory & Sales Billing API: Active");
