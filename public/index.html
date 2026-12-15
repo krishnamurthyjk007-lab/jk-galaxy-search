@@ -835,6 +835,39 @@
     max-width: 960px !important;
     margin: 12px auto 18px !important;
   }
+  /* =========================================================
+     DESKTOP STICKY HEADER SEARCH BAR EXPANSION (PC >= 769px)
+     ========================================================= */
+  @media (min-width: 769px) {
+    .compact-header {
+      gap: 16px !important;
+      padding: 8px 20px !important;
+    }
+    .compact-brand-left {
+      flex-shrink: 0 !important;
+    }
+    #compactSearchSlot {
+      flex: 1 1 auto !important;
+      max-width: 640px !important;
+      min-width: 380px !important;
+      margin: 0 auto !important;
+    }
+    #compactSearchSlot .search-box {
+      width: 100% !important;
+      max-width: 640px !important;
+      height: 42px !important;
+      min-height: 42px !important;
+      margin: 0 !important;
+    }
+    #compactSearchSlot input#searchInput {
+      width: 100% !important;
+      min-width: 200px !important;
+      font-size: 14px !important;
+    }
+    .compact-nav-right {
+      flex-shrink: 0 !important;
+    }
+  }
 </style>
 </head>
 
