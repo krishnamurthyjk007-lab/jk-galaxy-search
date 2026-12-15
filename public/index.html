@@ -640,6 +640,26 @@
       margin: 10px auto 18px !important;
     }
   }
+  /* Prevent suggestions or AI box from sticking/covering page on scroll */
+  #suggestions,
+  .suggestions {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    max-width: 720px !important;
+    margin: 0 auto 12px !important;
+    z-index: 15 !important;
+  }
+  #suggestions:empty {
+    display: none !important;
+  }
+  #aiAnswerBox {
+    position: relative !important;
+    z-index: 10 !important;
+    max-width: 960px !important;
+    margin: 12px auto 18px !important;
+  }
 </style>
 </head>
 
