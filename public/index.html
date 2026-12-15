@@ -53,109 +53,96 @@
        crossorigin="anonymous"></script>
 
 <style>
-  @keyframes gkGoldTwinkle {
-    0%, 100% {
-      box-shadow: 0 0 8px rgba(253, 224, 71, 0.65), 0 0 18px rgba(245, 158, 11, 0.45);
-      transform: scale(1);
-    }
-    50% {
-      box-shadow: 0 0 16px rgba(254, 240, 138, 1), 0 0 28px rgba(234, 179, 8, 0.85);
-      transform: scale(1.03);
-    }
-  }
-
-  @keyframes gkStarSparkle {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-    }
-    50% {
-      opacity: 0.45;
-      transform: scale(1.35) rotate(25deg);
-    }
-  }
-
-  .gk-action-hub {
-    position: relative !important;
-    z-index: 999 !important;
+  /* Clean Single-Line Top Navigation */
+  .galaxy-nav {
     display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 10px !important;
-    margin: 16px auto 10px !important;
-    padding: 0 8px !important;
-    max-width: 960px !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 10px 18px !important;
+    background: rgba(5, 11, 36, 0.55) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
-
-  .gk-gold-star-btn {
-    position: relative !important;
-    display: inline-flex !important;
+  .nav-left {
+    display: flex !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 7px !important;
-    padding: 9px 16px !important;
-    border-radius: 999px !important;
-    background: linear-gradient(135deg, #fde047 0%, #f59e0b 50%, #eab308 100%) !important;
-    color: #050b24 !important;
-    border: 1.5px solid #ffffff !important;
-    text-decoration: none !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.2px !important;
-    cursor: pointer !important;
-    animation: gkGoldTwinkle 2.2s infinite ease-in-out !important;
-    transition: transform 0.2s ease !important;
+    gap: 6px !important;
   }
-
-  .gk-gold-star-btn:hover {
-    transform: translateY(-2px) scale(1.04) !important;
+  .nav-left .nav-item {
+    padding: 6px 12px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #e2e8f0 !important;
+    transition: all 0.2s ease !important;
   }
-
-  .gk-gold-royal-btn {
-    position: relative !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 7px !important;
-    padding: 9px 16px !important;
-    border-radius: 999px !important;
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e1b4b 100%) !important;
-    color: #fde047 !important;
-    border: 1.5px solid #fde047 !important;
-    text-decoration: none !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.2px !important;
-    cursor: pointer !important;
-    animation: gkGoldTwinkle 2.6s infinite ease-in-out !important;
-    transition: transform 0.2s ease !important;
-  }
-
-  .gk-gold-royal-btn:hover {
-    transform: translateY(-2px) scale(1.04) !important;
-  }
-
-  .gk-twinkle-star {
-    display: inline-block !important;
+  .nav-left .nav-item:hover,
+  .nav-left .nav-item.active {
+    background: rgba(56, 189, 248, 0.16) !important;
+    border-color: rgba(56, 189, 248, 0.5) !important;
     color: #ffffff !important;
-    text-shadow: 0 0 6px #fde047, 0 0 12px #ffffff !important;
-    animation: gkStarSparkle 1.4s infinite ease-in-out !important;
-    font-size: 13px !important;
+  }
+  .nav-right {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+  #accountNav {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 6px 13px !important;
+    font-size: 12.5px !important;
+    background: rgba(253, 224, 71, 0.1) !important;
+    border: 1px solid rgba(253, 224, 71, 0.35) !important;
+    color: #fef08a !important;
   }
 
-  .gk-twinkle-star-dark {
-    display: inline-block !important;
-    color: #050b24 !important;
-    text-shadow: 0 0 6px #ffffff !important;
-    animation: gkStarSparkle 1.4s infinite ease-in-out !important;
-    font-size: 13px !important;
+  /* Centered Brand Hero (GK GALAXY) */
+  header {
+    padding-top: 26px !important;
+    padding-bottom: 10px !important;
+  }
+  .hero-logo-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+  .hero-gk-badge {
+    font-size: 54px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px !important;
+    background: linear-gradient(180deg, #fef08a 0%, #fde047 50%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.45)) !important;
+    line-height: 1 !important;
+    user-select: none !important;
+  }
+
+  /* Sleek Translucent Search Box */
+  .search-box {
+    max-width: 720px !important;
+    margin: 14px auto 26px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
   }
 
   .gk-lang-pill {
-    background: rgba(253, 224, 71, 0.2);
-    color: #fde047;
-    border: 1px solid rgba(253, 224, 71, 0.65);
+    background: rgba(15, 23, 42, 0.08);
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.2);
     border-radius: 999px;
-    padding: 3px 8px;
+    padding: 3px 9px;
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
@@ -163,59 +150,121 @@
     white-space: nowrap;
   }
   .gk-lang-pill.tamil-active {
-    background: #fde047;
-    color: #050b24;
+    background: #0f172a;
+    color: #fde047;
+    border-color: #0f172a;
   }
 
-  /* Daily Info Bar & Quick Govt Services Styles */
-  .gk-daily-hub {
+  /* Glassmorphism Section Cards */
+  .gk-glass-stack {
     max-width: 960px;
-    margin: 14px auto;
-    padding: 14px 16px;
-    border-radius: 16px;
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid rgba(253, 224, 71, 0.45);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    color: #f8fafc;
+    margin: 12px auto 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
+  .gk-glass-card {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    color: #f8fafc;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .gk-glass-card:hover {
+    border-color: rgba(253, 224, 71, 0.35);
+  }
+
+  .gk-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .gk-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Thirukkural & Bullion Section */
   .gk-daily-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    gap: 14px;
   }
 
   .gk-kural-box {
-    flex: 1 1 320px;
+    flex: 1 1 360px;
     text-align: left;
   }
 
+  .gk-kural-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
   .gk-kural-badge {
-    display: inline-block;
-    background: rgba(253, 224, 71, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(253, 224, 71, 0.12);
+    border: 1px solid rgba(253, 224, 71, 0.3);
     color: #fde047;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
-    margin-bottom: 4px;
+  }
+
+  .gk-kural-nav-btn {
+    background: rgba(255, 255, 255, 0.07);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .gk-kural-nav-btn:hover {
+    background: rgba(253, 224, 71, 0.2);
+    border-color: #fde047;
+    color: #fde047;
   }
 
   .gk-kural-lines {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: #ffffff;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .gk-kural-meaning {
-    font-size: 12px;
+    font-size: 12.5px;
     color: #cbd5e1;
-    margin-top: 3px;
+    margin-top: 4px;
+    line-height: 1.45;
   }
 
   .gk-daily-right-actions {
@@ -225,71 +274,109 @@
     gap: 8px;
   }
 
-  .gk-hub-lang-btn {
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: rgba(56, 189, 248, 0.2);
-    border: 1px solid #38bdf8;
-    color: #38bdf8;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .gk-hub-lang-btn:hover {
-    background: #38bdf8;
-    color: #050b24;
-  }
-
-  .gk-gold-rate-btn {
+  .gk-glass-pill-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 14px;
+    gap: 7px;
+    padding: 8px 14px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(253, 224, 71, 0.22), rgba(245, 158, 11, 0.28));
-    border: 1px solid #fde047;
-    color: #fde047;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f1f5f9;
     text-decoration: none;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.2s ease;
     white-space: nowrap;
   }
 
-  .gk-gold-rate-btn:hover {
-    background: rgba(253, 224, 71, 0.35);
+  .gk-glass-pill-btn:hover {
+    background: rgba(253, 224, 71, 0.14);
+    border-color: rgba(253, 224, 71, 0.55);
+    color: #fde047;
+    transform: translateY(-1px);
   }
 
-  .gk-quick-services {
+  .gk-glass-pill-gold {
+    background: rgba(253, 224, 71, 0.12);
+    border-color: rgba(253, 224, 71, 0.45);
+    color: #fde047;
+  }
+
+  /* Quick Services & Deals Grid */
+  .gk-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+  }
+
+  .gk-service-tile {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 12px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
   }
 
-  .gk-srv-chip {
-    display: inline-flex;
+  .gk-service-tile:hover {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* Cross-Platform Downloads Grid */
+  .gk-download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .gk-download-tile {
+    display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(30, 41, 59, 0.95);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    color: #e0f2fe;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
-  .gk-srv-chip:hover {
-    border-color: #fde047;
-    color: #fde047;
-    transform: translateY(-1px);
+  .gk-download-tile:hover {
+    background: rgba(253, 224, 71, 0.12);
+    border-color: rgba(253, 224, 71, 0.55);
+    transform: translateY(-2px);
+  }
+
+  .gk-dl-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .gk-dl-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .gk-dl-sub {
+    font-size: 11px;
+    color: #94a3b8;
   }
 
   /* In-App Gold & Silver Rate Modal */
@@ -341,61 +428,10 @@
     scroll-margin-top: 85px;
   }
 
-  /* Single-line top navigation & right-side GK brand badge beside GALAXY */
-  .galaxy-nav {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-    padding: 8px 12px !important;
-    overflow-x: auto !important;
-  }
-  .nav-left {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 5px !important;
-  }
-  .nav-left .nav-item {
-    padding: 6px 10px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-  }
-  .nav-right {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 6px !important;
-    margin-left: auto !important;
-    flex-shrink: 0 !important;
-  }
-  #accountNav {
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-    padding: 6px 11px !important;
-    font-size: 12px !important;
-  }
-  .hero-logo-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px !important;
-  }
-  .hero-gk-badge {
-    font-size: 54px !important;
-    font-weight: 900 !important;
-    letter-spacing: 2px !important;
-    background: linear-gradient(180deg, #fef08a 0%, #fde047 45%, #f59e0b 100%) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.75)) !important;
-    line-height: 1 !important;
-    user-select: none !important;
-  }
   @media (max-width: 768px) {
     .galaxy-nav {
       flex-wrap: wrap !important;
+      padding: 8px 12px !important;
     }
     .nav-left {
       flex-wrap: wrap !important;
@@ -403,13 +439,16 @@
     .hero-gk-badge {
       font-size: 38px !important;
     }
+    .search-box {
+      margin: 10px auto 18px !important;
+    }
   }
 </style>
 </head>
 
 <body>
 
-<!-- GALAXY Compact Header -->
+<!-- GALAXY Compact Header (Appears on Scroll) -->
 <div id="compactHeader" class="compact-header">
     <div class="compact-brand-left">
         <div class="compact-earth-wrapper">
@@ -462,16 +501,10 @@
             <i class="fa-solid fa-location-dot" style="color:#4ade80;"></i> <span>Maps</span>
         </a>
         <a href="/inventory" class="c-nav-btn c-nav-gold" title="Home & Public Services">
-            <i class="fa-solid fa-screwdriver-wrench"></i> <span>Home & Public Services</span>
+            <i class="fa-solid fa-screwdriver-wrench"></i> <span>Services</span>
         </a>
-        <a href="/business.html" class="c-nav-btn" style="border-color:#38bdf8; color:#38bdf8;" title="Free Tools & Business">
-            <i class="fa-solid fa-briefcase"></i> <span>Free Tools & Business</span>
-        </a>
-        <a href="/business.html#gkMetroCity" class="c-nav-btn" style="border-color:#fde047; color:#fde047;" title="Metro Ticket Offers">
-            <i class="fa-solid fa-train-subway"></i> <span>Metro Offers</span>
-        </a>
-        <a href="/business.html#deals" class="c-nav-btn" style="border-color:#4ade80; color:#4ade80;" title="Amazon & Flipkart Offers">
-            <i class="fa-solid fa-cart-shopping"></i> <span>Amazon & Flipkart Offers</span>
+        <a href="/business.html" class="c-nav-btn" style="border-color:#38bdf8; color:#38bdf8;" title="Business & Deals">
+            <i class="fa-solid fa-briefcase"></i> <span>Business</span>
         </a>
         <button type="button" class="c-nav-btn" onclick="openCityModal()" title="Weather">
             <i class="fa-solid fa-cloud-sun" style="color:#fde047;"></i> <span id="compactWeatherText">29°C</span>
@@ -479,7 +512,7 @@
     </div>
 </div>
 
-<!-- GALAXY Top Navigation (Clean Single-Line with Full Login/Register) -->
+<!-- GALAXY Clean Single-Line Top Navigation -->
 <nav class="galaxy-nav">
     <div class="nav-left">
         <a href="#searchInput" class="nav-item active" onclick="setSearch('', this)">
@@ -491,20 +524,14 @@
         <a href="#searchInput" class="nav-item" onclick="setSearch('vid', this)">
             <i class="fa-solid fa-video"></i> Videos
         </a>
-        <a href="#maps" class="nav-item" onclick="openGalaxyMaps(event)" style="color: #4ade80; border-color: rgba(74, 222, 128, 0.5);">
-            <i class="fa-solid fa-location-dot"></i> Maps
+        <a href="#maps" class="nav-item" onclick="openGalaxyMaps(event)">
+            <i class="fa-solid fa-location-dot" style="color:#4ade80;"></i> Maps
         </a>
-        <a href="/business.html#deals" class="nav-item" style="color: #fde047; border-color: rgba(253, 224, 71, 0.6);">
-            <i class="fa-solid fa-star"></i> Amazon & Flipkart Offers
+        <a href="/inventory" class="nav-item">
+            <i class="fa-solid fa-screwdriver-wrench" style="color:#fde047;"></i> Public Services
         </a>
-        <a href="/inventory" class="nav-item" style="color: #fde047; border-color: rgba(253, 224, 71, 0.5);">
-            <i class="fa-solid fa-screwdriver-wrench"></i> Home & Public Services
-        </a>
-        <a href="/business.html#gkMetroCity" class="nav-item" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.5);">
-            <i class="fa-solid fa-train-subway"></i> Metro Ticket Offers
-        </a>
-        <a href="/business.html" class="nav-item" style="color: #4ade80; border-color: rgba(74, 222, 128, 0.5);">
-            <i class="fa-solid fa-briefcase"></i> Free Tools & Business
+        <a href="/business.html" class="nav-item">
+            <i class="fa-solid fa-briefcase" style="color:#38bdf8;"></i> Business & Deals
         </a>
     </div>
     
@@ -522,6 +549,7 @@
 </nav>
 
 <div class="container">
+    <!-- Minimalist Hero Section -->
     <header>
         <div class="home-brand">
             <div class="home-earth-wrapper">
@@ -576,7 +604,7 @@
         </div>
     </header>
 
-    <!-- GALAXY Search Form with Tamil/EN Voice Switch -->
+    <!-- Sleek Translucent Search Box -->
     <form class="search-box" id="galaxySearchForm" style="position: relative; z-index: 20;">
         <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
         <input type="text" name="q" id="searchInput" placeholder="Search or speak in Tamil / English..." autocomplete="off" required>
@@ -589,104 +617,6 @@
         </button>
         <button type="submit">Search</button>
     </form>
-
-    <!-- GK GALAXY Downloads, Install App & Shining Gold Offers/Services Hub -->
-    <div class="gk-action-hub">
-        <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK.GALAXY.Setup.1.0.0.exe" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(79, 70, 229, 0.92); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.5); text-decoration: none; font-size: 13px; font-weight: 600;">
-            <i class="fa-brands fa-windows" style="color: #fde047;"></i>
-            <span>Windows Browser (.exe)</span>
-            <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
-        </a>
-
-        <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(16, 185, 129, 0.92); color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.5); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer;">
-            <i class="fa-brands fa-android" style="color: #fde047;"></i>
-            <span>Android App (.apk)</span>
-            <i class="fa-solid fa-download" style="font-size: 12px; color: #fde047;"></i>
-        </a>
-
-        <a id="pwaInstallBtn" href="#install-app" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: #050b24; border: 1.5px solid #fde047; text-decoration: none; font-size: 13px; font-weight: 800; cursor: pointer;">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <span>Install App (1-Click)</span>
-        </a>
-
-        <!-- Shining Gold Star Buttons -->
-        <a href="/business.html#deals" class="gk-gold-star-btn">
-            <i class="fa-solid fa-star gk-twinkle-star-dark"></i>
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span>Amazon & Flipkart Offers</span>
-            <i class="fa-solid fa-star gk-twinkle-star-dark"></i>
-        </a>
-
-        <a href="/inventory" class="gk-gold-royal-btn">
-            <i class="fa-solid fa-star gk-twinkle-star"></i>
-            <i class="fa-solid fa-screwdriver-wrench"></i>
-            <span>Home & Public Services</span>
-            <i class="fa-solid fa-star gk-twinkle-star"></i>
-        </a>
-
-        <a href="#maps" onclick="openGalaxyMaps(event)" class="gk-gold-star-btn">
-            <i class="fa-solid fa-star gk-twinkle-star-dark"></i>
-            <i class="fa-solid fa-map-location-dot"></i>
-            <span>Live Maps & Near Me</span>
-        </a>
-
-        <a href="/business.html#gkMetroCity" class="gk-gold-royal-btn">
-            <i class="fa-solid fa-star gk-twinkle-star"></i>
-            <i class="fa-solid fa-train-subway"></i>
-            <span>Metro Ticket Offers</span>
-        </a>
-
-        <a href="/business.html" class="gk-gold-star-btn">
-            <i class="fa-solid fa-star gk-twinkle-star-dark"></i>
-            <i class="fa-solid fa-briefcase"></i>
-            <span>Free Tools & Business</span>
-        </a>
-    </div>
-
-    <!-- Daily Info Bar (Thirukkural 1330 + All India Gold Rate + Tamil/English Switch) & 1-Tap Govt Services -->
-    <div class="gk-daily-hub">
-        <div class="gk-daily-top">
-            <div class="gk-kural-box">
-                <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> திருக்குறள் #1 / 1330</span>
-                <button type="button" onclick="loadPrevKural()" style="margin-left:6px; background:rgba(253,224,71,0.18); color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; cursor:pointer;">◀ Prev</button>
-                <button type="button" onclick="loadNextKural()" style="margin-left:4px; background:#fde047; color:#050b24; border:1px solid #fde047; border-radius:999px; padding:1px 9px; font-size:11px; font-weight:800; cursor:pointer;">Next ↻</button>
-                <input type="number" id="kuralNumInput" min="1" max="1330" placeholder="1-1330" onchange="jumpToKural(this.value)" style="margin-left:6px; width:64px; background:#0f172a; color:#fde047; border:1px solid rgba(253,224,71,0.5); border-radius:999px; padding:1px 8px; font-size:11px; text-align:center;">
-                <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
-                <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
-            </div>
-
-            <div class="gk-daily-right-actions">
-                <button type="button" id="gkHubLangBtn" class="gk-hub-lang-btn" onclick="toggleHubLanguage()" title="Switch Tamil / English">
-                    <i class="fa-solid fa-language"></i> English
-                </button>
-                <button type="button" id="gkGoldRateBtn" class="gk-gold-rate-btn" onclick="openGoldRateModal()">
-                    <i class="fa-solid fa-coins"></i>
-                    <span id="gkGoldRateBtnText">இன்றைய தங்கம் & வெள்ளி விலை (All India)</span>
-                </button>
-            </div>
-        </div>
-
-        <div class="gk-quick-services">
-            <a href="https://www.tnebnet.org/awp/login" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-bolt" style="color:#fde047;"></i> <span id="srvTneb">TNEB மின் கட்டணம்</span>
-            </a>
-            <a href="https://www.tnstc.in/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-bus" style="color:#4ade80;"></i> <span id="srvTnstc">TNSTC பேருந்து</span>
-            </a>
-            <a href="https://chennaimetrorail.org/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-train-subway" style="color:#38bdf8;"></i> <span id="srvMetro">சென்னை மெட்ரோ</span>
-            </a>
-            <a href="https://eservices.tn.gov.in/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-landmark" style="color:#c084fc;"></i> <span id="srvEsevai">பட்டா / அரசு e-Sevai</span>
-            </a>
-            <a href="https://www.irctc.co.in/" target="_blank" rel="noopener" class="gk-srv-chip">
-                <i class="fa-solid fa-train" style="color:#fb923c;"></i> <span id="srvIrctc">IRCTC ரயில் டிக்கெட்</span>
-            </a>
-            <button type="button" class="gk-srv-chip" onclick="showEmergencyNumbers()">
-                <i class="fa-solid fa-phone-volume" style="color:#f87171;"></i> <span id="srvEmergency">அவசர எண்கள் (108 / 100)</span>
-            </button>
-        </div>
-    </div>
 
     <div id="suggestions" class="suggestions"></div>
 
@@ -701,6 +631,170 @@
 
     <div id="resultsCount"></div>
     <div id="searchResults"></div>
+
+    <!-- Structured Glassmorphism Cards -->
+    <div class="gk-glass-stack">
+
+        <!-- Glass Card 1: Daily Thirukkural (1330) & All India Bullion Rates -->
+        <div class="gk-glass-card">
+            <div class="gk-daily-top">
+                <div class="gk-kural-box">
+                    <div class="gk-kural-controls">
+                        <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> திருக்குறள் #1 / 1330</span>
+                        <button type="button" class="gk-kural-nav-btn" onclick="loadPrevKural()">◀ Prev</button>
+                        <button type="button" class="gk-kural-nav-btn" onclick="loadNextKural()">Next ↻</button>
+                        <input type="number" id="kuralNumInput" min="1" max="1330" placeholder="1-1330" onchange="jumpToKural(this.value)" style="width:62px; background:rgba(15,23,42,0.85); color:#fde047; border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:2px 8px; font-size:11px; text-align:center;">
+                    </div>
+                    <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
+                    <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
+                </div>
+
+                <div class="gk-daily-right-actions">
+                    <button type="button" id="gkHubLangBtn" class="gk-glass-pill-btn" onclick="toggleHubLanguage()" title="Switch Tamil / English">
+                        <i class="fa-solid fa-language" style="color:#38bdf8;"></i> English
+                    </button>
+                    <button type="button" id="gkGoldRateBtn" class="gk-glass-pill-btn gk-glass-pill-gold" onclick="openGoldRateModal()">
+                        <i class="fa-solid fa-coins"></i>
+                        <span id="gkGoldRateBtnText">இன்றைய தங்கம் & வெள்ளி விலை (All India)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glass Card 2: Public & Government Services -->
+        <div class="gk-glass-card">
+            <div class="gk-card-header">
+                <div class="gk-card-title">
+                    <i class="fa-solid fa-landmark" style="color:#38bdf8;"></i>
+                    <span>Public & Essential Citizen Services</span>
+                </div>
+                <a href="/inventory" style="font-size:12px; color:#fde047; text-decoration:none; font-weight:600;">All Home Services →</a>
+            </div>
+            <div class="gk-services-grid">
+                <a href="/inventory" class="gk-service-tile">
+                    <i class="fa-solid fa-screwdriver-wrench" style="color:#fde047;"></i>
+                    <span>Home & Public Services</span>
+                </a>
+                <a href="https://www.tnebnet.org/awp/login" target="_blank" rel="noopener" class="gk-service-tile">
+                    <i class="fa-solid fa-bolt" style="color:#facc15;"></i>
+                    <span id="srvTneb">TNEB மின் கட்டணம்</span>
+                </a>
+                <a href="https://www.tnstc.in/" target="_blank" rel="noopener" class="gk-service-tile">
+                    <i class="fa-solid fa-bus" style="color:#4ade80;"></i>
+                    <span id="srvTnstc">TNSTC பேருந்து</span>
+                </a>
+                <a href="https://chennaimetrorail.org/" target="_blank" rel="noopener" class="gk-service-tile">
+                    <i class="fa-solid fa-train-subway" style="color:#38bdf8;"></i>
+                    <span id="srvMetro">சென்னை மெட்ரோ</span>
+                </a>
+                <a href="https://eservices.tn.gov.in/" target="_blank" rel="noopener" class="gk-service-tile">
+                    <i class="fa-solid fa-file-shield" style="color:#c084fc;"></i>
+                    <span id="srvEsevai">பட்டா / அரசு e-Sevai</span>
+                </a>
+                <a href="https://www.irctc.co.in/" target="_blank" rel="noopener" class="gk-service-tile">
+                    <i class="fa-solid fa-train" style="color:#fb923c;"></i>
+                    <span id="srvIrctc">IRCTC ரயில் டிக்கெட்</span>
+                </a>
+                <button type="button" class="gk-service-tile" onclick="showEmergencyNumbers()">
+                    <i class="fa-solid fa-phone-volume" style="color:#f87171;"></i>
+                    <span id="srvEmergency">அவசர எண்கள் (108 / 100)</span>
+                </button>
+                <a href="#maps" onclick="openGalaxyMaps(event)" class="gk-service-tile">
+                    <i class="fa-solid fa-map-location-dot" style="color:#4ade80;"></i>
+                    <span>Live Maps & Near Me</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Glass Card 3: Transit, Shopping Deals & Business Tools -->
+        <div class="gk-glass-card">
+            <div class="gk-card-header">
+                <div class="gk-card-title">
+                    <i class="fa-solid fa-bag-shopping" style="color:#fde047;"></i>
+                    <span>Offers, Transit & Free Business Tools</span>
+                </div>
+            </div>
+            <div class="gk-download-grid">
+                <a href="/business.html#deals" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-cart-shopping" style="font-size:18px; color:#fde047;"></i>
+                        <div>
+                            <div class="gk-dl-title">Amazon & Flipkart Offers</div>
+                            <div class="gk-dl-sub">Curated daily deals & discounts</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
+                </a>
+
+                <a href="/business.html#gkMetroCity" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-train-subway" style="font-size:18px; color:#38bdf8;"></i>
+                        <div>
+                            <div class="gk-dl-title">Metro Ticket Offers</div>
+                            <div class="gk-dl-sub">Smart card & QR pass savings</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
+                </a>
+
+                <a href="/business.html" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-briefcase" style="font-size:18px; color:#4ade80;"></i>
+                        <div>
+                            <div class="gk-dl-title">Free Tools & Business</div>
+                            <div class="gk-dl-sub">Calculators, billing & productivity</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Glass Card 4: Cross-Platform Downloads -->
+        <div class="gk-glass-card">
+            <div class="gk-card-header">
+                <div class="gk-card-title">
+                    <i class="fa-solid fa-download" style="color:#4ade80;"></i>
+                    <span>Get GK Galaxy Browser on All Devices</span>
+                </div>
+            </div>
+            <div class="gk-download-grid">
+                <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK.GALAXY.Setup.1.0.0.exe" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-brands fa-windows" style="font-size:20px; color:#38bdf8;"></i>
+                        <div>
+                            <div class="gk-dl-title">Windows Browser (.exe)</div>
+                            <div class="gk-dl-sub">Desktop setup for Windows 10/11</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download" style="color:#fde047;"></i>
+                </a>
+
+                <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-brands fa-android" style="font-size:20px; color:#4ade80;"></i>
+                        <div>
+                            <div class="gk-dl-title">Android App (.apk)</div>
+                            <div class="gk-dl-sub">Direct APK installer for mobile</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download" style="color:#fde047;"></i>
+                </a>
+
+                <a id="pwaInstallBtn" href="#install-app" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-mobile-screen-button" style="font-size:20px; color:#fde047;"></i>
+                        <div>
+                            <div class="gk-dl-title">Install App (1-Click)</div>
+                            <div class="gk-dl-sub">Instant lightweight web app</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-plus" style="color:#fde047;"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
 
     <div class="history-box">
         <h3>Recent Searches</h3>
@@ -1045,7 +1139,7 @@ function renderDailyHub() {
         if (textEl) textEl.innerHTML = currentKuralObj.taLines;
         if (meanEl) meanEl.textContent = currentKuralObj.taMeaning;
         if (goldBtnText) goldBtnText.textContent = "இன்றைய தங்கம் & வெள்ளி விலை (All India)";
-        if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language"></i> English';
+        if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language" style="color:#38bdf8;"></i> English';
         document.getElementById("srvTneb").textContent = "TNEB மின் கட்டணம்";
         document.getElementById("srvTnstc").textContent = "TNSTC பேருந்து";
         document.getElementById("srvMetro").textContent = "சென்னை மெட்ரோ";
@@ -1057,7 +1151,7 @@ function renderDailyHub() {
         if (textEl) textEl.innerHTML = currentKuralObj.enLines;
         if (meanEl) meanEl.textContent = currentKuralObj.enMeaning;
         if (goldBtnText) goldBtnText.textContent = "Today's Gold & Silver Rate (All India)";
-        if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language"></i> தமிழ்';
+        if (hubLangBtn) hubLangBtn.innerHTML = '<i class="fa-solid fa-language" style="color:#38bdf8;"></i> தமிழ்';
         document.getElementById("srvTneb").textContent = "TNEB EB Bill";
         document.getElementById("srvTnstc").textContent = "TNSTC Bus Booking";
         document.getElementById("srvMetro").textContent = "Chennai Metro";
