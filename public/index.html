@@ -106,6 +106,28 @@
     color: #fef08a !important;
   }
 
+  /* Icon Buttons in Top Right (Theme Toggle & Settings Gear) */
+  .gk-icon-nav-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #fde047 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: all 0.2s ease !important;
+  }
+  .gk-icon-nav-btn:hover {
+    background: rgba(253, 224, 71, 0.22) !important;
+    border-color: #fde047 !important;
+    transform: rotate(20deg) scale(1.06) !important;
+  }
+
   /* Centered Brand Hero (GK GALAXY) */
   header {
     padding-top: 26px !important;
@@ -173,7 +195,7 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
     color: #f8fafc;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
   }
 
   .gk-glass-card:hover {
@@ -379,6 +401,124 @@
     color: #94a3b8;
   }
 
+  /* Settings Modal Rows */
+  .gk-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: #f8fafc;
+  }
+
+  /* =========================================================
+     LIGHT MODE THEME SUPPORT (Clean Daylight Glassmorphism)
+     ========================================================= */
+  body.gk-light-mode {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #f8fafc 100%) !important;
+    color: #0f172a !important;
+  }
+  body.gk-light-mode .galaxy-nav {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  }
+  body.gk-light-mode .nav-left .nav-item {
+    background: rgba(15, 23, 42, 0.05) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #1e293b !important;
+  }
+  body.gk-light-mode .nav-left .nav-item:hover,
+  body.gk-light-mode .nav-left .nav-item.active {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+  }
+  body.gk-light-mode .weather-pill {
+    background: rgba(15, 23, 42, 0.07) !important;
+    color: #0f172a !important;
+    border-color: rgba(15, 23, 42, 0.15) !important;
+  }
+  body.gk-light-mode #accountNav {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #78350f !important;
+  }
+  body.gk-light-mode .gk-icon-nav-btn {
+    background: rgba(15, 23, 42, 0.07) !important;
+    border-color: rgba(15, 23, 42, 0.15) !important;
+    color: #1e293b !important;
+  }
+  body.gk-light-mode .hero-gk-badge {
+    background: linear-gradient(180deg, #d97706 0%, #b45309 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: none !important;
+  }
+  body.gk-light-mode .logo {
+    background: linear-gradient(90deg, #1e3a8a, #2563eb, #7c3aed) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  body.gk-light-mode .tagline {
+    color: #334155 !important;
+  }
+  body.gk-light-mode .search-box {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
+  }
+  body.gk-light-mode .gk-glass-card {
+    background: rgba(255, 255, 255, 0.82) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    color: #0f172a !important;
+  }
+  body.gk-light-mode .gk-card-header {
+    border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+  }
+  body.gk-light-mode .gk-card-title,
+  body.gk-light-mode .gk-kural-lines,
+  body.gk-light-mode .gk-dl-title {
+    color: #0f172a !important;
+  }
+  body.gk-light-mode .gk-kural-meaning,
+  body.gk-light-mode .gk-dl-sub {
+    color: #475569 !important;
+  }
+  body.gk-light-mode .gk-kural-badge {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #92400e !important;
+  }
+  body.gk-light-mode .gk-kural-nav-btn,
+  body.gk-light-mode .gk-glass-pill-btn,
+  body.gk-light-mode .gk-service-tile,
+  body.gk-light-mode .gk-download-tile {
+    background: rgba(241, 245, 249, 0.9) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #1e293b !important;
+  }
+  body.gk-light-mode .gk-glass-pill-gold {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #78350f !important;
+  }
+  body.gk-light-mode .history-box,
+  body.gk-light-mode .news-section,
+  body.gk-light-mode .news-card {
+    background: rgba(255, 255, 255, 0.85) !important;
+    color: #0f172a !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+  body.gk-light-mode footer,
+  body.gk-light-mode footer a {
+    color: #1e293b !important;
+  }
+
   /* In-App Gold & Silver Rate Modal */
   .gk-city-select-row {
     display: flex;
@@ -506,13 +646,16 @@
         <a href="/business.html" class="c-nav-btn" style="border-color:#38bdf8; color:#38bdf8;" title="Business & Deals">
             <i class="fa-solid fa-briefcase"></i> <span>Business</span>
         </a>
-        <button type="button" class="c-nav-btn" onclick="openCityModal()" title="Weather">
-            <i class="fa-solid fa-cloud-sun" style="color:#fde047;"></i> <span id="compactWeatherText">29°C</span>
+        <button type="button" class="c-nav-btn" onclick="toggleGalaxyTheme()" title="Dark / Light Mode">
+            <i id="compactThemeIcon" class="fa-solid fa-sun" style="color:#fde047;"></i>
+        </button>
+        <button type="button" class="c-nav-btn" onclick="openGalaxySettings()" title="Browser Settings">
+            <i class="fa-solid fa-gear" style="color:#fde047;"></i>
         </button>
     </div>
 </div>
 
-<!-- GALAXY Clean Single-Line Top Navigation -->
+<!-- GALAXY Clean Single-Line Top Navigation with Theme Toggle & Settings Gear -->
 <nav class="galaxy-nav">
     <div class="nav-left">
         <a href="#searchInput" class="nav-item active" onclick="setSearch('', this)">
@@ -545,6 +688,12 @@
                 <i class="fa-solid fa-right-to-bracket"></i> Login / Register
             </a>
         </div>
+        <button type="button" id="themeToggleBtn" class="gk-icon-nav-btn" onclick="toggleGalaxyTheme()" title="Switch Dark / Light Mode">
+            <i id="themeToggleIcon" class="fa-solid fa-sun"></i>
+        </button>
+        <button type="button" id="settingsGearBtn" class="gk-icon-nav-btn" onclick="openGalaxySettings()" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+        </button>
     </div>
 </nav>
 
@@ -632,36 +781,98 @@
     <div id="resultsCount"></div>
     <div id="searchResults"></div>
 
-    <!-- Structured Glassmorphism Cards -->
+    <!-- Structured Glassmorphism Cards (Exact Requested Order) -->
     <div class="gk-glass-stack">
 
-        <!-- Glass Card 1: Daily Thirukkural (1330) & All India Bullion Rates -->
+        <!-- CARD 1: Get GK Galaxy Browser on All Devices -->
         <div class="gk-glass-card">
-            <div class="gk-daily-top">
-                <div class="gk-kural-box">
-                    <div class="gk-kural-controls">
-                        <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> திருக்குறள் #1 / 1330</span>
-                        <button type="button" class="gk-kural-nav-btn" onclick="loadPrevKural()">◀ Prev</button>
-                        <button type="button" class="gk-kural-nav-btn" onclick="loadNextKural()">Next ↻</button>
-                        <input type="number" id="kuralNumInput" min="1" max="1330" placeholder="1-1330" onchange="jumpToKural(this.value)" style="width:62px; background:rgba(15,23,42,0.85); color:#fde047; border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:2px 8px; font-size:11px; text-align:center;">
+            <div class="gk-card-header">
+                <div class="gk-card-title">
+                    <i class="fa-solid fa-download" style="color:#4ade80;"></i>
+                    <span>Get GK Galaxy Browser on All Devices</span>
+                </div>
+            </div>
+            <div class="gk-download-grid">
+                <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK.GALAXY.Setup.1.0.0.exe" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-brands fa-windows" style="font-size:20px; color:#38bdf8;"></i>
+                        <div>
+                            <div class="gk-dl-title">Windows Browser (.exe)</div>
+                            <div class="gk-dl-sub">Desktop setup for Windows 10/11</div>
+                        </div>
                     </div>
-                    <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
-                    <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
-                </div>
+                    <i class="fa-solid fa-download" style="color:#fde047;"></i>
+                </a>
 
-                <div class="gk-daily-right-actions">
-                    <button type="button" id="gkHubLangBtn" class="gk-glass-pill-btn" onclick="toggleHubLanguage()" title="Switch Tamil / English">
-                        <i class="fa-solid fa-language" style="color:#38bdf8;"></i> English
-                    </button>
-                    <button type="button" id="gkGoldRateBtn" class="gk-glass-pill-btn gk-glass-pill-gold" onclick="openGoldRateModal()">
-                        <i class="fa-solid fa-coins"></i>
-                        <span id="gkGoldRateBtnText">இன்றைய தங்கம் & வெள்ளி விலை (All India)</span>
-                    </button>
-                </div>
+                <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-brands fa-android" style="font-size:20px; color:#4ade80;"></i>
+                        <div>
+                            <div class="gk-dl-title">Android App (.apk)</div>
+                            <div class="gk-dl-sub">Direct APK installer for mobile</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download" style="color:#fde047;"></i>
+                </a>
+
+                <a id="pwaInstallBtn" href="#install-app" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-mobile-screen-button" style="font-size:20px; color:#fde047;"></i>
+                        <div>
+                            <div class="gk-dl-title">Install App (1-Click)</div>
+                            <div class="gk-dl-sub">Instant lightweight web app</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-plus" style="color:#fde047;"></i>
+                </a>
             </div>
         </div>
 
-        <!-- Glass Card 2: Public & Government Services -->
+        <!-- CARD 2: Offers, Transit & Free Business Tools -->
+        <div class="gk-glass-card">
+            <div class="gk-card-header">
+                <div class="gk-card-title">
+                    <i class="fa-solid fa-bag-shopping" style="color:#fde047;"></i>
+                    <span>Offers, Transit & Free Business Tools</span>
+                </div>
+            </div>
+            <div class="gk-download-grid">
+                <a href="/business.html#deals" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-cart-shopping" style="font-size:18px; color:#fde047;"></i>
+                        <div>
+                            <div class="gk-dl-title">Amazon & Flipkart Offers</div>
+                            <div class="gk-dl-sub">Curated daily deals & discounts</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
+                </a>
+
+                <a href="/business.html#gkMetroCity" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-train-subway" style="font-size:18px; color:#38bdf8;"></i>
+                        <div>
+                            <div class="gk-dl-title">Metro Ticket Offers</div>
+                            <div class="gk-dl-sub">Smart card & QR pass savings</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
+                </a>
+
+                <a href="/business.html" class="gk-download-tile">
+                    <div class="gk-dl-left">
+                        <i class="fa-solid fa-briefcase" style="font-size:18px; color:#4ade80;"></i>
+                        <div>
+                            <div class="gk-dl-title">Free Tools & Business</div>
+                            <div class="gk-dl-sub">Calculators, billing & productivity</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- CARD 3: Public & Essential Citizen Services -->
         <div class="gk-glass-card">
             <div class="gk-card-header">
                 <div class="gk-card-title">
@@ -706,91 +917,29 @@
             </div>
         </div>
 
-        <!-- Glass Card 3: Transit, Shopping Deals & Business Tools -->
+        <!-- CARD 4 (LAST): Daily Thirukkural (1330) & All India Bullion Rates -->
         <div class="gk-glass-card">
-            <div class="gk-card-header">
-                <div class="gk-card-title">
-                    <i class="fa-solid fa-bag-shopping" style="color:#fde047;"></i>
-                    <span>Offers, Transit & Free Business Tools</span>
+            <div class="gk-daily-top">
+                <div class="gk-kural-box">
+                    <div class="gk-kural-controls">
+                        <span id="gkKuralBadge" class="gk-kural-badge"><i class="fa-solid fa-book-open"></i> திருக்குறள் #1 / 1330</span>
+                        <button type="button" class="gk-kural-nav-btn" onclick="loadPrevKural()">◀ Prev</button>
+                        <button type="button" class="gk-kural-nav-btn" onclick="loadNextKural()">Next ↻</button>
+                        <input type="number" id="kuralNumInput" min="1" max="1330" placeholder="1-1330" onchange="jumpToKural(this.value)" style="width:62px; background:rgba(15,23,42,0.85); color:#fde047; border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:2px 8px; font-size:11px; text-align:center;">
+                    </div>
+                    <div id="gkKuralText" class="gk-kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
+                    <div id="gkKuralMeaning" class="gk-kural-meaning">பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டவை; அதுபோல உலகம் இறைவனை அடிப்படையாகக் கொண்டது.</div>
                 </div>
-            </div>
-            <div class="gk-download-grid">
-                <a href="/business.html#deals" class="gk-download-tile">
-                    <div class="gk-dl-left">
-                        <i class="fa-solid fa-cart-shopping" style="font-size:18px; color:#fde047;"></i>
-                        <div>
-                            <div class="gk-dl-title">Amazon & Flipkart Offers</div>
-                            <div class="gk-dl-sub">Curated daily deals & discounts</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
-                </a>
 
-                <a href="/business.html#gkMetroCity" class="gk-download-tile">
-                    <div class="gk-dl-left">
-                        <i class="fa-solid fa-train-subway" style="font-size:18px; color:#38bdf8;"></i>
-                        <div>
-                            <div class="gk-dl-title">Metro Ticket Offers</div>
-                            <div class="gk-dl-sub">Smart card & QR pass savings</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
-                </a>
-
-                <a href="/business.html" class="gk-download-tile">
-                    <div class="gk-dl-left">
-                        <i class="fa-solid fa-briefcase" style="font-size:18px; color:#4ade80;"></i>
-                        <div>
-                            <div class="gk-dl-title">Free Tools & Business</div>
-                            <div class="gk-dl-sub">Calculators, billing & productivity</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; color:#94a3b8;"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Glass Card 4: Cross-Platform Downloads -->
-        <div class="gk-glass-card">
-            <div class="gk-card-header">
-                <div class="gk-card-title">
-                    <i class="fa-solid fa-download" style="color:#4ade80;"></i>
-                    <span>Get GK Galaxy Browser on All Devices</span>
+                <div class="gk-daily-right-actions">
+                    <button type="button" id="gkHubLangBtn" class="gk-glass-pill-btn" onclick="toggleHubLanguage()" title="Switch Tamil / English">
+                        <i class="fa-solid fa-language" style="color:#38bdf8;"></i> English
+                    </button>
+                    <button type="button" id="gkGoldRateBtn" class="gk-glass-pill-btn gk-glass-pill-gold" onclick="openGoldRateModal()">
+                        <i class="fa-solid fa-coins"></i>
+                        <span id="gkGoldRateBtnText">இன்றைய தங்கம் & வெள்ளி விலை (All India)</span>
+                    </button>
                 </div>
-            </div>
-            <div class="gk-download-grid">
-                <a id="winDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK.GALAXY.Setup.1.0.0.exe" class="gk-download-tile">
-                    <div class="gk-dl-left">
-                        <i class="fa-brands fa-windows" style="font-size:20px; color:#38bdf8;"></i>
-                        <div>
-                            <div class="gk-dl-title">Windows Browser (.exe)</div>
-                            <div class="gk-dl-sub">Desktop setup for Windows 10/11</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-download" style="color:#fde047;"></i>
-                </a>
-
-                <a id="apkDownloadBtn" href="https://github.com/krishnamurthyjk007-lab/jk-galaxy-search/releases/download/v1.0.1/GK-GALAXY-Android.apk" class="gk-download-tile">
-                    <div class="gk-dl-left">
-                        <i class="fa-brands fa-android" style="font-size:20px; color:#4ade80;"></i>
-                        <div>
-                            <div class="gk-dl-title">Android App (.apk)</div>
-                            <div class="gk-dl-sub">Direct APK installer for mobile</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-download" style="color:#fde047;"></i>
-                </a>
-
-                <a id="pwaInstallBtn" href="#install-app" class="gk-download-tile">
-                    <div class="gk-dl-left">
-                        <i class="fa-solid fa-mobile-screen-button" style="font-size:20px; color:#fde047;"></i>
-                        <div>
-                            <div class="gk-dl-title">Install App (1-Click)</div>
-                            <div class="gk-dl-sub">Instant lightweight web app</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-plus" style="color:#fde047;"></i>
-                </a>
             </div>
         </div>
 
@@ -833,6 +982,42 @@
         </div>
         <div>© 2026 GK Galaxy Browser – Explore Beyond Limits</div>
     </footer>
+</div>
+
+<!-- GK Galaxy Browser Settings Modal -->
+<div id="galaxySettingsModal" class="galaxy-modal-overlay">
+    <div class="galaxy-modal" style="max-width: 440px;">
+        <h3 style="color:#fde047;"><i class="fa-solid fa-gear"></i> GK Galaxy Browser Settings</h3>
+
+        <div class="gk-setting-row">
+            <span><i class="fa-solid fa-circle-half-stroke" style="color:#38bdf8;"></i> Appearance Theme</span>
+            <button type="button" id="modalThemeSwitchBtn" class="btn-save" style="padding:6px 12px; font-size:12px;" onclick="toggleGalaxyTheme()">Switch to Light Mode</button>
+        </div>
+
+        <div class="gk-setting-row">
+            <span><i class="fa-solid fa-language" style="color:#4ade80;"></i> Thirukkural & Hub Language</span>
+            <button type="button" class="btn-save" style="padding:6px 12px; font-size:12px;" onclick="toggleHubLanguage()">தமிழ் / English</button>
+        </div>
+
+        <div class="gk-setting-row">
+            <span><i class="fa-solid fa-cloud-sun" style="color:#fde047;"></i> Weather City</span>
+            <button type="button" class="btn-save" style="padding:6px 12px; font-size:12px;" onclick="closeModal('galaxySettingsModal'); openCityModal();">Change City</button>
+        </div>
+
+        <div class="gk-setting-row">
+            <span><i class="fa-solid fa-user-shield" style="color:#c084fc;"></i> Account & Saved Bookmarks</span>
+            <a href="/login.html" class="btn-save" style="padding:6px 12px; font-size:12px; text-decoration:none;">Open Account</a>
+        </div>
+
+        <div class="gk-setting-row">
+            <span><i class="fa-solid fa-trash-can" style="color:#f87171;"></i> Search History</span>
+            <button type="button" class="btn-cancel" style="padding:6px 12px; font-size:12px;" onclick="clearHistory(); closeModal('galaxySettingsModal');">Clear History</button>
+        </div>
+
+        <div class="modal-actions" style="margin-top:14px;">
+            <button type="button" class="btn-cancel" onclick="closeModal('galaxySettingsModal')">Close</button>
+        </div>
+    </div>
 </div>
 
 <!-- In-App All India State & District Gold & Silver Rate Modal -->
@@ -920,6 +1105,36 @@
 <script src="script.js"></script>
 
 <script>
+// =========================================================
+// DARK MODE / LIGHT MODE & SETTINGS MODAL
+// =========================================================
+function applyGalaxyTheme(theme) {
+    const isLight = theme === "light";
+    document.body.classList.toggle("gk-light-mode", isLight);
+
+    const mainIcon = document.getElementById("themeToggleIcon");
+    const compactIcon = document.getElementById("compactThemeIcon");
+    const modalBtn = document.getElementById("modalThemeSwitchBtn");
+
+    if (mainIcon) mainIcon.className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
+    if (compactIcon) compactIcon.className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
+    if (modalBtn) modalBtn.textContent = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
+}
+
+function toggleGalaxyTheme() {
+    const nextTheme = document.body.classList.contains("gk-light-mode") ? "dark" : "light";
+    localStorage.setItem("gk_galaxy_theme", nextTheme);
+    applyGalaxyTheme(nextTheme);
+}
+
+function openGalaxySettings() {
+    const modal = document.getElementById("galaxySettingsModal");
+    if (modal) modal.style.display = "flex";
+}
+
+// Initialize saved theme immediately
+applyGalaxyTheme(localStorage.getItem("gk_galaxy_theme") || "dark");
+
 // Auto-Scroll smoothly to search results when user submits search
 function scrollToSearchResults() {
     const anchor = document.getElementById("gkResultsAnchor") || document.getElementById("searchResults");
