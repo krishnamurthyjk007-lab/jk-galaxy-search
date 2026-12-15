@@ -626,11 +626,11 @@
 
   /* Smooth scroll target offset for search results */
   #gkResultsAnchor {
-    scroll-margin-top: 85px;
+    scroll-margin-top: 115px;
   }
 
   /* =========================================================
-     MOBILE RESPONSIVE FIX (NO 'More ▼' OVERLAP & COMPACT SEARCH BAR)
+     MOBILE RESPONSIVE FIX (NO OVERLAP, COMPACT SEARCH BAR & SCROLL HEADER)
      ========================================================= */
   @media (max-width: 768px) {
     /* Remove any overlapping 'More ▼' button from style.css */
@@ -768,6 +768,39 @@
       border-radius: 999px !important;
       flex-shrink: 0 !important;
       margin: 0 !important;
+    }
+
+    /* Fix Compact Sticky Header on Mobile Scroll (Full Width Input + Centered Logo) */
+    .compact-header {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 6px !important;
+      padding: 8px 10px !important;
+      height: auto !important;
+    }
+    .compact-brand-left {
+      justify-content: center !important;
+      width: 100% !important;
+    }
+    .compact-logo {
+      font-size: 18px !important;
+    }
+    #compactSearchSlot {
+      width: 100% !important;
+    }
+    #compactSearchSlot .search-box {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      margin: 0 !important;
+    }
+    #compactSearchSlot input#searchInput {
+      min-width: 80px !important;
+      width: 100% !important;
+    }
+    .compact-nav-right {
+      display: none !important;
     }
 
     /* Compact Glass Cards on Mobile */
