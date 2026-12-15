@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.jk_galaxy_search.twa",
+        "sha256_cert_fingerprints": ["51:37:B7:B7:54:93:EE:DC:6B:37:76:33:CB:B5:95:E9:D4:24:E0:3A:B7:98:C0:1E:7D:AE:12:DD:F7:68:DB:F8"]
+      }
+    }]
