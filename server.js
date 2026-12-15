@@ -586,13 +586,13 @@ app.get("/api/status", (req, res) => {
     res.json({
         project: "GALAXY",
         server: "Running",
-        searchAPI: "Tavily Active (Web, Images, Videos, AI Summary, News)",
+        searchAPI: "Tavily Advanced Active (20+ Results, .gov.in Priority, Zero-Log Privacy)",
         accountAPI: "Active (Brevo OTP Enabled)"
     });
 });
 
 // ========================================
-// GALAXY OFFICIAL WEBSITE DATABASE
+// GALAXY OFFICIAL & GOVERNMENT WEBSITE DATABASE
 // ========================================
 
 const officialSites = {
@@ -618,7 +618,7 @@ const officialSites = {
     "gmail": { title: "Gmail", url: "https://mail.google.com", host: "mail.google.com" },
     "google maps": { title: "Google Maps", url: "https://maps.google.com", host: "maps.google.com" },
     "nasa": { title: "NASA", url: "https://www.nasa.gov", host: "nasa.gov" },
-    "isro": { title: "ISRO", url: "https://www.isro.gov.in", host: "isro.gov.in" },
+    "isro": { title: "ISRO - Indian Space Research Organisation", url: "https://www.isro.gov.in", host: "isro.gov.in" },
     "microsoft": { title: "Microsoft", url: "https://www.microsoft.com", host: "microsoft.com" },
     "apple": { title: "Apple", url: "https://www.apple.com", host: "apple.com" },
     "amazon": { title: "Amazon India", url: "https://www.amazon.in", host: "amazon.in" },
@@ -636,7 +636,7 @@ const officialSites = {
     "zoho": { title: "Zoho", url: "https://www.zoho.com", host: "zoho.com" },
     "flipkart": { title: "Flipkart", url: "https://www.flipkart.com", host: "flipkart.com" },
     "irctc": { title: "IRCTC Next Generation eTicketing", url: "https://www.irctc.co.in", host: "irctc.co.in" },
-    "indian railways": { title: "Indian Railways", url: "https://indianrailways.gov.in", host: "indianrailways.gov.in" },
+    "indian railways": { title: "Indian Railways Official Portal", url: "https://indianrailways.gov.in", host: "indianrailways.gov.in" },
     "sbi": { title: "State Bank of India (SBI)", url: "https://www.onlinesbi.sbi", host: "onlinesbi.sbi" },
     "hdfc": { title: "HDFC Bank", url: "https://www.hdfcbank.com", host: "hdfcbank.com" },
     "hdfc bank": { title: "HDFC Bank", url: "https://www.hdfcbank.com", host: "hdfcbank.com" },
@@ -644,19 +644,41 @@ const officialSites = {
     "icici bank": { title: "ICICI Bank", url: "https://www.icicibank.com", host: "icicibank.com" },
     "indian bank": { title: "Indian Bank", url: "https://www.indianbank.in", host: "indianbank.in" },
     "canara bank": { title: "Canara Bank", url: "https://canarabank.com", host: "canarabank.com" },
-    "tangedco": { title: "TANGEDCO (TNEB)", url: "https://www.tangedco.org", host: "tangedco.org" },
+    "tangedco": { title: "TANGEDCO (TNEB) Official Portal", url: "https://www.tangedco.org", host: "tangedco.org" },
     "tneb": { title: "TANGEDCO (TNEB) Online Payment", url: "https://www.tnebnet.org", host: "tnebnet.org" },
+    "tneb bill": { title: "TANGEDCO (TNEB) Online Bill Payment", url: "https://www.tnebnet.org/awp/login", host: "tnebnet.org" },
+    "tnstc": { title: "TNSTC Official Bus Ticket Booking", url: "https://www.tnstc.in", host: "tnstc.in" },
+    "chennai metro": { title: "Chennai Metro Rail Limited (CMRL)", url: "https://chennaimetrorail.org", host: "chennaimetrorail.org" },
+    "cmrl": { title: "Chennai Metro Rail Limited (CMRL)", url: "https://chennaimetrorail.org", host: "chennaimetrorail.org" },
     "tnreginet": { title: "TNREGINET - Tamil Nadu Registration Department", url: "https://tnreginet.gov.in", host: "tnreginet.gov.in" },
-    "tn gov": { title: "Tamil Nadu Government Portal", url: "https://www.tn.gov.in", host: "tn.gov.in" },
-    "tnesevai": { title: "TNeGA - Tamil Nadu e-Sevai", url: "https://www.tnesevai.tn.gov.in", host: "tnesevai.tn.gov.in" },
+    "ec": { title: "TNREGINET - Encumbrance Certificate (EC)", url: "https://tnreginet.gov.in", host: "tnreginet.gov.in" },
+    "patta": { title: "Tamil Nadu Land Records (Patta / Chitta / FMB)", url: "https://eservices.tn.gov.in", host: "eservices.tn.gov.in" },
+    "patta chitta": { title: "Tamil Nadu Land Records (Patta / Chitta / FMB)", url: "https://eservices.tn.gov.in", host: "eservices.tn.gov.in" },
+    "tn gov": { title: "Tamil Nadu Government Official Portal", url: "https://www.tn.gov.in", host: "tn.gov.in" },
+    "tamil nadu government": { title: "Tamil Nadu Government Official Portal", url: "https://www.tn.gov.in", host: "tn.gov.in" },
+    "tnesevai": { title: "TNeGA - Tamil Nadu e-Sevai Portal", url: "https://www.tnesevai.tn.gov.in", host: "tnesevai.tn.gov.in" },
+    "esevai": { title: "TNeGA - Tamil Nadu e-Sevai Portal", url: "https://www.tnesevai.tn.gov.in", host: "tnesevai.tn.gov.in" },
+    "tnpds": { title: "TNPDS - Tamil Nadu Public Distribution System (Ration Card)", url: "https://www.tnpds.gov.in", host: "tnpds.gov.in" },
+    "ration card": { title: "TNPDS - Tamil Nadu Ration Card Portal", url: "https://www.tnpds.gov.in", host: "tnpds.gov.in" },
+    "tnpsc": { title: "TNPSC - Tamil Nadu Public Service Commission", url: "https://www.tnpsc.gov.in", host: "tnpsc.gov.in" },
+    "anna university": { title: "Anna University Chennai", url: "https://www.annauniv.edu", host: "annauniv.edu" },
     "uidai": { title: "UIDAI - Official Aadhaar Portal", url: "https://uidai.gov.in", host: "uidai.gov.in" },
     "aadhaar": { title: "UIDAI - Official Aadhaar Portal", url: "https://uidai.gov.in", host: "uidai.gov.in" },
-    "digilocker": { title: "DigiLocker", url: "https://www.digilocker.gov.in", host: "digilocker.gov.in" },
-    "income tax": { title: "Income Tax Department India", url: "https://www.incometax.gov.in", host: "incometax.gov.in" },
-    "gst": { title: "Goods and Services Tax (GST) Portal", url: "https://www.gst.gov.in", host: "gst.gov.in" },
+    "myaadhaar": { title: "myAadhaar - UIDAI Self Service Portal", url: "https://myaadhaar.uidai.gov.in", host: "myaadhaar.uidai.gov.in" },
+    "digilocker": { title: "DigiLocker - Government of India", url: "https://www.digilocker.gov.in", host: "digilocker.gov.in" },
+    "income tax": { title: "Income Tax Department Government of India", url: "https://www.incometax.gov.in", host: "incometax.gov.in" },
+    "pan card": { title: "Protean (NSDL) / Income Tax PAN Services", url: "https://www.onlineservices.nsdl.com", host: "onlineservices.nsdl.com" },
+    "gst": { title: "Goods and Services Tax (GST) Official Portal", url: "https://www.gst.gov.in", host: "gst.gov.in" },
     "epfo": { title: "EPFO - Employees' Provident Fund Organisation", url: "https://www.epfindia.gov.in", host: "epfindia.gov.in" },
-    "parivahan": { title: "Parivahan Sewa", url: "https://parivahan.gov.in", host: "parivahan.gov.in" },
-    "passport": { title: "Passport Seva", url: "https://www.passportindia.gov.in", host: "passportindia.gov.in" },
+    "pf": { title: "EPFO Member Passbook & Claim Portal", url: "https://www.epfindia.gov.in", host: "epfindia.gov.in" },
+    "parivahan": { title: "Parivahan Sewa - Ministry of Road Transport", url: "https://parivahan.gov.in", host: "parivahan.gov.in" },
+    "driving licence": { title: "Sarathi Parivahan - Driving Licence Services", url: "https://sarathi.parivahan.gov.in", host: "sarathi.parivahan.gov.in" },
+    "passport": { title: "Passport Seva - Ministry of External Affairs", url: "https://www.passportindia.gov.in", host: "passportindia.gov.in" },
+    "voter id": { title: "Election Commission of India - Voters' Service Portal", url: "https://voters.eci.gov.in", host: "voters.eci.gov.in" },
+    "eci": { title: "Election Commission of India", url: "https://www.eci.gov.in", host: "eci.gov.in" },
+    "india post": { title: "India Post - Department of Posts", url: "https://www.indiapost.gov.in", host: "indiapost.gov.in" },
+    "mygov": { title: "MyGov.in - Government of India Citizen Platform", url: "https://www.mygov.in", host: "mygov.in" },
+    "pm kisan": { title: "PM-KISAN Samman Nidhi Official Portal", url: "https://pmkisan.gov.in", host: "pmkisan.gov.in" },
     "swiggy": { title: "Swiggy", url: "https://www.swiggy.com", host: "swiggy.com" },
     "zomato": { title: "Zomato", url: "https://www.zomato.com", host: "zomato.com" },
     "paytm": { title: "Paytm", url: "https://paytm.com", host: "paytm.com" },
@@ -686,6 +708,19 @@ function getResultHost(url) {
     } catch (error) {
         return "";
     }
+}
+
+function isGovernmentDomain(host) {
+    return (
+        host.endsWith(".gov.in") ||
+        host.endsWith(".nic.in") ||
+        host.endsWith(".gov") ||
+        host.endsWith(".org.in") ||
+        host.endsWith(".ac.in") ||
+        host.endsWith(".edu.in") ||
+        host === "india.gov.in" ||
+        host === "tn.gov.in"
+    );
 }
 
 function getOfficialMatchScore(result, query) {
@@ -725,37 +760,40 @@ function getOfficialMatchScore(result, query) {
 
     let score = 0;
 
-    if (compactQuery.length >= 2 && domainName === compactQuery) {
-        score += 180;
-    } else if (compactQuery.length >= 3 && domainName.includes(compactQuery)) {
-        score += 100;
+    // Strong Priority Boost for Government & Official Domains (.gov.in / .nic.in)
+    if (host.endsWith(".gov.in") || host.endsWith(".nic.in") || host.endsWith(".gov")) {
+        score += 220;
+    } else if (host.endsWith(".org.in") || host.endsWith(".ac.in") || host.endsWith(".edu.in") || host.endsWith(".org")) {
+        score += 95;
     }
 
-    if (host.endsWith(".gov.in") || host.endsWith(".nic.in") || host.endsWith(".org")) {
-        score += 45;
+    if (compactQuery.length >= 2 && domainName === compactQuery) {
+        score += 200;
+    } else if (compactQuery.length >= 3 && domainName.includes(compactQuery)) {
+        score += 120;
     }
 
     const queryWords = normalizedQuery.split(" ").filter(word => word.length >= 3);
     for (const word of queryWords) {
         if (domainName.includes(word)) {
-            score += 35;
+            score += 45;
         }
         if (normalizedTitle.includes(word)) {
-            score += 15;
+            score += 20;
         }
     }
 
     try {
         const parsedUrl = new URL(result.url);
         if (parsedUrl.pathname === "/" || parsedUrl.pathname === "") {
-            score += 60;
+            score += 75;
         } else if (parsedUrl.pathname.split("/").filter(Boolean).length === 1) {
-            score += 25;
+            score += 35;
         }
     } catch (e) {}
 
-    if (normalizedTitle.includes("official")) {
-        score += 30;
+    if (normalizedTitle.includes("official") || normalizedTitle.includes("government")) {
+        score += 40;
     }
 
     return score;
@@ -763,6 +801,7 @@ function getOfficialMatchScore(result, query) {
 
 function enrichSearchResult(item) {
     const host = getResultHost(item.url);
+    const isGov = isGovernmentDomain(host);
     let siteName = host;
     let subLabel = "";
 
@@ -774,6 +813,8 @@ function enrichSearchResult(item) {
         }
     } else if (host.includes("wikipedia.org")) {
         siteName = "Wikipedia";
+    } else if (isGov) {
+        siteName = `🏛️ Official Govt (${host})`;
     } else {
         const parts = host.split(".");
         const base = parts.length >= 2 ? parts[parts.length - 2] : parts[0];
@@ -801,6 +842,7 @@ function enrichSearchResult(item) {
 
     return {
         ...item,
+        isOfficial: Boolean(item.isOfficial || isGov),
         siteName: subLabel ? `${siteName} · ${subLabel}` : siteName,
         displayUrl: item.url,
         publishedDate: formattedDate,
@@ -809,7 +851,7 @@ function enrichSearchResult(item) {
 }
 
 // ========================================
-// GALAXY WEB, IMAGES & VIDEOS SEARCH
+// GALAXY WEB, IMAGES & VIDEOS SEARCH (UPGRADED)
 // ========================================
 
 app.get("/api/web-search", async (req, res) => {
@@ -825,10 +867,13 @@ app.get("/api/web-search", async (req, res) => {
             return res.status(500).json({ error: "Tavily API key is missing in .env file" });
         }
 
+        // Detect government/scheme queries to boost official Indian portals
+        const isGovtQuery = /\b(gov|govt|government|tn|tamil nadu|india|portal|scheme|patta|ec|ration|aadhaar|pan|epfo|gst|irctc|passport|voter|tneb|tnstc|esevai|certificate|scholarship|exam|tnpsc|upsc)\b/i.test(rawQuery);
+
         let tavilyBody = {
-            query: rawQuery,
-            search_depth: "basic",
-            max_results: 10,
+            query: isGovtQuery ? `${rawQuery} official government website india` : rawQuery,
+            search_depth: "advanced",
+            max_results: 20,
             include_answer: true,
             include_images: false
         };
@@ -837,12 +882,12 @@ app.get("/api/web-search", async (req, res) => {
             tavilyBody.search_depth = "basic";
             tavilyBody.include_images = true;
             tavilyBody.include_image_descriptions = true;
-            tavilyBody.max_results = 10;
+            tavilyBody.max_results = 15;
         } else if (searchType === "vid") {
             tavilyBody.search_depth = "basic";
             tavilyBody.query = `${rawQuery} youtube video`;
             tavilyBody.include_domains = ["youtube.com", "youtu.be"];
-            tavilyBody.max_results = 6;
+            tavilyBody.max_results = 10;
         }
 
         const response = await fetch("https://api.tavily.com/search", {
@@ -867,9 +912,15 @@ app.get("/api/web-search", async (req, res) => {
 
         if (searchType === "") {
             const blockedHosts = ["gemini-ai.co", "sabarimalaonline.com"];
+            const seenUrls = new Set();
             formattedResults = formattedResults.filter(item => {
                 const host = getResultHost(item.url);
-                return !blockedHosts.includes(host) && !host.startsWith("translate.google.");
+                const cleanUrl = String(item.url || "").replace(/\/$/, "");
+                if (!host || blockedHosts.includes(host) || host.startsWith("translate.google.") || seenUrls.has(cleanUrl)) {
+                    return false;
+                }
+                seenUrls.add(cleanUrl);
+                return true;
             });
 
             const normalizedQuery = normalizeSearchText(rawQuery);
@@ -878,6 +929,23 @@ app.get("/api/web-search", async (req, res) => {
                 .trim();
 
             const official = officialSites[normalizedQuery] || officialSites[cleanedQuery];
+
+            // Rank remaining results with strong .gov.in / .nic.in boost
+            const rankedResults = formattedResults.map((item, index) => ({
+                item,
+                index,
+                score: getOfficialMatchScore(item, rawQuery)
+            }));
+
+            rankedResults.sort((a, b) => {
+                if (b.score !== a.score) return b.score - a.score;
+                return a.index - b.index;
+            });
+
+            formattedResults = rankedResults.map(entry => {
+                if (entry.score >= 80) entry.item.isOfficial = true;
+                return entry.item;
+            });
 
             if (official) {
                 formattedResults = formattedResults.filter(item => {
@@ -888,28 +956,12 @@ app.get("/api/web-search", async (req, res) => {
                 const officialResult = {
                     title: `${official.title} — Official Website`,
                     url: official.url,
-                    content: `Visit the official ${official.title} website (${official.url}) for direct services, login, and updates.`,
+                    content: `Visit the official ${official.title} portal (${official.url}) for direct government/official services, login, and verified updates.`,
                     description: `Official website of ${official.title}.`,
                     isOfficial: true
                 };
 
                 formattedResults.unshift(officialResult);
-            } else {
-                const rankedResults = formattedResults.map((item, index) => ({
-                    item,
-                    index,
-                    score: getOfficialMatchScore(item, rawQuery)
-                }));
-
-                rankedResults.sort((a, b) => {
-                    if (b.score !== a.score) return b.score - a.score;
-                    return a.index - b.index;
-                });
-
-                formattedResults = rankedResults.map(entry => {
-                    if (entry.score >= 80) entry.item.isOfficial = true;
-                    return entry.item;
-                });
             }
 
             formattedResults = formattedResults.map(enrichSearchResult);
@@ -1149,7 +1201,7 @@ app.get("/inventory", (req, res) => {
 
 const searchRateMap = new Map();
 const RATE_WINDOW_MS = 60 * 1000;
-const MAX_SEARCHES_PER_MIN = 15;
+const MAX_SEARCHES_PER_MIN = 20;
 
 function checkSearchRateLimit(req, res, next) {
     const ip = req.ip || req.connection.remoteAddress || "local";
@@ -1185,7 +1237,7 @@ app.get("/about", (req, res) => {
 app.listen(PORT, () => {
     console.log(`GALAXY Server running at http://localhost:${PORT}`);
     console.log("GALAXY Account API: Active (Brevo OTP Enabled)");
-    console.log("GALAXY Official Website Priority: Active");
+    console.log("GALAXY Official & Govt Website Priority: Active");
     console.log("GALAXY Autocomplete & Rich Snippets: Active");
     console.log("GALAXY Lamp Inventory & Sales Billing API: Active");
 });
