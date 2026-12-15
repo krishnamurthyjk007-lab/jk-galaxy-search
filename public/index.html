@@ -53,7 +53,7 @@
        crossorigin="anonymous"></script>
 
 <style>
-  /* Clean Single-Line Top Navigation */
+  /* Clean Single-Line Top Navigation (Desktop) */
   .galaxy-nav {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -65,6 +65,8 @@
     backdrop-filter: blur(14px) !important;
     -webkit-backdrop-filter: blur(14px) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    position: relative !important;
+    z-index: 50 !important;
   }
   .nav-left {
     display: flex !important;
@@ -106,7 +108,7 @@
     color: #fef08a !important;
   }
 
-  /* Theme Pill Switch Button (Clearly distinct from Settings Gear) */
+  /* Theme Pill Switch Button */
   .gk-theme-pill-btn {
     display: inline-flex !important;
     align-items: center !important;
@@ -152,31 +154,33 @@
 
   /* Centered Brand Hero (GK GALAXY) */
   header {
-    padding-top: 26px !important;
+    padding-top: 24px !important;
     padding-bottom: 10px !important;
+    position: relative !important;
+    z-index: 5 !important;
   }
   .hero-logo-row {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
   .hero-gk-badge {
-    font-size: 54px !important;
+    font-size: 52px !important;
     font-weight: 900 !important;
     letter-spacing: 2px !important;
     background: linear-gradient(180deg, #fef08a 0%, #fde047 50%, #f59e0b 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.45)) !important;
-    line-height: 1 !important;
+    line-height: 1.1 !important;
     user-select: none !important;
   }
 
   /* Sleek Translucent Search Box */
   .search-box {
     max-width: 720px !important;
-    margin: 14px auto 26px !important;
+    margin: 14px auto 24px !important;
     background: rgba(255, 255, 255, 0.96) !important;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
   }
@@ -192,6 +196,7 @@
     cursor: pointer;
     margin-right: 4px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .gk-lang-pill.tamil-active {
     background: #0f172a;
@@ -541,7 +546,6 @@
     border-color: #f59e0b !important;
     color: #78350f !important;
   }
-  /* Fix Recent Searches, Shortcuts, News & Search Results text in Light Mode */
   body.gk-light-mode .history-box,
   body.gk-light-mode .news-section,
   body.gk-light-mode .news-card,
@@ -625,21 +629,159 @@
     scroll-margin-top: 85px;
   }
 
+  /* =========================================================
+     MOBILE RESPONSIVE FIX (NO 'More ▼' OVERLAP & COMPACT SEARCH BAR)
+     ========================================================= */
   @media (max-width: 768px) {
-    .galaxy-nav {
-      flex-wrap: wrap !important;
-      padding: 8px 12px !important;
+    /* Remove any overlapping 'More ▼' button from style.css */
+    .galaxy-nav::after,
+    .galaxy-nav::before {
+      display: none !important;
+      content: none !important;
     }
+
+    .galaxy-nav {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 6px !important;
+      padding: 8px 10px !important;
+    }
+
     .nav-left {
-      flex-wrap: wrap !important;
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      gap: 5px !important;
+      padding-bottom: 2px !important;
+    }
+    .nav-left::-webkit-scrollbar {
+      display: none !important;
+    }
+    .nav-left .nav-item {
+      padding: 4px 9px !important;
+      font-size: 11px !important;
+      flex-shrink: 0 !important;
+    }
+
+    .nav-right {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 5px !important;
+      margin-left: 0 !important;
+      width: 100% !important;
+    }
+    .weather-pill {
+      padding: 4px 8px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+    }
+    #accountNav {
+      padding: 4px 9px !important;
+      font-size: 11px !important;
+    }
+    .gk-theme-pill-btn {
+      padding: 4px 9px !important;
+      font-size: 11px !important;
+    }
+    .gk-icon-nav-btn {
+      width: 28px !important;
+      height: 28px !important;
+      font-size: 12px !important;
+    }
+
+    /* Full Clear GK GALAXY Logo (Zero Clipping) */
+    header {
+      padding-top: 14px !important;
+      padding-bottom: 6px !important;
+      margin-top: 0 !important;
+    }
+    .home-brand {
+      gap: 8px !important;
+      align-items: center !important;
+    }
+    .hero-logo-row {
+      gap: 6px !important;
     }
     .hero-gk-badge {
-      font-size: 38px !important;
+      font-size: 30px !important;
+      line-height: 1.15 !important;
     }
+    .logo {
+      font-size: 30px !important;
+      line-height: 1.15 !important;
+    }
+    .tagline {
+      font-size: 12px !important;
+      margin-top: 3px !important;
+    }
+
+    /* Compact & Sleek Mobile Search Bar */
     .search-box {
-      margin: 10px auto 18px !important;
+      width: 94% !important;
+      max-width: 420px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      margin: 10px auto 16px !important;
+      padding: 0 5px 0 11px !important;
+      border-radius: 999px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      box-sizing: border-box !important;
+    }
+    .search-box .search-icon-left {
+      font-size: 13px !important;
+      margin-right: 2px !important;
+      flex-shrink: 0 !important;
+    }
+    .search-box input#searchInput {
+      font-size: 13.5px !important;
+      padding: 6px 4px !important;
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+    }
+    .gk-lang-pill {
+      padding: 2px 7px !important;
+      font-size: 10px !important;
+      margin-right: 0 !important;
+    }
+    .search-box .mic-btn,
+    .search-box .lens-btn {
+      width: 28px !important;
+      height: 28px !important;
+      padding: 0 !important;
+      font-size: 13px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    .search-box button[type="submit"] {
+      padding: 6px 12px !important;
+      height: 34px !important;
+      font-size: 12px !important;
+      border-radius: 999px !important;
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+    }
+
+    /* Compact Glass Cards on Mobile */
+    .gk-glass-stack {
+      width: 94% !important;
+      margin: 8px auto 18px !important;
+      gap: 12px !important;
+    }
+    .gk-glass-card {
+      padding: 13px 14px !important;
+      border-radius: 14px !important;
     }
   }
+
   /* Prevent suggestions or AI box from sticking/covering page on scroll */
   #suggestions,
   .suggestions {
@@ -732,7 +874,7 @@
     </div>
 </div>
 
-<!-- GALAXY Clean Single-Line Top Navigation with Theme Pill & Settings Gear -->
+<!-- GALAXY Clean Top Navigation -->
 <nav class="galaxy-nav">
     <div class="nav-left">
         <a href="#searchInput" class="nav-item active" onclick="setSearch('', this)">
@@ -834,7 +976,7 @@
     <!-- Sleek Translucent Search Box -->
     <form class="search-box" id="galaxySearchForm" style="position: relative; z-index: 20;">
         <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
-        <input type="text" name="q" id="searchInput" placeholder="Search or speak in Tamil / English..." autocomplete="off" required>
+        <input type="text" name="q" id="searchInput" placeholder="Search Tamil / English..." autocomplete="off" required>
         <button type="button" id="voiceLangToggle" class="gk-lang-pill tamil-active" onclick="toggleVoiceLang()" title="Switch Voice Language (Tamil / English)">தமிழ்</button>
         <button type="button" class="mic-btn" id="gkTamilVoiceBtn" onclick="startGalaxyVoiceSearch()" title="Speak in Tamil or English">
             <i class="fa-solid fa-microphone"></i>
@@ -859,7 +1001,7 @@
     <div id="resultsCount"></div>
     <div id="searchResults"></div>
 
-    <!-- Structured Glassmorphism Cards (Exact Requested Order) -->
+    <!-- Structured Glassmorphism Cards -->
     <div class="gk-glass-stack">
 
         <!-- CARD 1: Get GK Galaxy Browser on All Devices -->
@@ -1212,10 +1354,8 @@ function openGalaxySettings() {
     if (modal) modal.style.display = "flex";
 }
 
-// Initialize saved theme immediately
 applyGalaxyTheme(localStorage.getItem("gk_galaxy_theme") || "dark");
 
-// Auto-Scroll smoothly to search results when user submits search
 function scrollToSearchResults() {
     const anchor = document.getElementById("gkResultsAnchor") || document.getElementById("searchResults");
     if (anchor) {
@@ -1795,13 +1935,13 @@ function startGalaxyVoiceSearch() {
         const transcript = event.results[0][0].transcript;
         input.value = transcript;
         micBtn.style.color = "";
-        input.placeholder = "Search or speak in Tamil / English...";
+        input.placeholder = "Search Tamil / English...";
         document.getElementById("galaxySearchForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
     };
 
     recognition.onerror = function () {
         micBtn.style.color = "";
-        input.placeholder = "Search or speak in Tamil / English...";
+        input.placeholder = "Search Tamil / English...";
     };
 
     recognition.onend = function () {
@@ -1911,16 +2051,6 @@ function startGalaxyVoiceSearch() {
     const pwaBtn = document.getElementById("pwaInstallBtn");
     if (apkBtn) apkBtn.addEventListener("click", (e) => handleInstallClick(e, "android"));
     if (pwaBtn) pwaBtn.addEventListener("click", (e) => handleInstallClick(e, "pwa"));
-
-    // Mobile Dropdown Toggle
-    const galaxyNav = document.querySelector(".galaxy-nav");
-    if (galaxyNav) {
-      galaxyNav.addEventListener("click", (e) => {
-        if (e.target === galaxyNav && window.innerWidth <= 768) {
-          galaxyNav.classList.toggle("mobile-menu-open");
-        }
-      });
-    }
 </script>
 
 </body>
