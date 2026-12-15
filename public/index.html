@@ -106,7 +106,29 @@
     color: #fef08a !important;
   }
 
-  /* Icon Buttons in Top Right (Theme Toggle & Settings Gear) */
+  /* Theme Pill Switch Button (Clearly distinct from Settings Gear) */
+  .gk-theme-pill-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    background: rgba(56, 189, 248, 0.14) !important;
+    border: 1px solid rgba(56, 189, 248, 0.45) !important;
+    color: #e0f2fe !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    transition: all 0.2s ease !important;
+  }
+  .gk-theme-pill-btn:hover {
+    background: rgba(56, 189, 248, 0.25) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* Settings Gear Icon Button */
   .gk-icon-nav-btn {
     display: inline-flex !important;
     align-items: center !important;
@@ -125,7 +147,7 @@
   .gk-icon-nav-btn:hover {
     background: rgba(253, 224, 71, 0.22) !important;
     border-color: #fde047 !important;
-    transform: rotate(20deg) scale(1.06) !important;
+    transform: rotate(25deg) scale(1.06) !important;
   }
 
   /* Centered Brand Hero (GK GALAXY) */
@@ -417,25 +439,37 @@
   }
 
   /* =========================================================
-     LIGHT MODE THEME SUPPORT (Clean Daylight Glassmorphism)
+     LIGHT MODE THEME SUPPORT (100% Readable Text & Cards)
      ========================================================= */
   body.gk-light-mode {
     background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #f8fafc 100%) !important;
     color: #0f172a !important;
   }
-  body.gk-light-mode .galaxy-nav {
-    background: rgba(255, 255, 255, 0.85) !important;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  body.gk-light-mode .galaxy-nav,
+  body.gk-light-mode .compact-header {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
   }
-  body.gk-light-mode .nav-left .nav-item {
+  body.gk-light-mode .compact-logo {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+  body.gk-light-mode .nav-left .nav-item,
+  body.gk-light-mode .c-nav-btn {
     background: rgba(15, 23, 42, 0.05) !important;
     border-color: rgba(15, 23, 42, 0.12) !important;
     color: #1e293b !important;
   }
   body.gk-light-mode .nav-left .nav-item:hover,
-  body.gk-light-mode .nav-left .nav-item.active {
+  body.gk-light-mode .nav-left .nav-item.active,
+  body.gk-light-mode .c-nav-btn.active {
     background: #1d4ed8 !important;
     color: #ffffff !important;
+  }
+  body.gk-light-mode .gk-theme-pill-btn {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #fde047 !important;
   }
   body.gk-light-mode .weather-pill {
     background: rgba(15, 23, 42, 0.07) !important;
@@ -472,7 +506,7 @@
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
   }
   body.gk-light-mode .gk-glass-card {
-    background: rgba(255, 255, 255, 0.82) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
     border: 1px solid rgba(15, 23, 42, 0.12) !important;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
     color: #0f172a !important;
@@ -498,7 +532,7 @@
   body.gk-light-mode .gk-glass-pill-btn,
   body.gk-light-mode .gk-service-tile,
   body.gk-light-mode .gk-download-tile {
-    background: rgba(241, 245, 249, 0.9) !important;
+    background: rgba(241, 245, 249, 0.95) !important;
     border-color: rgba(15, 23, 42, 0.12) !important;
     color: #1e293b !important;
   }
@@ -507,12 +541,35 @@
     border-color: #f59e0b !important;
     color: #78350f !important;
   }
+  /* Fix Recent Searches, Shortcuts, News & Search Results text in Light Mode */
   body.gk-light-mode .history-box,
   body.gk-light-mode .news-section,
-  body.gk-light-mode .news-card {
-    background: rgba(255, 255, 255, 0.85) !important;
+  body.gk-light-mode .news-card,
+  body.gk-light-mode .result-card,
+  body.gk-light-mode #aiAnswerBox {
+    background: rgba(255, 255, 255, 0.92) !important;
     color: #0f172a !important;
-    border-color: rgba(15, 23, 42, 0.12) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  }
+  body.gk-light-mode .history-box h3,
+  body.gk-light-mode .history-item,
+  body.gk-light-mode .news-title,
+  body.gk-light-mode .news-card h4,
+  body.gk-light-mode .news-card a,
+  body.gk-light-mode .news-card p,
+  body.gk-light-mode .shortcut span,
+  body.gk-light-mode .shortcut-item span,
+  body.gk-light-mode #resultsCount,
+  body.gk-light-mode #aiAnswerText {
+    color: #0f172a !important;
+  }
+  body.gk-light-mode .news-tab {
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+  }
+  body.gk-light-mode .news-tab.active {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
   }
   body.gk-light-mode footer,
   body.gk-light-mode footer a {
@@ -655,7 +712,7 @@
     </div>
 </div>
 
-<!-- GALAXY Clean Single-Line Top Navigation with Theme Toggle & Settings Gear -->
+<!-- GALAXY Clean Single-Line Top Navigation with Theme Pill & Settings Gear -->
 <nav class="galaxy-nav">
     <div class="nav-left">
         <a href="#searchInput" class="nav-item active" onclick="setSearch('', this)">
@@ -688,8 +745,9 @@
                 <i class="fa-solid fa-right-to-bracket"></i> Login / Register
             </a>
         </div>
-        <button type="button" id="themeToggleBtn" class="gk-icon-nav-btn" onclick="toggleGalaxyTheme()" title="Switch Dark / Light Mode">
+        <button type="button" id="themeToggleBtn" class="gk-theme-pill-btn" onclick="toggleGalaxyTheme()" title="Switch Dark / Light Mode">
             <i id="themeToggleIcon" class="fa-solid fa-sun"></i>
+            <span id="themeToggleLabel">Light</span>
         </button>
         <button type="button" id="settingsGearBtn" class="gk-icon-nav-btn" onclick="openGalaxySettings()" title="Settings">
             <i class="fa-solid fa-gear"></i>
@@ -1113,10 +1171,12 @@ function applyGalaxyTheme(theme) {
     document.body.classList.toggle("gk-light-mode", isLight);
 
     const mainIcon = document.getElementById("themeToggleIcon");
+    const mainLabel = document.getElementById("themeToggleLabel");
     const compactIcon = document.getElementById("compactThemeIcon");
     const modalBtn = document.getElementById("modalThemeSwitchBtn");
 
     if (mainIcon) mainIcon.className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
+    if (mainLabel) mainLabel.textContent = isLight ? "Dark" : "Light";
     if (compactIcon) compactIcon.className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
     if (modalBtn) modalBtn.textContent = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
 }
