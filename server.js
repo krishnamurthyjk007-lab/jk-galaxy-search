@@ -159,24 +159,6 @@ async function sendGalaxyEmail({ to, subject, text, html }) {
     return true;
 }
 
-// GALAXY BOOKMARK STORAGE
-const BOOKMARK_DIR = path.join(__dirname, "galaxy-private-data");
-const BOOKMARK_FILE = path.join(BOOKMARK_DIR, "galaxy-bookmarks.json");
-
-function loadBookmarks() {
-    if (!fs.existsSync(BOOKMARK_DIR)) {
-        fs.mkdirSync(BOOKMARK_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(BOOKMARK_FILE)) {
-        fs.writeFileSync(BOOKMARK_FILE, JSON.stringify({}, null, 2), "utf8");
-    }
-    return JSON.parse(fs.readFileSync(BOOKMARK_FILE, "utf8"));
-}
-
-function saveBookmarks(bookmarks) {
-    fs.writeFileSync(BOOKMARK_FILE, JSON.stringify(bookmarks, null, 2), "utf8");
-}
-
 // CREATE SESSION (HTTPS & Localhost Compatible)
 function createSession(user, res, req) {
     const token = crypto.randomBytes(32).toString("hex");
@@ -228,7 +210,7 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// ACCOUNT REGISTRATION
+// ACCOUNT REGISTRATION (MongoDB Persistent)
 app.post("/api/register", async (req, res) => {
     try {
         const { email, password } = req.body || {};
@@ -247,7 +229,7 @@ app.post("/api/register", async (req, res) => {
     }
 });
 
-// ACCOUNT LOGIN
+// ACCOUNT LOGIN (MongoDB Persistent)
 app.post("/api/login", async (req, res) => {
     try {
         const { email, password } = req.body || {};
@@ -319,7 +301,7 @@ app.post("/api/send-reset-otp", async (req, res) => {
     }
 });
 
-// DIRECT EMAIL + OTP LOGIN (PASSWORDLESS OFFICIAL LOGIN)
+// DIRECT EMAIL + OTP LOGIN (MongoDB Persistent)
 app.post("/api/login-otp", async (req, res) => {
     try {
         const email = String((req.body && req.body.email) || "").trim().toLowerCase();
@@ -359,12 +341,7 @@ app.post("/api/login-otp", async (req, res) => {
 
         resetOtpStore.delete(email);
 
-        const users = account.loadUsers();
-        let user = users.find(u => u.email === email);
-        if (!user) {
-            const randomPass = crypto.randomBytes(16).toString("hex");
-            user = await account.registerUser(email, randomPass);
-        }
+        const user = await account.loginOrCreateOtpUser(email);
 
         createSession({ id: user.id, email: user.email }, res, req);
         res.json({
@@ -380,7 +357,7 @@ app.post("/api/login-otp", async (req, res) => {
     }
 });
 
-// VERIFY OTP & RESET PASSWORD
+// VERIFY OTP & RESET PASSWORD (MongoDB Persistent)
 app.post("/api/reset-password", async (req, res) => {
     try {
         const email = String((req.body && req.body.email) || "").trim().toLowerCase();
@@ -467,23 +444,22 @@ app.post("/api/logout", (req, res) => {
     res.json({ success: true, message: "Logged out successfully." });
 });
 
-// GALAXY BOOKMARKS - GET
-app.get("/api/bookmarks", (req, res) => {
+// GALAXY BOOKMARKS - GET (MongoDB Persistent)
+app.get("/api/bookmarks", async (req, res) => {
     const result = getSession(req);
     if (!result) {
         return res.status(401).json({ success: false, error: "Please login first." });
     }
     try {
-        const allBookmarks = loadBookmarks();
-        const userBookmarks = allBookmarks[result.session.userId] || [];
+        const userBookmarks = await account.getUserBookmarks(result.session.userId);
         res.json({ success: true, bookmarks: userBookmarks });
     } catch (error) {
         res.status(500).json({ success: false, error: "Unable to load bookmarks." });
     }
 });
 
-// GALAXY BOOKMARKS - ADD
-app.post("/api/bookmarks", (req, res) => {
+// GALAXY BOOKMARKS - ADD (MongoDB Persistent)
+app.post("/api/bookmarks", async (req, res) => {
     const result = getSession(req);
     if (!result) {
         return res.status(401).json({ success: false, error: "Please login first." });
@@ -505,12 +481,6 @@ app.post("/api/bookmarks", (req, res) => {
             return res.status(400).json({ success: false, error: "Only HTTP and HTTPS URLs are allowed." });
         }
 
-        const allBookmarks = loadBookmarks();
-        const userId = result.session.userId;
-        if (!Array.isArray(allBookmarks[userId])) {
-            allBookmarks[userId] = [];
-        }
-
         const bookmark = {
             id: crypto.randomBytes(12).toString("hex"),
             title: title,
@@ -519,41 +489,32 @@ app.post("/api/bookmarks", (req, res) => {
             createdAt: new Date().toISOString()
         };
 
-        allBookmarks[userId].push(bookmark);
-        saveBookmarks(allBookmarks);
-
-        res.json({ success: true, message: "Bookmark saved successfully.", bookmark: bookmark });
+        await account.addUserBookmark(result.session.userId, bookmark);
+        res.json({ success: true, message: "Bookmark saved permanently in MongoDB!", bookmark });
     } catch (error) {
         res.status(400).json({ success: false, error: "Unable to save bookmark." });
     }
 });
 
-// GALAXY BOOKMARKS - DELETE
-app.delete("/api/bookmarks/:id", (req, res) => {
+// GALAXY BOOKMARKS - DELETE (MongoDB Persistent)
+app.delete("/api/bookmarks/:id", async (req, res) => {
     const result = getSession(req);
     if (!result) {
         return res.status(401).json({ success: false, error: "Please login first." });
     }
     try {
-        const allBookmarks = loadBookmarks();
-        const userId = result.session.userId;
-        const list = allBookmarks[userId] || [];
-        const updated = list.filter(item => item.id !== req.params.id);
-
-        if (updated.length === list.length) {
+        const deleted = await account.deleteUserBookmark(result.session.userId, req.params.id);
+        if (!deleted) {
             return res.status(404).json({ success: false, error: "Bookmark not found." });
         }
-
-        allBookmarks[userId] = updated;
-        saveBookmarks(allBookmarks);
         res.json({ success: true, message: "Bookmark deleted successfully." });
     } catch (error) {
         res.status(500).json({ success: false, error: "Unable to delete bookmark." });
     }
 });
 
-// GALAXY BOOKMARKS - RENAME
-app.put("/api/bookmarks/:id", (req, res) => {
+// GALAXY BOOKMARKS - RENAME (MongoDB Persistent)
+app.put("/api/bookmarks/:id", async (req, res) => {
     const result = getSession(req);
     if (!result) {
         return res.status(401).json({ success: false, error: "Please login first." });
@@ -564,28 +525,23 @@ app.put("/api/bookmarks/:id", (req, res) => {
             return res.status(400).json({ success: false, error: "Title is required (maximum 150 characters)." });
         }
 
-        const allBookmarks = loadBookmarks();
-        const userId = result.session.userId;
-        const list = allBookmarks[userId] || [];
-        const bookmark = list.find(item => item.id === req.params.id);
-
-        if (!bookmark) {
+        const updated = await account.renameUserBookmark(result.session.userId, req.params.id, title);
+        if (!updated) {
             return res.status(404).json({ success: false, error: "Bookmark not found." });
         }
-
-        bookmark.title = title;
-        saveBookmarks(allBookmarks);
-        res.json({ success: true, message: "Bookmark renamed successfully.", bookmark: bookmark });
+        res.json({ success: true, message: "Bookmark renamed successfully.", bookmark: updated });
     } catch (error) {
         res.status(500).json({ success: false, error: "Unable to rename bookmark." });
     }
 });
 
 // GALAXY API STATUS
-app.get("/api/status", (req, res) => {
+app.get("/api/status", async (req, res) => {
+    const db = await account.getDb();
     res.json({
         project: "GALAXY",
         server: "Running",
+        database: db ? "MongoDB Atlas Connected" : "Local JSON Fallback",
         searchAPI: "Tavily Advanced Active (20+ Results, .gov.in Priority, Zero-Log Privacy)",
         accountAPI: "Active (Brevo OTP Enabled)"
     });
@@ -760,7 +716,6 @@ function getOfficialMatchScore(result, query) {
 
     let score = 0;
 
-    // Strong Priority Boost for Government & Official Domains (.gov.in / .nic.in)
     if (host.endsWith(".gov.in") || host.endsWith(".nic.in") || host.endsWith(".gov")) {
         score += 220;
     } else if (host.endsWith(".org.in") || host.endsWith(".ac.in") || host.endsWith(".edu.in") || host.endsWith(".org")) {
@@ -867,7 +822,6 @@ app.get("/api/web-search", async (req, res) => {
             return res.status(500).json({ error: "Tavily API key is missing in .env file" });
         }
 
-        // Detect government/scheme queries to boost official Indian portals
         const isGovtQuery = /\b(gov|govt|government|tn|tamil nadu|india|portal|scheme|patta|ec|ration|aadhaar|pan|epfo|gst|irctc|passport|voter|tneb|tnstc|esevai|certificate|scholarship|exam|tnpsc|upsc)\b/i.test(rawQuery);
 
         let tavilyBody = {
@@ -930,7 +884,6 @@ app.get("/api/web-search", async (req, res) => {
 
             const official = officialSites[normalizedQuery] || officialSites[cleanedQuery];
 
-            // Rank remaining results with strong .gov.in / .nic.in boost
             const rankedResults = formattedResults.map((item, index) => ({
                 item,
                 index,
@@ -1234,9 +1187,10 @@ app.get("/about", (req, res) => {
 // START GALAXY SERVER
 // ========================================
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
     console.log(`GALAXY Server running at http://localhost:${PORT}`);
-    console.log("GALAXY Account API: Active (Brevo OTP Enabled)");
+    await account.getDb();
+    console.log("GALAXY Account API: Active (MongoDB Atlas + Brevo OTP Enabled)");
     console.log("GALAXY Official & Govt Website Priority: Active");
     console.log("GALAXY Autocomplete & Rich Snippets: Active");
     console.log("GALAXY Lamp Inventory & Sales Billing API: Active");
