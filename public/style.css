@@ -363,9 +363,13 @@ body.is-scrolled .galaxy-nav .nav-right {
 /* HOME BRAND & LOGOS */
 .home-brand {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
-    gap: 28px;
+    gap: 24px;
+    width: 100%;
+    max-width: 100%;
     margin: 5px auto 0;
 }
 
@@ -373,6 +377,8 @@ body.is-scrolled .galaxy-nav .nav-right {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    min-width: 0;
 }
 
 .logo {
@@ -1196,15 +1202,34 @@ footer {
 @media (max-width: 850px) {
     .compact-header { height: 68px; padding: 8px 12px; }
     .compact-earth-wrapper, .compact-galaxy-wrapper { display: none; }
-    .home-brand { gap: 12px; }
-    .top-left-gk { font-size: 32px; margin-right: 6px; }
-    .logo { font-size: 38px; letter-spacing: 4px; }
-    .tagline { font-size: 14px; }
-    .home-earth-wrapper { width: 65px; height: 65px; }
-    .home-earth-wrapper::before, .home-earth-wrapper::after { width: 88px; height: 28px; }
-    .home-earth-area { width: 56px; height: 56px; }
-    .galaxy-wrapper { width: 68px; height: 68px; }
-    .galaxy-animation { width: 62px; height: 62px; }
+    .home-brand {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 8px;
+        margin: 4px auto 0;
+        overflow: hidden;
+    }
+    .brand-center {
+        flex: 0 1 auto;
+        min-width: 0;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .top-left-gk { font-size: 28px; margin-right: 4px; }
+    .logo { font-size: 26px; letter-spacing: 2px; line-height: 1.1; }
+    .tagline { font-size: 11px; margin-top: 3px; white-space: nowrap; }
+    .home-earth-wrapper { width: 46px; height: 46px; min-width: 46px; }
+    .home-earth-wrapper::before, .home-earth-wrapper::after { width: 62px; height: 18px; }
+    .home-earth-area { width: 40px; height: 40px; }
+    .galaxy-wrapper { width: 48px; height: 48px; min-width: 48px; }
+    .galaxy-animation { width: 44px; height: 44px; }
     .galaxy-nav { padding: 8px 10px; }
     .galaxy-nav .nav-item { padding: 7px 11px; font-size: 12px; }
     .weather-pill { padding: 7px 12px; font-size: 12px; }
@@ -1226,6 +1251,48 @@ footer {
 @media (max-width: 768px) {
     .container {
         padding-top: 84px;
+    }
+
+    .home-brand {
+        gap: 8px;
+        padding: 0 6px;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 1.5px;
+    }
+
+    .tagline {
+        font-size: 10.5px;
+    }
+
+    .home-earth-wrapper {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .home-earth-wrapper::before,
+    .home-earth-wrapper::after {
+        width: 56px;
+        height: 16px;
+    }
+
+    .home-earth-area {
+        width: 36px;
+        height: 36px;
+    }
+
+    .galaxy-wrapper {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+    }
+
+    .galaxy-animation {
+        width: 40px;
+        height: 40px;
     }
 
     .galaxy-nav {
