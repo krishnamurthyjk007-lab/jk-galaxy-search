@@ -694,11 +694,12 @@
       font-size: 12px !important;
     }
 
-    /* [Earth] + [GK GALAXY] + [Galaxy Logo] Perfect Alignment on Mobile */
+    /* [Earth] + [GK GALAXY] + [Galaxy Logo] Perfectly Centered on Mobile */
     header {
-      padding: 14px 6px 6px !important;
+      padding: 16px 12px 8px !important;
       margin-top: 0 !important;
-      overflow: hidden !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
     }
     .home-brand {
       display: flex !important;
@@ -706,59 +707,77 @@
       flex-wrap: nowrap !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 6px !important;
+      gap: 14px !important;
       width: 100% !important;
-      max-width: 100vw !important;
+      max-width: 100% !important;
       box-sizing: border-box !important;
+      padding: 0 6px !important;
+      margin: 0 auto !important;
     }
     .home-earth-wrapper,
     .home-earth-area {
-      width: 44px !important;
-      height: 44px !important;
-      min-width: 44px !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
       flex-shrink: 0 !important;
       position: relative !important;
       margin: 0 !important;
+      display: block !important;
     }
     .home-earth {
-      width: 38px !important;
-      height: 38px !important;
+      width: 40px !important;
+      height: 40px !important;
     }
     .brand-center {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
       flex: 0 1 auto !important;
       min-width: 0 !important;
       text-align: center !important;
-      z-index: 2 !important;
     }
     .hero-logo-row {
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 5px !important;
+      gap: 6px !important;
       white-space: nowrap !important;
     }
     .hero-gk-badge {
-      font-size: 24px !important;
+      font-size: 26px !important;
       line-height: 1.15 !important;
+      font-weight: 900 !important;
     }
     .logo {
-      font-size: 24px !important;
+      font-size: 26px !important;
       line-height: 1.15 !important;
+      font-weight: 900 !important;
     }
     .tagline {
-      font-size: 10.5px !important;
+      font-size: 11px !important;
       margin-top: 2px !important;
       white-space: nowrap !important;
     }
-    .galaxy-wrapper,
-    .galaxy-animation {
-      width: 48px !important;
-      height: 48px !important;
-      min-width: 48px !important;
+    .galaxy-wrapper {
+      display: block !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
       flex-shrink: 0 !important;
-      position: relative !important;
       margin: 0 !important;
+      pointer-events: none !important;
     }
+    .galaxy-animation {
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+    }
+    .galaxy-svg {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
     /* Compact & Sleek Mobile Search Bar */
     .search-box {
       width: 94% !important;
