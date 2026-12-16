@@ -46,7 +46,7 @@
 <link rel="apple-touch-icon" href="https://jk-galaxy-search.onrender.com/icon-192.png">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2026">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#050b24">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4642565872776149"
@@ -630,7 +630,7 @@
   }
 
   /* =========================================================
-     MOBILE RESPONSIVE FIX (NO OVERLAP, COMPACT SEARCH BAR & SCROLL HEADER)
+     MOBILE RESPONSIVE FIX (NO OVERLAP, CENTERED LOGO & SEARCH)
      ========================================================= */
   @media (max-width: 768px) {
     /* Remove any overlapping 'More ▼' button from style.css */
@@ -696,9 +696,10 @@
 
     /* [Earth] + [GK GALAXY] + [Galaxy Logo] Perfectly Centered on Mobile */
     header {
-      padding: 16px 12px 8px !important;
+      padding: 14px 8px 6px !important;
       margin-top: 0 !important;
       width: 100% !important;
+      overflow: hidden !important;
       box-sizing: border-box !important;
     }
     .home-brand {
@@ -707,26 +708,27 @@
       flex-wrap: nowrap !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 14px !important;
+      gap: 8px !important;
       width: 100% !important;
       max-width: 100% !important;
       box-sizing: border-box !important;
-      padding: 0 6px !important;
+      padding: 0 4px !important;
       margin: 0 auto !important;
     }
-    .home-earth-wrapper,
-    .home-earth-area {
-      width: 46px !important;
-      height: 46px !important;
-      min-width: 46px !important;
+    .home-earth-wrapper {
+      width: 42px !important;
+      height: 42px !important;
+      min-width: 42px !important;
       flex-shrink: 0 !important;
       position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
       margin: 0 !important;
-      display: block !important;
     }
-    .home-earth {
-      width: 40px !important;
-      height: 40px !important;
+    .home-earth-area {
+      width: 36px !important;
+      height: 36px !important;
     }
     .brand-center {
       display: flex !important;
@@ -741,37 +743,39 @@
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 6px !important;
+      gap: 5px !important;
       white-space: nowrap !important;
     }
     .hero-gk-badge {
-      font-size: 26px !important;
-      line-height: 1.15 !important;
+      font-size: 24px !important;
+      line-height: 1.1 !important;
       font-weight: 900 !important;
     }
     .logo {
-      font-size: 26px !important;
-      line-height: 1.15 !important;
+      font-size: 24px !important;
+      letter-spacing: 1.5px !important;
+      line-height: 1.1 !important;
       font-weight: 900 !important;
     }
     .tagline {
-      font-size: 11px !important;
-      margin-top: 2px !important;
+      font-size: 10.5px !important;
+      margin-top: 3px !important;
       white-space: nowrap !important;
     }
     .galaxy-wrapper {
-      display: block !important;
-      width: 46px !important;
-      height: 46px !important;
-      min-width: 46px !important;
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
       flex-shrink: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
       margin: 0 !important;
       pointer-events: none !important;
     }
     .galaxy-animation {
-      width: 46px !important;
-      height: 46px !important;
-      min-width: 46px !important;
+      width: 40px !important;
+      height: 40px !important;
     }
     .galaxy-svg {
       width: 100% !important;
@@ -828,7 +832,7 @@
       margin: 0 !important;
     }
 
-    /* Fix Compact Sticky Header on Mobile Scroll (Full Width Input + Centered Logo) */
+    /* Fix Compact Sticky Header on Mobile Scroll */
     .compact-header {
       flex-direction: column !important;
       align-items: stretch !important;
@@ -893,10 +897,43 @@
     max-width: 960px !important;
     margin: 12px auto 18px !important;
   }
+
   /* =========================================================
-     DESKTOP STICKY HEADER SEARCH BAR EXPANSION (PC >= 769px)
+     DESKTOP HERO & STICKY HEADER EXPANSION (PC >= 769px)
      ========================================================= */
   @media (min-width: 769px) {
+    .home-brand {
+      gap: 28px !important;
+    }
+    .home-earth-wrapper {
+      width: 115px !important;
+      height: 115px !important;
+      min-width: 115px !important;
+    }
+    .home-earth-area {
+      width: 102px !important;
+      height: 102px !important;
+    }
+    .hero-gk-badge {
+      font-size: 52px !important;
+    }
+    .logo {
+      font-size: 64px !important;
+      letter-spacing: 8px !important;
+    }
+    .tagline {
+      font-size: 18px !important;
+      margin-top: 6px !important;
+    }
+    .galaxy-wrapper {
+      width: 145px !important;
+      height: 145px !important;
+      min-width: 145px !important;
+    }
+    .galaxy-animation {
+      width: 140px !important;
+      height: 140px !important;
+    }
     .compact-header {
       gap: 16px !important;
       padding: 8px 20px !important;
@@ -1043,23 +1080,23 @@
 
 <div class="container">
     <!-- Minimalist Hero Section -->
-    <header>
-        <div class="home-brand">
-            <div class="home-earth-wrapper">
-                <div class="home-earth-area">
+    <header style="padding: 14px 8px 6px; width: 100%; overflow: hidden;">
+        <div class="home-brand" style="display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 100%; margin: 0 auto;">
+            <div class="home-earth-wrapper" style="width: 42px; height: 42px; min-width: 42px; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center;">
+                <div class="home-earth-area" style="width: 36px; height: 36px;">
                     <div class="home-earth"></div>
                 </div>
             </div>
-            <div class="brand-center">
-                <div class="hero-logo-row">
-                    <div class="hero-gk-badge">GK</div>
-                    <div class="logo">GALAXY</div>
+            <div class="brand-center" style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 1 auto; min-width: 0; text-align: center;">
+                <div class="hero-logo-row" style="display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;">
+                    <div class="hero-gk-badge" style="font-size: 24px; line-height: 1.1; font-weight: 900;">GK</div>
+                    <div class="logo" style="font-size: 24px; letter-spacing: 1.5px; line-height: 1.1;">GALAXY</div>
                 </div>
-                <div class="tagline">Explore Your Digital Universe</div>
+                <div class="tagline" style="font-size: 10.5px; margin-top: 3px; white-space: nowrap;">Explore Your Digital Universe</div>
             </div>
-            <div class="galaxy-wrapper" style="pointer-events: none;">
-                <div class="galaxy-animation">
-                    <svg class="galaxy-svg" viewBox="0 0 200 200">
+            <div class="galaxy-wrapper" style="width: 44px; height: 44px; min-width: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;">
+                <div class="galaxy-animation" style="width: 40px; height: 40px;">
+                    <svg class="galaxy-svg" viewBox="0 0 200 200" style="width: 100%; height: 100%;">
                         <defs>
                             <radialGradient id="armGrad1" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
@@ -2168,97 +2205,13 @@ function startGalaxyVoiceSearch() {
         deferredInstallPrompt = null;
         return;
       }
-      alert("GK GALAXY App Install:\n\n1. இந்த முகவரியை Google Chrome பிரவுசரில் திறக்கவும்.\n2. மேல் வலது மூலையில் உள்ள 3 புள்ளிகளை (⋮) அழுத்தி 'Install app' அல்லது 'Add to Home screen' தேர்ந்தெடுக்கவும்.");
+      alert("GK GALAXY App Install:\n\n1. இந்த முகவரியை Google Chrome பிரவுசரில் திறக்கவும்.\n2. மேல் வலது மூலையில் உள்ள 3 புள்ளிகளை (⋮) அழுத்தி 'Install app' அல்லது 'Add to Home screen' தேர்ந்தெெடுக்கவும்.");
     }
 
     const apkBtn = document.getElementById("apkDownloadBtn");
     const pwaBtn = document.getElementById("pwaInstallBtn");
     if (apkBtn) apkBtn.addEventListener("click", (e) => handleInstallClick(e, "android"));
     if (pwaBtn) pwaBtn.addEventListener("click", (e) => handleInstallClick(e, "pwa"));
-  /* =========================================================
-     FORCE CENTER ALIGNMENT: [Earth] + [GK GALAXY] + [Galaxy]
-     ========================================================= */
-  @media (max-width: 768px) {
-    header, header * {
-      box-sizing: border-box !important;
-    }
-    .home-brand {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 10px !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      padding: 4px 8px !important;
-      margin: 0 auto !important;
-      position: relative !important;
-    }
-    .home-earth-wrapper,
-    .home-earth-area,
-    .galaxy-wrapper,
-    .galaxy-animation {
-      position: static !important;
-      top: auto !important;
-      left: auto !important;
-      right: auto !important;
-      bottom: auto !important;
-      transform: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      width: 44px !important;
-      height: 44px !important;
-      min-width: 44px !important;
-      max-width: 44px !important;
-      flex: 0 0 44px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    .home-earth {
-      position: static !important;
-      transform: none !important;
-      width: 38px !important;
-      height: 38px !important;
-      margin: 0 !important;
-    }
-    .galaxy-svg {
-      width: 44px !important;
-      height: 44px !important;
-      display: block !important;
-    }
-    .brand-center {
-      position: static !important;
-      transform: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      flex: 0 1 auto !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-    }
-    .hero-logo-row {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 5px !important;
-      margin: 0 !important;
-    }
-    .hero-gk-badge,
-    .logo {
-      font-size: 25px !important;
-      line-height: 1.15 !important;
-      margin: 0 !important;
-    }
-    .tagline {
-      font-size: 10.5px !important;
-      margin: 2px 0 0 0 !important;
-      text-align: center !important;
-    }
-  }
 </script>
 
 </body>
