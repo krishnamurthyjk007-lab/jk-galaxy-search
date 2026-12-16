@@ -694,32 +694,71 @@
       font-size: 12px !important;
     }
 
-    /* Full Clear GK GALAXY Logo (Zero Clipping) */
+    /* [Earth] + [GK GALAXY] + [Galaxy Logo] Perfect Alignment on Mobile */
     header {
-      padding-top: 14px !important;
-      padding-bottom: 6px !important;
+      padding: 14px 6px 6px !important;
       margin-top: 0 !important;
+      overflow: hidden !important;
     }
     .home-brand {
-      gap: 8px !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
       align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      box-sizing: border-box !important;
+    }
+    .home-earth-wrapper,
+    .home-earth-area {
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      flex-shrink: 0 !important;
+      position: relative !important;
+      margin: 0 !important;
+    }
+    .home-earth {
+      width: 38px !important;
+      height: 38px !important;
+    }
+    .brand-center {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      text-align: center !important;
+      z-index: 2 !important;
     }
     .hero-logo-row {
-      gap: 6px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      white-space: nowrap !important;
     }
     .hero-gk-badge {
-      font-size: 30px !important;
+      font-size: 24px !important;
       line-height: 1.15 !important;
     }
     .logo {
-      font-size: 30px !important;
+      font-size: 24px !important;
       line-height: 1.15 !important;
     }
     .tagline {
-      font-size: 12px !important;
-      margin-top: 3px !important;
+      font-size: 10.5px !important;
+      margin-top: 2px !important;
+      white-space: nowrap !important;
     }
-
+    .galaxy-wrapper,
+    .galaxy-animation {
+      width: 48px !important;
+      height: 48px !important;
+      min-width: 48px !important;
+      flex-shrink: 0 !important;
+      position: relative !important;
+      margin: 0 !important;
+    }
     /* Compact & Sleek Mobile Search Bar */
     .search-box {
       width: 94% !important;
