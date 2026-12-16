@@ -2175,6 +2175,90 @@ function startGalaxyVoiceSearch() {
     const pwaBtn = document.getElementById("pwaInstallBtn");
     if (apkBtn) apkBtn.addEventListener("click", (e) => handleInstallClick(e, "android"));
     if (pwaBtn) pwaBtn.addEventListener("click", (e) => handleInstallClick(e, "pwa"));
+  /* =========================================================
+     FORCE CENTER ALIGNMENT: [Earth] + [GK GALAXY] + [Galaxy]
+     ========================================================= */
+  @media (max-width: 768px) {
+    header, header * {
+      box-sizing: border-box !important;
+    }
+    .home-brand {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 4px 8px !important;
+      margin: 0 auto !important;
+      position: relative !important;
+    }
+    .home-earth-wrapper,
+    .home-earth-area,
+    .galaxy-wrapper,
+    .galaxy-animation {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      max-width: 44px !important;
+      flex: 0 0 44px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .home-earth {
+      position: static !important;
+      transform: none !important;
+      width: 38px !important;
+      height: 38px !important;
+      margin: 0 !important;
+    }
+    .galaxy-svg {
+      width: 44px !important;
+      height: 44px !important;
+      display: block !important;
+    }
+    .brand-center {
+      position: static !important;
+      transform: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      flex: 0 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+    .hero-logo-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      margin: 0 !important;
+    }
+    .hero-gk-badge,
+    .logo {
+      font-size: 25px !important;
+      line-height: 1.15 !important;
+      margin: 0 !important;
+    }
+    .tagline {
+      font-size: 10.5px !important;
+      margin: 2px 0 0 0 !important;
+      text-align: center !important;
+    }
+  }
 </script>
 
 </body>
