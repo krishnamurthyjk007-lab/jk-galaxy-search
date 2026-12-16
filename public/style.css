@@ -1259,7 +1259,7 @@ footer {
     }
 
     .logo {
-        font-size: 23px;
+        font-size: 24px;
         letter-spacing: 1.5px;
     }
 
@@ -1318,20 +1318,17 @@ footer {
         flex-shrink: 0;
     }
 
-    /* Web, Images, Videos மட்டும் மேல் வரியில் சுருக்கமாகத் தெரிய */
     .galaxy-nav .nav-item {
         font-size: 11.5px;
         padding: 6px 9px;
         white-space: nowrap;
     }
 
-    /* மற்ற பட்டன்களை ஆரம்பத்தில் மறைத்து, Dropdown திறக்கும்போது மட்டும் காட்ட */
     .galaxy-nav:not(.mobile-menu-open) .nav-left > a.nav-item:nth-of-type(n+4),
     .galaxy-nav:not(.mobile-menu-open) .nav-right {
         display: none;
     }
 
-    /* வலது ஓரத்தில் பளிச்சென்று தெரியும் Arrow Dropdown பட்டன் */
     .galaxy-nav::after {
         content: "More ▼";
         display: inline-flex;
@@ -1350,7 +1347,6 @@ footer {
         margin-left: auto;
     }
 
-    /* Dropdown திறந்த நிலையில் இருக்கும்போது */
     .galaxy-nav.mobile-menu-open {
         flex-wrap: wrap;
         background: rgba(5, 11, 36, 0.96);
@@ -1388,7 +1384,6 @@ footer {
         margin-top: 8px;
     }
 
-    /* மொபைலில் Windows (.exe) பட்டனை மறைத்தல் */
     #winDownloadBtn {
         display: none !important;
     }
