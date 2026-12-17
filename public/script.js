@@ -60,7 +60,7 @@ function setSearch(type, button) {
 }
 
 // ========================================
-// FLOATING SIDE DOCK: LEFT (WhatsApp, Facebook) & RIGHT (GPay, PhonePe)
+// FLOATING SIDE DOCK: RIGHT (WhatsApp, Facebook, GPay, PhonePe)
 // ========================================
 function initFloatingQuickDock() {
     if (document.getElementById("gkFloatingStyles")) return;
