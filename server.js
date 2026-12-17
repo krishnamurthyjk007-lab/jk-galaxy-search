@@ -16,6 +16,35 @@ const PORT = process.env.PORT || 3001;
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
 
+// ========================================
+// GALAXY FAST IN-MEMORY CACHE (SPEED + CREDIT SAVER)
+// ========================================
+const searchCache = new Map();
+const suggestCache = new Map();
+const newsCache = new Map();
+
+const SEARCH_CACHE_TTL_MS = 10 * 60 * 1000;   // 10 minutes
+const SUGGEST_CACHE_TTL_MS = 30 * 60 * 1000;  // 30 minutes
+const NEWS_CACHE_TTL_MS = 15 * 60 * 1000;     // 15 minutes
+
+function getCache(map, key) {
+    const entry = map.get(key);
+    if (!entry) return null;
+    if (Date.now() > entry.expiresAt) {
+        map.delete(key);
+        return null;
+    }
+    return entry.data;
+}
+
+function setCache(map, key, data, ttlMs, maxItems = 250) {
+    if (map.size >= maxItems) {
+        const firstKey = map.keys().next().value;
+        map.delete(firstKey);
+    }
+    map.set(key, { data, expiresAt: Date.now() + ttlMs });
+}
+
 // GALAXY SEO: ROBOTS.TXT & SITEMAP.XML FOR GOOGLE SEARCH INDEXING (HIGH PRIORITY)
 app.get("/robots.txt", (req, res) => {
     res.setHeader("X-Robots-Tag", "all");
@@ -82,8 +111,8 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(express.static("public"));
-app.use(express.static(__dirname));
+app.use(express.static("public", { maxAge: "1h" }));
+app.use(express.static(__dirname, { maxAge: "1h" }));
 
 const DATA_FILE = path.join(__dirname, "inventory.json");
 const SALES_FILE = path.join(__dirname, "sales.json");
@@ -106,7 +135,6 @@ const OTP_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
 async function sendGalaxyEmail({ to, subject, text, html }) {
     const senderEmail = (process.env.SMTP_USER || "krishnamurthyjk007@gmail.com").trim();
 
-    // 1. Primary: Brevo HTTP API (1-second fast delivery on Render Free Tier)
     if (process.env.BREVO_API_KEY) {
         const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
             method: "POST",
@@ -131,7 +159,6 @@ async function sendGalaxyEmail({ to, subject, text, html }) {
         return true;
     }
 
-    // 2. Fallback: Gmail SMTP with 10s timeout
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
         throw new Error("Email service not configured (Add BREVO_API_KEY or SMTP_USER/SMTP_PASS in Render).");
     }
@@ -542,7 +569,7 @@ app.get("/api/status", async (req, res) => {
         project: "GALAXY",
         server: "Running",
         database: db ? "MongoDB Atlas Connected" : "Local JSON Fallback",
-        searchAPI: "Tavily Advanced Active (20+ Results, .gov.in Priority, Zero-Log Privacy)",
+        searchAPI: "Tavily Fast Mode + In-Memory Cache Active",
         accountAPI: "Active (Brevo OTP Enabled)"
     });
 });
@@ -806,7 +833,7 @@ function enrichSearchResult(item) {
 }
 
 // ========================================
-// GALAXY WEB, IMAGES & VIDEOS SEARCH (UPGRADED)
+// GALAXY WEB, IMAGES & VIDEOS SEARCH (FAST + CACHED)
 // ========================================
 
 app.get("/api/web-search", async (req, res) => {
@@ -818,6 +845,13 @@ app.get("/api/web-search", async (req, res) => {
             return res.status(400).json({ error: "Please enter a search query" });
         }
 
+        // Instant Cache Check (0ms response + saves Tavily credits)
+        const cacheKey = `${searchType || "web"}:${rawQuery.toLowerCase()}`;
+        const cachedPayload = getCache(searchCache, cacheKey);
+        if (cachedPayload) {
+            return res.json({ ...cachedPayload, cached: true });
+        }
+
         if (!process.env.TAVILY_API_KEY) {
             return res.status(500).json({ error: "Tavily API key is missing in .env file" });
         }
@@ -826,8 +860,8 @@ app.get("/api/web-search", async (req, res) => {
 
         let tavilyBody = {
             query: isGovtQuery ? `${rawQuery} official government website india` : rawQuery,
-            search_depth: "advanced",
-            max_results: 20,
+            search_depth: "basic", // Fast international-grade speed & 2x credit efficiency
+            max_results: 15,
             include_answer: true,
             include_images: false
         };
@@ -941,14 +975,17 @@ app.get("/api/web-search", async (req, res) => {
             item.category.toLowerCase().includes(qLower)
         );
 
-        res.json({
+        const payload = {
             project: "GALAXY",
             query: rawQuery,
             type: searchType || "web",
             answer: data.answer || null,
             localStock: matchingStock,
             results: formattedResults
-        });
+        };
+
+        setCache(searchCache, cacheKey, payload, SEARCH_CACHE_TTL_MS, 200);
+        res.json(payload);
     } catch (error) {
         console.error("GALAXY Search Error:", error);
         res.status(500).json({ error: "Search server error", message: error.message });
@@ -956,12 +993,18 @@ app.get("/api/web-search", async (req, res) => {
 });
 
 // ========================================
-// GALAXY LIVE NEWS FEED API
+// GALAXY LIVE NEWS FEED API (CACHED)
 // ========================================
 
 app.get("/api/news", async (req, res) => {
     try {
         const category = String(req.query.cat || "India Technology Space News").trim();
+        const cacheKey = category.toLowerCase();
+        const cachedNews = getCache(newsCache, cacheKey);
+        if (cachedNews) {
+            return res.json(cachedNews);
+        }
+
         if (!process.env.TAVILY_API_KEY) {
             return res.json({ articles: [] });
         }
@@ -985,7 +1028,9 @@ app.get("/api/news", async (req, res) => {
         }
 
         const data = await response.json();
-        res.json({ articles: data.results || [] });
+        const payload = { articles: data.results || [] };
+        setCache(newsCache, cacheKey, payload, NEWS_CACHE_TTL_MS, 50);
+        res.json(payload);
     } catch (error) {
         console.log("GALAXY News Error:", error.message);
         res.json({ articles: [] });
@@ -993,7 +1038,7 @@ app.get("/api/news", async (req, res) => {
 });
 
 // ========================================
-// GALAXY LIVE SEARCH AUTOCOMPLETE API
+// GALAXY LIVE SEARCH AUTOCOMPLETE API (CACHED)
 // ========================================
 
 app.get("/api/suggest", async (req, res) => {
@@ -1001,6 +1046,12 @@ app.get("/api/suggest", async (req, res) => {
         const q = String(req.query.q || "").trim();
         if (q.length < 3) {
             return res.json({ suggestions: [] });
+        }
+
+        const cacheKey = q.toLowerCase();
+        const cachedSuggest = getCache(suggestCache, cacheKey);
+        if (cachedSuggest) {
+            return res.json(cachedSuggest);
         }
 
         let localMatches = [];
@@ -1028,7 +1079,9 @@ app.get("/api/suggest", async (req, res) => {
         }
 
         const combined = Array.from(new Set([...localMatches, ...liveSuggestions])).slice(0, 8);
-        res.json({ suggestions: combined });
+        const payload = { suggestions: combined };
+        setCache(suggestCache, cacheKey, payload, SUGGEST_CACHE_TTL_MS, 300);
+        res.json(payload);
     } catch (error) {
         res.json({ suggestions: [] });
     }
@@ -1191,6 +1244,7 @@ app.listen(PORT, async () => {
     console.log(`GALAXY Server running at http://localhost:${PORT}`);
     await account.getDb();
     console.log("GALAXY Account API: Active (MongoDB Atlas + Brevo OTP Enabled)");
+    console.log("GALAXY Fast Search & In-Memory Cache: Active");
     console.log("GALAXY Official & Govt Website Priority: Active");
     console.log("GALAXY Autocomplete & Rich Snippets: Active");
     console.log("GALAXY Lamp Inventory & Sales Billing API: Active");
