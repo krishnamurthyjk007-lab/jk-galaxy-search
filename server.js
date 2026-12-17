@@ -25,7 +25,7 @@ app.get("/robots.txt", (req, res) => {
 `User-agent: *
 Allow: /
 
-Sitemap: https://jk-galaxy-search.onrender.com/sitemap.xml`
+Sitemap: https://gkgalaxysearch.in/sitemap.xml`
     );
 });
 
@@ -37,22 +37,22 @@ app.get("/sitemap.xml", (req, res) => {
 `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jk-galaxy-search.onrender.com/</loc>
+    <loc>https://gkgalaxysearch.in/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jk-galaxy-search.onrender.com/inventory</loc>
+    <loc>https://gkgalaxysearch.in/inventory</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jk-galaxy-search.onrender.com/business.html</loc>
+    <loc>https://gkgalaxysearch.in/business.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jk-galaxy-search.onrender.com/about</loc>
+    <loc>https://gkgalaxysearch.in/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -60,18 +60,18 @@ app.get("/sitemap.xml", (req, res) => {
     );
 });
 
-// GALAXY CONTENT SECURITY POLICY & GOOGLE BOT ALLOW HEADER
+// GALAXY CONTENT SECURITY POLICY & GOOGLE BOT ALLOW HEADER (FIXED)
 app.use((req, res, next) => {
     res.setHeader("X-Robots-Tag", "all");
     res.setHeader(
         "Content-Security-Policy",
         [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://www.googletagservices.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
+            "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://www.googletagservices.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://cdnjs.cloudflare.com",
             "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
             "img-src 'self' data: blob: https:",
             "font-src 'self' data: https://cdnjs.cloudflare.com",
-            "connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com https://inputtools.google.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
+            "connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://www.google.com https://inputtools.google.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://thirukkural-api.vercel.app https://api.github.com https://cdnjs.cloudflare.com",
             "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
             "object-src 'none'",
             "base-uri 'self'",
