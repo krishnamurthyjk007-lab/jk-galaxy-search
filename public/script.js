@@ -1,4 +1,4 @@
-﻿let galaxySearchMode = "";
+let galaxySearchMode = "";
 const searchInput = document.getElementById("searchInput");
 const suggestionsBox = document.getElementById("suggestions");
 const compactHeader = document.getElementById("compactHeader");
@@ -57,6 +57,130 @@ function setSearch(type, button) {
     if (searchInput.value.trim() !== "") {
         galaxyForm.requestSubmit();
     }
+}
+
+// ========================================
+// FLOATING SIDE DOCK: LEFT (WhatsApp, Facebook) & RIGHT (GPay, PhonePe)
+// ========================================
+function initFloatingQuickDock() {
+    if (document.getElementById("gkFloatingStyles")) return;
+
+    const style = document.createElement("style");
+    style.id = "gkFloatingStyles";
+    style.textContent = `
+        .gk-float-dock {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 9990;
+        }
+        .gk-float-left { left: 16px; }
+        .gk-float-right { right: 16px; }
+
+        .gk-float-btn {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .gk-float-btn:hover {
+            transform: scale(1.14);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.55);
+        }
+        .gk-float-btn::after {
+            content: attr(data-label);
+            position: absolute;
+            white-space: nowrap;
+            background: rgba(15, 23, 42, 0.92);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .gk-float-left .gk-float-btn::after {
+            left: 58px;
+            transform: translateX(-6px);
+        }
+        .gk-float-right .gk-float-btn::after {
+            right: 58px;
+            transform: translateX(6px);
+        }
+        .gk-float-btn:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .gk-wa { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .gk-fb { background: linear-gradient(135deg, #1877F2, #0C56B5); }
+        .gk-gpay { background: #ffffff; color: #1f2937; font-size: 13px; letter-spacing: -0.3px; }
+        .gk-phonepe { background: linear-gradient(135deg, #5f259f, #421475); font-size: 17px; }
+
+        @media (max-width: 768px) {
+            .gk-float-dock {
+                top: auto;
+                bottom: 18px;
+                transform: none;
+                gap: 10px;
+            }
+            .gk-float-left { left: 10px; }
+            .gk-float-right { right: 10px; }
+            .gk-float-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+            .gk-gpay { font-size: 11px; }
+            .gk-phonepe { font-size: 15px; }
+            .gk-float-btn::after { display: none; }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Left Dock: WhatsApp & Facebook
+    const leftDock = document.createElement("div");
+    leftDock.className = "gk-float-dock gk-float-left";
+    leftDock.innerHTML = `
+        <a href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-wa" data-label="WhatsApp Web" title="WhatsApp Web">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-fb" data-label="Facebook" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+    `;
+
+    // Right Dock: Google Pay & PhonePe
+    const rightDock = document.createElement("div");
+    rightDock.className = "gk-float-dock gk-float-right";
+    rightDock.innerHTML = `
+        <a href="https://pay.google.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-gpay" data-label="Google Pay (GPay)" title="Google Pay (GPay)">
+            <span style="font-weight:900;"><span style="color:#4285F4;">G</span><span style="color:#1f2937;">Pay</span></span>
+        </a>
+        <a href="https://www.phonepe.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-phonepe" data-label="PhonePe" title="PhonePe">
+            <span style="font-weight:900;">पे</span>
+        </a>
+    `;
+
+    document.body.appendChild(leftDock);
+    document.body.appendChild(rightDock);
 }
 
 // LIVE WEATHER WIDGET LOGIC
@@ -275,8 +399,9 @@ window.addEventListener("scroll", function () {
     if (suggestionsBox.innerHTML !== "") positionSuggestionsBox();
 });
 
-// GALAXY SMART AUTO SUGGESTIONS (Triggers on 3+ characters) + KEYBOARD NAVIGATION
+// GALAXY SMART AUTO SUGGESTIONS (DEBOUNCED + ABORT CONTROLLER)
 let suggestTimer = null;
+let suggestAbortController = null;
 let selectedSuggestIndex = -1;
 
 function positionSuggestionsBox() {
@@ -331,6 +456,10 @@ searchInput.addEventListener("input", function () {
     const text = rawText.toLowerCase();
 
     clearTimeout(suggestTimer);
+    if (suggestAbortController) {
+        suggestAbortController.abort();
+        suggestAbortController = null;
+    }
 
     if (text.length < 3) {
         suggestionsBox.innerHTML = "";
@@ -351,9 +480,13 @@ searchInput.addEventListener("input", function () {
 
     renderSuggestionList(instantMatches, rawText);
 
+    // 300ms Debounce + Abort previous pending request
     suggestTimer = setTimeout(async () => {
         try {
-            const res = await fetch(`/api/suggest?q=${encodeURIComponent(rawText)}`);
+            suggestAbortController = new AbortController();
+            const res = await fetch(`/api/suggest?q=${encodeURIComponent(rawText)}`, {
+                signal: suggestAbortController.signal
+            });
             if (!res.ok) return;
             const data = await res.json();
             if (searchInput.value.trim().toLowerCase() === text && Array.isArray(data.suggestions) && data.suggestions.length > 0) {
@@ -361,7 +494,7 @@ searchInput.addEventListener("input", function () {
                 renderSuggestionList(merged, rawText);
             }
         } catch (e) {}
-    }, 200);
+    }, 300);
 });
 
 searchInput.addEventListener("keydown", function (e) {
@@ -412,6 +545,9 @@ document.addEventListener("click", (e) => {
 galaxyForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     suggestionsBox.innerHTML = "";
+    clearTimeout(suggestTimer);
+    if (suggestAbortController) suggestAbortController.abort();
+
     let query = searchInput.value.trim();
     if (!query) return;
 
@@ -474,7 +610,7 @@ galaxyForm.addEventListener("submit", async function (event) {
             return;
         }
 
-        resultsCount.textContent = `Found ${data.results.length} results for "${query}"`;
+        resultsCount.textContent = `Found ${data.results.length} results for "${query}"${data.cached ? " (Instant)" : ""}`;
 
         if (galaxySearchMode === "isch") {
             const grid = document.createElement("div");
@@ -643,6 +779,7 @@ function clearHistory() {
 }
 
 // Initialize on load
+initFloatingQuickDock();
 loadLiveWeather();
 renderShortcuts();
 showHistory();
