@@ -60,7 +60,7 @@ function setSearch(type, button) {
 }
 
 // ========================================
-// FLOATING SIDE DOCK: RIGHT (WhatsApp, Facebook, GPay, PhonePe)
+// FLOATING SIDE DOCK: RIGHT SIDE (WhatsApp, Facebook, GPay, PhonePe)
 // ========================================
 function initFloatingQuickDock() {
     if (document.getElementById("gkFloatingStyles")) return;
@@ -71,14 +71,13 @@ function initFloatingQuickDock() {
         .gk-float-dock {
             position: fixed;
             top: 50%;
+            right: 16px;
             transform: translateY(-50%);
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             z-index: 9990;
         }
-        .gk-float-left { left: 16px; }
-        .gk-float-right { right: 16px; }
 
         .gk-float-btn {
             position: relative;
@@ -104,6 +103,7 @@ function initFloatingQuickDock() {
         .gk-float-btn::after {
             content: attr(data-label);
             position: absolute;
+            right: 58px;
             white-space: nowrap;
             background: rgba(15, 23, 42, 0.92);
             color: #ffffff;
@@ -113,16 +113,9 @@ function initFloatingQuickDock() {
             border-radius: 8px;
             opacity: 0;
             pointer-events: none;
+            transform: translateX(6px);
             transition: opacity 0.2s ease, transform 0.2s ease;
             border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-        .gk-float-left .gk-float-btn::after {
-            left: 58px;
-            transform: translateX(-6px);
-        }
-        .gk-float-right .gk-float-btn::after {
-            right: 58px;
-            transform: translateX(6px);
         }
         .gk-float-btn:hover::after {
             opacity: 1;
@@ -138,11 +131,10 @@ function initFloatingQuickDock() {
             .gk-float-dock {
                 top: auto;
                 bottom: 18px;
+                right: 10px;
                 transform: none;
                 gap: 10px;
             }
-            .gk-float-left { left: 10px; }
-            .gk-float-right { right: 10px; }
             .gk-float-btn {
                 width: 42px;
                 height: 42px;
@@ -155,22 +147,16 @@ function initFloatingQuickDock() {
     `;
     document.head.appendChild(style);
 
-    // Left Dock: WhatsApp & Facebook
-    const leftDock = document.createElement("div");
-    leftDock.className = "gk-float-dock gk-float-left";
-    leftDock.innerHTML = `
+    // Right Dock: All 4 Icons Stacked Vertically
+    const rightDock = document.createElement("div");
+    rightDock.className = "gk-float-dock";
+    rightDock.innerHTML = `
         <a href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-wa" data-label="WhatsApp Web" title="WhatsApp Web">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
         <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-fb" data-label="Facebook" title="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
         </a>
-    `;
-
-    // Right Dock: Google Pay & PhonePe
-    const rightDock = document.createElement("div");
-    rightDock.className = "gk-float-dock gk-float-right";
-    rightDock.innerHTML = `
         <a href="https://pay.google.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-gpay" data-label="Google Pay (GPay)" title="Google Pay (GPay)">
             <span style="font-weight:900;"><span style="color:#4285F4;">G</span><span style="color:#1f2937;">Pay</span></span>
         </a>
@@ -179,10 +165,8 @@ function initFloatingQuickDock() {
         </a>
     `;
 
-    document.body.appendChild(leftDock);
     document.body.appendChild(rightDock);
 }
-
 // LIVE WEATHER WIDGET LOGIC
 async function loadLiveWeather() {
     const city = localStorage.getItem("galaxyWeatherCity") || "Chennai";
