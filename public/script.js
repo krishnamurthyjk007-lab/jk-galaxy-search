@@ -131,17 +131,17 @@ function initFloatingQuickDock() {
             .gk-float-dock {
                 top: auto;
                 bottom: 18px;
-                right: 10px;
+                right: 6px;
                 transform: none;
-                gap: 10px;
+                gap: 8px;
             }
             .gk-float-btn {
-                width: 42px;
-                height: 42px;
-                font-size: 18px;
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
             }
-            .gk-gpay { font-size: 11px; }
-            .gk-phonepe { font-size: 15px; }
+            .gk-gpay { font-size: 9px; }
+            .gk-phonepe { font-size: 13px; }
             .gk-float-btn::after { display: none; }
         }
     `;
@@ -158,8 +158,8 @@ function initFloatingQuickDock() {
             <i class="fa-brands fa-facebook-f"></i>
         </a>
         <a href="https://pay.google.com/about/" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-gpay" data-label="Google Pay (GPay)" title="Google Pay (GPay)">
-    <span style="font-weight:900;"><span style="color:#4285F4;">G</span><span style="color:#1f2937;">Pay</span></span>
-</a>
+            <span style="font-weight:900;"><span style="color:#4285F4;">G</span><span style="color:#1f2937;">Pay</span></span>
+        </a>
         <a href="https://www.phonepe.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-phonepe" data-label="PhonePe" title="PhonePe">
             <span style="font-weight:900;">पे</span>
         </a>
@@ -167,6 +167,7 @@ function initFloatingQuickDock() {
 
     document.body.appendChild(rightDock);
 }
+
 // LIVE WEATHER WIDGET LOGIC
 async function loadLiveWeather() {
     const city = localStorage.getItem("galaxyWeatherCity") || "Chennai";
