@@ -151,16 +151,16 @@ function initFloatingQuickDock() {
     const rightDock = document.createElement("div");
     rightDock.className = "gk-float-dock";
     rightDock.innerHTML = `
-        <a href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-wa" data-label="WhatsApp Web" title="WhatsApp Web">
+        <a href="https://api.whatsapp.com/" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-wa" data-label="WhatsApp" title="WhatsApp">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
         <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-fb" data-label="Facebook" title="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
         </a>
-       <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-gpay" data-label="Google Pay (GPay)" title="Google Pay (GPay)">
-    <span style="font-weight:900;"><span style="color:#4285F4;">G</span><span style="color:#1f2937;">Pay</span></span>
-</a>
-        <a href="https://www.phonepe.com" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-phonepe" data-label="PhonePe" title="PhonePe">
+        <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-gpay" data-label="Google Pay (GPay)" title="Google Pay (GPay)">
+            <span style="font-weight:900;"><span style="color:#4285F4;">G</span><span style="color:#1f2937;">Pay</span></span>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.phonepe.app" target="_blank" rel="noopener noreferrer" class="gk-float-btn gk-phonepe" data-label="PhonePe" title="PhonePe">
             <span style="font-weight:900;">पे</span>
         </a>
     `;
