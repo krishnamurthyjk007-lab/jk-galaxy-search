@@ -45,7 +45,7 @@ function setCache(map, key, data, ttlMs, maxItems = 250) {
     map.set(key, { data, expiresAt: Date.now() + ttlMs });
 }
 
-// GALAXY SEO: ROBOTS.TXT & SITEMAP.XML FOR GOOGLE SEARCH INDEXING (HIGH PRIORITY)
+// GALAXY SEO: ROBOTS.TXT, SITEMAP.XML & ADS.TXT FOR GOOGLE (HIGH PRIORITY)
 app.get("/robots.txt", (req, res) => {
     res.setHeader("X-Robots-Tag", "all");
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
@@ -87,6 +87,13 @@ app.get("/sitemap.xml", (req, res) => {
   </url>
 </urlset>`
     );
+});
+
+app.get("/ads.txt", (req, res) => {
+    res.setHeader("X-Robots-Tag", "all");
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.type("text/plain");
+    res.send("google.com, pub-4642565872776149, DIRECT, f08c47fec0942fa0");
 });
 
 // GALAXY CONTENT SECURITY POLICY & GOOGLE BOT ALLOW HEADER (FIXED)
