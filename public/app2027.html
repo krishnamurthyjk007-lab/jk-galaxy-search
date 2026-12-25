@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GK GALAXY 2027 — Next-Gen 3D Glass Smart Hub</title>
+    <title>GK GALAXY App — 2027 Smart Hub</title>
     <meta name="theme-color" content="#050814">
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest-app.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             margin: 0;
-            padding: 0 0 110px 0;
+            padding: 0 0 100px 0;
             font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
             color: var(--text-main);
             background: #050814;
@@ -38,7 +38,7 @@
         }
         .top-bar {
             position: sticky; top: 0; z-index: 100;
-            backdrop-filter: blur(20px); background: rgba(5, 8, 20, 0.72);
+            backdrop-filter: blur(20px); background: rgba(5, 8, 20, 0.78);
             border-bottom: 1px solid var(--glass-border); padding: 12px 18px;
         }
         .top-inner {
@@ -50,10 +50,10 @@
             width: 42px; height: 42px; border-radius: 14px;
             background: linear-gradient(145deg, #2563eb, #0d9488);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 16px;
+            font-weight: 800; font-size: 16px; flex-shrink: 0;
             box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45), inset 0 2px 3px rgba(255,255,255,0.5);
         }
-        .brand h1 { margin: 0; font-size: 16px; font-weight: 800; }
+        .brand h1 { margin: 0; font-size: 16px; font-weight: 800; white-space: nowrap; }
         .brand h1 span {
             background: linear-gradient(90deg, #38bdf8, #2dd4bf);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -73,27 +73,27 @@
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 8px; font-size: 12px;
         }
-        .search-hero { text-align: center; padding: 16px 12px 10px 12px; }
+        .search-hero { text-align: center; padding: 14px 8px 10px 8px; }
         .search-hero h2 {
             margin: 0 0 6px 0; font-size: clamp(20px, 3.2vw, 28px); font-weight: 800;
             background: linear-gradient(90deg, #fff, #7dd3fc, #5eead4);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .search-hero p { margin: 0 0 18px 0; font-size: 13px; color: var(--text-muted); }
+        .search-hero p { margin: 0 0 16px 0; font-size: 13px; color: var(--text-muted); }
         .glass-search-bar {
-            max-width: 760px; margin: 0 auto 14px auto;
+            max-width: 760px; width: 100%; margin: 0 auto 14px auto;
             display: flex; align-items: center; gap: 8px;
             background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.28);
-            backdrop-filter: blur(22px); border-radius: 22px; padding: 7px 10px 7px 18px;
+            backdrop-filter: blur(22px); border-radius: 22px; padding: 7px 10px 7px 16px;
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
         }
         .glass-search-bar input {
-            flex: 1; background: transparent; border: none; outline: none;
+            flex: 1; min-width: 0; background: transparent; border: none; outline: none;
             color: #fff; font-size: 15px; font-family: inherit; padding: 10px 0;
         }
         .glass-search-bar input::placeholder { color: #cbd5e1; }
         .btn-3d-round {
-            width: 44px; height: 44px; border-radius: 15px;
+            width: 44px; height: 44px; border-radius: 15px; flex-shrink: 0;
             border: 1px solid rgba(255,255,255,0.35);
             background: linear-gradient(145deg, rgba(56,189,248,0.45), rgba(37,99,235,0.65));
             color: #fff; font-size: 18px; cursor: pointer;
@@ -101,22 +101,22 @@
         .btn-3d-round.listening { background: #f43f5e; animation: pulse 1s infinite; }
         @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
         .btn-3d-search {
-            background: linear-gradient(145deg, #0d9488, #2563eb);
+            background: linear-gradient(145deg, #0d9488, #2563eb); flex-shrink: 0;
             border: 1px solid rgba(255,255,255,0.35); color: #fff;
             font-weight: 700; font-size: 13px; padding: 11px 18px; border-radius: 15px; cursor: pointer;
         }
-        .quick-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .quick-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
         .q-tag {
             background: var(--glass-bg); border: 1px solid var(--glass-border);
             color: #e2e8f0; font-size: 12px; padding: 6px 12px; border-radius: 18px; cursor: pointer;
         }
         #smartResultPanel, #adminPanel {
-            display: none; margin: 0 auto 26px auto; max-width: 980px;
-            background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.45);
-            backdrop-filter: blur(22px); border-radius: 22px; padding: 20px;
+            display: none; margin: 0 auto 24px auto; max-width: 980px;
+            background: rgba(15, 23, 42, 0.90); border: 1px solid rgba(56, 189, 248, 0.45);
+            backdrop-filter: blur(22px); border-radius: 22px; padding: 18px;
         }
         .res-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-        .res-header h3 { margin: 0; font-size: 17px; color: #7dd3fc; }
+        .res-header h3 { margin: 0; font-size: 16px; color: #7dd3fc; }
         .live-badge {
             background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(34, 197, 94, 0.5);
             color: #86efac; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
@@ -143,15 +143,15 @@
         }
 
         .section-title { font-size: 15px; font-weight: 700; color: #e2e8f0; margin: 22px 0 12px 4px; }
-        .glass-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 14px; }
+        .glass-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; }
         .icon-3d-tile {
             background: linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 100%);
             border: 1px solid var(--glass-border); border-top: 1px solid var(--glass-highlight);
-            backdrop-filter: blur(18px); border-radius: 22px;
-            padding: 16px 10px 14px 10px; text-align: center;
+            backdrop-filter: blur(18px); border-radius: 20px;
+            padding: 14px 8px 12px 8px; text-align: center;
             text-decoration: none; color: #fff; cursor: pointer;
-            box-shadow: 0 12px 26px rgba(0,0,0,0.38);
-            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.36);
+            display: flex; flex-direction: column; align-items: center; gap: 7px;
             transition: transform 0.16s, border-color 0.2s;
         }
         .icon-3d-tile:hover { transform: translateY(-4px) scale(1.03); border-color: rgba(125,211,252,0.65); }
@@ -159,34 +159,65 @@
         .icon-3d-tile span { font-size: 10.5px; color: #cbd5e1; }
 
         .logo-box {
-            width: 56px; height: 56px; border-radius: 16px; background: #ffffff;
-            display: flex; align-items: center; justify-content: center; padding: 8px;
+            width: 54px; height: 54px; border-radius: 16px; background: #ffffff;
+            display: flex; align-items: center; justify-content: center; padding: 7px;
             box-shadow: 0 8px 18px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.8);
             overflow: hidden;
         }
         .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-        .logo-box.sos-orb { background: linear-gradient(145deg, #ef4444, #991b1b); color:#fff; font-size:26px; }
+        .logo-box.full-img { padding: 0; }
+        .logo-box.full-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+        .logo-box.sos-orb { background: linear-gradient(145deg, #ef4444, #991b1b); color:#fff; font-size:24px; }
 
         .glass-dock {
-            position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
-            z-index: 200; display: flex; gap: 8px;
-            background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(22px);
-            border: 1px solid rgba(255,255,255,0.24); border-radius: 26px;
-            padding: 8px 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+            position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+            z-index: 200; display: flex; gap: 6px;
+            background: rgba(15, 23, 42, 0.90); backdrop-filter: blur(22px);
+            border: 1px solid rgba(255,255,255,0.24); border-radius: 24px;
+            padding: 7px 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);
         }
         .dock-btn {
             background: transparent; border: none; color: #cbd5e1;
-            font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 18px;
+            font-size: 10.5px; font-weight: 600; padding: 5px 12px; border-radius: 16px;
             cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
         }
         .dock-btn:hover, .dock-btn.active { background: rgba(56, 189, 248, 0.2); color: #fff; }
-        .dock-btn .ico { font-size: 18px; }
-        .footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 32px; padding: 12px; }
-        .footer a { color: var(--neon-blue); text-decoration: none; font-weight: 600; margin: 0 6px; }
+        .dock-btn .ico { font-size: 17px; }
+        .footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 28px; padding: 12px; }
+        .footer a { color: var(--neon-blue); text-decoration: none; font-weight: 600; margin: 0 4px; }
 
         @media (min-width: 768px) {
-            body { padding-bottom: 40px; }
+            body { padding-bottom: 36px; }
             .glass-dock { display: none; }
+        }
+
+        /* மொபைல் திரையில் Compact 3-Icon வடிவம் & Search Bar சரிசெய்தல் */
+        @media (max-width: 767px) {
+            .top-bar { padding: 10px 12px; }
+            .brand-3d { width: 36px; height: 36px; font-size: 14px; border-radius: 12px; }
+            .brand h1 { font-size: 14px; }
+            .brand p { font-size: 9px; }
+            .glass-pill-btn { padding: 6px 9px; font-size: 10.5px; }
+
+            .container { padding: 12px 10px; }
+            .gemini-banner { padding: 9px 12px; font-size: 11px; margin-bottom: 12px; }
+            .search-hero { padding: 8px 4px 6px 4px; }
+            .search-hero h2 { font-size: 19px; }
+            .search-hero p { font-size: 11.5px; margin-bottom: 12px; }
+
+            .glass-search-bar { padding: 5px 6px 5px 12px; gap: 6px; border-radius: 18px; }
+            .glass-search-bar input { font-size: 13px; padding: 8px 0; }
+            .btn-3d-round { width: 36px; height: 36px; border-radius: 12px; font-size: 15px; }
+            .btn-3d-search { padding: 9px 12px; font-size: 12px; border-radius: 12px; }
+
+            .q-tag { font-size: 11px; padding: 5px 10px; }
+            .section-title { font-size: 13.5px; margin: 16px 0 8px 2px; }
+            .glass-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .icon-3d-tile { padding: 10px 4px 9px 4px; border-radius: 16px; gap: 5px; }
+            .logo-box { width: 44px; height: 44px; border-radius: 12px; padding: 6px; }
+            .logo-box.full-img img { border-radius: 12px; }
+            .icon-3d-tile strong { font-size: 11px; }
+            .icon-3d-tile span { font-size: 9px; line-height: 1.15; }
         }
     </style>
 </head>
@@ -199,7 +230,7 @@
             <div class="brand-3d">GK</div>
             <div>
                 <h1>GK GALAXY <span>2027</span></h1>
-                <p id="hdrSub">3D Glass Smart Hub • Local & Global Bridge</p>
+                <p id="hdrSub">Smart Hub • Local & Global Bridge</p>
             </div>
         </div>
         <div class="top-actions">
@@ -212,9 +243,10 @@
 
 <main class="container">
     <div class="gemini-banner">
-    <div>🚀 <strong>GK GALAXY 2027</strong> — உங்கள் ஸ்மார்ட் உள்ளூர் தேடல் & சேவைகள்</div>
-    <div style="color:#86efac; font-weight:700;">● வேகமானது & நேரலை &nbsp; ● 24×7 தயார்</div>
-</div>
+        <div>🚀 <strong>GK GALAXY 2027</strong> — உங்கள் ஸ்மார்ட் உள்ளூர் தேடல் & சேவைகள்</div>
+        <div style="color:#86efac; font-weight:700;">● வேகமானது & நேரலை &nbsp; ● 24×7 தயார்</div>
+    </div>
+
     <!-- Admin Panel (PIN: 2037) -->
     <section id="adminPanel">
         <div class="res-header">
@@ -252,7 +284,7 @@
         <p id="heroSub">Example: Briyani, Betacap, Apollo Pharmacy, Metro Ticket, CCTV, Solar — Smart Live Bridge!</p>
 
         <div class="glass-search-bar">
-            <input type="text" id="smartQuery" placeholder="Type food, medicine, shop or tap mic..." onkeydown="if(event.key==='Enter') runSmartSearch()">
+            <input type="text" id="smartQuery" placeholder="Type food, medicine, shop..." onkeydown="if(event.key==='Enter') runSmartSearch()">
             <button class="btn-3d-round" id="micBtn" onclick="startVoice()" title="Voice Search">🎤</button>
             <button class="btn-3d-search" onclick="runSmartSearch()" id="searchBtnTxt">Search</button>
         </div>
@@ -283,23 +315,22 @@
             <span data-en="CMRL Live" data-ta="நேரடி டிக்கெட்">CMRL Live</span>
         </div>
         <div class="icon-3d-tile" onclick="openWaOrder('CCTV Installation & Service')">
-    <div class="logo-box" style="padding:0;">
-        <img src="cctv.png" onerror="this.src='https://img.icons8.com/color/96/dome-camera.png'" alt="CCTV" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
-    </div>
-    <strong>CCTV Service</strong>
-    <span data-en="GK Galaxy Direct" data-ta="நேரடி சேவை">GK Galaxy Direct</span>
-</div>
-
-<div class="icon-3d-tile" onclick="openWaOrder('Solar Panel & Inverter Battery')">
-    <div class="logo-box" style="padding:0;">
-        <img src="solar.jpg" onerror="this.src='https://img.icons8.com/color/96/solar-panel.png'" alt="Solar" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
-    </div>
-    <strong>Solar & Battery</strong>
-    <span data-en="Home Setup" data-ta="வீட்டு அமைப்பு">Home Setup</span>
-</div>
+            <div class="logo-box full-img">
+                <img src="cctv.png" onerror="this.src='https://img.icons8.com/color/96/dome-camera.png'" alt="CCTV">
+            </div>
+            <strong>CCTV Service</strong>
+            <span data-en="GK Galaxy Direct" data-ta="நேரடி சேவை">GK Galaxy Direct</span>
+        </div>
+        <div class="icon-3d-tile" onclick="openWaOrder('Solar Panel & Inverter Battery')">
+            <div class="logo-box full-img">
+                <img src="solar.jpg" onerror="this.src='https://img.icons8.com/color/96/solar-panel.png'" alt="Solar">
+            </div>
+            <strong>Solar & Battery</strong>
+            <span data-en="Home Setup" data-ta="வீட்டு அமைப்பு">Home Setup</span>
+        </div>
         <div class="icon-3d-tile" onclick="openWaOrder('RO Water Purifier Service')">
             <div class="logo-box" style="background: linear-gradient(145deg, #0ea5e9, #0284c7);">
-                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="18" y="8" width="28" height="48" rx="6" fill="#ffffff"/>
                     <rect x="22" y="13" width="20" height="14" rx="3" fill="#e0f2fe"/>
                     <path d="M32 16C32 16 26 22 26 25C26 28.3 28.7 31 32 31C35.3 31 38 28.3 38 25C38 22 32 16 32 16Z" fill="#0284c7"/>
@@ -319,7 +350,7 @@
         </div>
         <div class="icon-3d-tile" onclick="openGamesHub()">
             <div class="logo-box" style="background: linear-gradient(145deg, #8b5cf6, #6d28d9);">
-                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="8" y="18" width="48" height="28" rx="14" fill="#ffffff"/>
                     <path d="M22 27V37M17 32H27" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/>
                     <circle cx="43" cy="28" r="2.8" fill="#ef4444"/>
@@ -329,7 +360,7 @@
                 </svg>
             </div>
             <strong>Games Hub</strong>
-            <span data-en="Free Mini Games" data-ta="இலவச விளையாட்டு">Free Mini Games</span>
+            <span data-en="Candy Crush+" data-ta="இலவச விளையாட்டு">Candy Crush+</span>
         </div>
         <a href="https://gkgalaxysearch.in/" target="_blank" class="icon-3d-tile">
             <div class="logo-box"><img src="https://gkgalaxysearch.in/icon-192.png" onerror="this.src='https://img.icons8.com/color/96/globe--v1.png'" alt="GK Browser"></div>
@@ -396,11 +427,11 @@
             <strong>Airtel</strong>
             <span data-en="Recharge & Wi-Fi" data-ta="ரீசார்ஜ் & வைஃபை">Recharge & Wi-Fi</span>
         </a>
-		<a href="https://www.jio.com/" target="_blank" class="icon-3d-tile">
-    <div class="logo-box"><img src="https://www.google.com/s2/favicons?sz=128&domain=jio.com" alt="Jio"></div>
-    <strong>Jio</strong>
-    <span data-en="Recharge & Fiber" data-ta="ரீசார்ஜ் & ஃபைபர்">Recharge & Fiber</span>
-</a>
+        <a href="https://www.jio.com/" target="_blank" class="icon-3d-tile">
+            <div class="logo-box"><img src="https://www.google.com/s2/favicons?sz=128&domain=jio.com" alt="Jio"></div>
+            <strong>Jio</strong>
+            <span data-en="Recharge & Fiber" data-ta="ரீசார்ஜ் & ஃபைபர்">Recharge & Fiber</span>
+        </a>
     </div>
 
     <!-- 3. All Pharmacies & Medicine Stock -->
@@ -408,7 +439,7 @@
     <div class="glass-grid">
         <div class="icon-3d-tile" onclick="quickSearch('Apollo Pharmacy')">
             <div class="logo-box"><img src="https://www.google.com/s2/favicons?sz=128&domain=apollopharmacy.in" alt="Apollo"></div>
-            <strong>Apollo Pharmacy</strong>
+            <strong>Apollo</strong>
             <span data-en="Medicines & Store" data-ta="மருந்து & கடை">Medicines & Store</span>
         </div>
         <div class="icon-3d-tile" onclick="quickSearch('MedPlus Pharmacy')">
@@ -439,9 +470,9 @@
     </div>
 
     <footer class="footer">
-    © 2027 GK GALAXY (<a href="https://gkgalaxysearch.in/" target="_blank">gkgalaxysearch.in</a>) |
-    Built with <strong>GK GALAXY & Google Gemini</strong>
-</footer>
+        © 2027 GK GALAXY (<a href="https://gkgalaxysearch.in/" target="_blank">gkgalaxysearch.in</a>) |
+        Built with <strong>GK GALAXY & Google Gemini</strong>
+    </footer>
 </main>
 
 <nav class="glass-dock">
@@ -458,7 +489,9 @@
     let lang = 'en';
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.register('sw-app.js').then((reg) => {
+            reg.update();
+        }).catch(() => {});
     }
 
     function openAdminGate() {
@@ -530,46 +563,47 @@
     }
 
     function openGamesHub() {
-    document.getElementById('resTitle').innerText = lang === 'ta'
-        ? '🎮 பிரபலமான & இலவச ஆன்லைன் விளையாட்டுகள்'
-        : '🎮 Popular & Free Online Games Hub';
-    document.getElementById('resActions').innerHTML = `
-        <a href="https://www.king.com/game/candycrush" target="_blank" class="action-card" style="border-color:#f472b6;">
-            <strong>🍬 Candy Crush Saga</strong>
-            <span>${lang === 'ta' ? 'அதிகம் விளையாடும் மேட்ச்-3 கேம்' : 'Popular Match-3 puzzle game'}</span>
-        </a>
-        <a href="https://poki.com/en/g/subway-surfers" target="_blank" class="action-card" style="border-color:#38bdf8;">
-            <strong>🏃 Subway Surfers</strong>
-            <span>${lang === 'ta' ? 'இன்ஸ்டால் செய்யாமல் உடனே விளையாட' : 'Play instantly online'}</span>
-        </a>
-        <a href="https://poki.com/en/g/temple-run-2" target="_blank" class="action-card" style="border-color:#facc15;">
-            <strong>🏛️ Temple Run 2</strong>
-            <span>${lang === 'ta' ? 'விறுவிறுப்பான ரன்னிங் கேம்' : 'Classic endless runner'}</span>
-        </a>
-        <a href="https://www.crazygames.com/game/ludo-king" target="_blank" class="action-card" style="border-color:#22c55e;">
-            <strong>🎲 Ludo King</strong>
-            <span>${lang === 'ta' ? 'குடும்பத்துடன் விளையாட லூடோ' : 'Play Ludo with friends'}</span>
-        </a>
-        <a href="https://play2048.co/" target="_blank" class="action-card">
-            <strong>🔢 2048 Puzzle</strong>
-            <span>${lang === 'ta' ? 'எண் புதிர் விளையாட்டு' : 'Addictive number puzzle'}</span>
-        </a>
-        <a href="https://www.nytimes.com/games/wordle/index.html" target="_blank" class="action-card">
-            <strong>🔤 Wordle</strong>
-            <span>${lang === 'ta' ? 'தினசரி வார்த்தை விளையாட்டு' : 'Daily word game'}</span>
-        </a>
-        <a href="https://poki.com/" target="_blank" class="action-card">
-            <strong>🕹️ Poki Games</strong>
-            <span>${lang === 'ta' ? '1000+ இலவச விளையாட்டுகள்' : '1000+ instant free games'}</span>
-        </a>
-        <a href="https://www.chess.com/play/online" target="_blank" class="action-card">
-            <strong>♟️ Chess Online</strong>
-            <span>${lang === 'ta' ? 'சதுரங்கம் விளையாட' : 'Play chess online'}</span>
-        </a>`;
-    const panel = document.getElementById('smartResultPanel');
-    panel.style.display = 'block';
-    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
+        document.getElementById('resTitle').innerText = lang === 'ta'
+            ? '🎮 பிரபலமான & இலவச ஆன்லைன் விளையாட்டுகள்'
+            : '🎮 Popular & Free Online Games Hub';
+        document.getElementById('resActions').innerHTML = `
+            <a href="https://www.king.com/game/candycrush" target="_blank" class="action-card" style="border-color:#f472b6;">
+                <strong>🍬 Candy Crush Saga</strong>
+                <span>${lang === 'ta' ? 'அதிகம் விளையாடும் மேட்ச்-3 கேம்' : 'Popular Match-3 puzzle game'}</span>
+            </a>
+            <a href="https://poki.com/en/g/subway-surfers" target="_blank" class="action-card" style="border-color:#38bdf8;">
+                <strong>🏃 Subway Surfers</strong>
+                <span>${lang === 'ta' ? 'இன்ஸ்டால் செய்யாமல் உடனே விளையாட' : 'Play instantly online'}</span>
+            </a>
+            <a href="https://poki.com/en/g/temple-run-2" target="_blank" class="action-card" style="border-color:#facc15;">
+                <strong>🏛️ Temple Run 2</strong>
+                <span>${lang === 'ta' ? 'விறுவிறுப்பான ரன்னிங் கேம்' : 'Classic endless runner'}</span>
+            </a>
+            <a href="https://www.crazygames.com/game/ludo-king" target="_blank" class="action-card" style="border-color:#22c55e;">
+                <strong>🎲 Ludo King</strong>
+                <span>${lang === 'ta' ? 'குடும்பத்துடன் விளையாட லூடோ' : 'Play Ludo with friends'}</span>
+            </a>
+            <a href="https://play2048.co/" target="_blank" class="action-card">
+                <strong>🔢 2048 Puzzle</strong>
+                <span>${lang === 'ta' ? 'எண் புதிர் விளையாட்டு' : 'Addictive number puzzle'}</span>
+            </a>
+            <a href="https://www.nytimes.com/games/wordle/index.html" target="_blank" class="action-card">
+                <strong>🔤 Wordle</strong>
+                <span>${lang === 'ta' ? 'தினசரி வார்த்தை விளையாட்டு' : 'Daily word game'}</span>
+            </a>
+            <a href="https://poki.com/" target="_blank" class="action-card">
+                <strong>🕹️ Poki Games</strong>
+                <span>${lang === 'ta' ? '1000+ இலவச விளையாட்டுகள்' : '1000+ instant free games'}</span>
+            </a>
+            <a href="https://www.chess.com/play/online" target="_blank" class="action-card">
+                <strong>♟️ Chess Online</strong>
+                <span>${lang === 'ta' ? 'சதுரங்கம் விளையாட' : 'Play chess online'}</span>
+            </a>`;
+        const panel = document.getElementById('smartResultPanel');
+        panel.style.display = 'block';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function detectLocation() {
         const lbl = document.getElementById('locText');
         if (!navigator.geolocation) return alert('GPS வசதி இல்லை.');
@@ -699,7 +733,7 @@
         document.getElementById('langBtn').innerText = ta ? 'EN' : 'தமிழ்';
         document.getElementById('heroHeading').innerText = ta ? 'A முதல் Z வரை எது வேண்டுமானாலும் உடனே தேடுங்கள்' : 'Search Anything from A to Z Instantly';
         document.getElementById('heroSub').innerText = ta ? 'உதாரணம்: பிரியாணி, Betacap, Apollo Pharmacy, Metro Ticket, CCTV, Solar — நேரடி மேப் & ஸ்மார்ட் பிரிட்ஜ்!' : 'Example: Briyani, Betacap, Apollo Pharmacy, Metro Ticket, CCTV, Solar — Smart Live Bridge!';
-        document.getElementById('smartQuery').placeholder = ta ? 'உணவு, மருந்து, கடை டைப் செய்யவும் அல்லது மைக் அழுத்தவும்...' : 'Type food, medicine, shop or tap mic...';
+        document.getElementById('smartQuery').placeholder = ta ? 'உணவு, மருந்து, கடை டைப் செய்யவும்...' : 'Type food, medicine, shop...';
         document.getElementById('searchBtnTxt').innerText = ta ? 'தேடுக' : 'Search';
         document.getElementById('secServices').innerText = ta ? '✨ அத்தியாவசிய சேவைகள் & GK Galaxy' : '✨ Essentials & GK Galaxy Services';
         document.getElementById('secShopping').innerText = ta ? '🛍️ ஆன்லைன் ஷாப்பிங், உணவு & கட்டணங்கள்' : '🛍️ Shopping, Food & Payments';
