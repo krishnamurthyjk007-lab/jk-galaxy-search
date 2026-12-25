@@ -1,39 +1,15 @@
 {
-  "id": "/",
-  "name": "GK GALAXY Search",
-  "short_name": "GK GALAXY",
-  "description": "Explore Your Digital Universe with GK GALAXY Search, GALAXY Public & My Home Services, Tools & Deals.",
-  "start_url": "/",
-  "scope": "/",
+  "name": "GK GALAXY 2027",
+  "short_name": "GK Galaxy",
+  "start_url": "app2027.html",
   "display": "standalone",
-  "background_color": "#050b24",
-  "theme_color": "#050b24",
-  "orientation": "any",
-  "categories": ["utilities", "productivity", "shopping"],
+  "background_color": "#050814",
+  "theme_color": "#050814",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "https://gkgalaxysearch.in/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }
