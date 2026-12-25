@@ -1,0 +1,15 @@
+{
+  "name": "GK GALAXY App",
+  "short_name": "GK GALAXY App",
+  "start_url": "app2027.html",
+  "display": "standalone",
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "icons": [
+    {
+      "src": "https://gkgalaxysearch.in/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
