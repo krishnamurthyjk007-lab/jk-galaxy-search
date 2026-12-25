@@ -1,7 +1,7 @@
 {
-  "name": "GK GALAXY 2027",
-  "short_name": "GK Galaxy",
-  "start_url": "app2027.html",
+  "name": "GK GALAXY Browser",
+  "short_name": "GK GALAXY Browser",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#050814",
   "theme_color": "#050814",
