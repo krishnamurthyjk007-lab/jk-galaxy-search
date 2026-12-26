@@ -653,21 +653,31 @@
             return;
         }
 
+        function matchWord(text, keywords) {
+            return keywords.some(k => {
+                if (/^[a-z0-9\s-]+$/i.test(k)) {
+                    const esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    return new RegExp('\\b' + esc + '\\b', 'i').test(text);
+                }
+                return text.includes(k);
+            });
+        }
+
         // 1. Cinema / Movie / Trailer / Song
         const movieKeywords = ['movie', 'cinema', 'cinima', 'film', 'trailer', 'theatre', 'theater', 'ticket', 'bookmyshow', 'song', 'bgm', 'ott', 'netflix', 'hotstar', 'prime video', 'hero', 'actress', 'actor', 'padam', 'படம்', 'சினிமா', 'திரைப்படம்', 'டிக்கெட்', 'பாடல்', 'டிரெய்லர்'];
-        const isMovie = movieKeywords.some(k => ql.includes(k));
+        const isMovie = matchWord(ql, movieKeywords);
 
         // 2. Food & Restaurants
         const foodKeywords = ['briyani', 'biryani', 'biriyani', 'food', 'hotel', 'restaurant', 'pizza', 'burger', 'dosa', 'idli', 'parotta', 'chicken', 'mutton', 'tea', 'coffee', 'juice', 'bakery', 'cake', 'பிரியாணி', 'உணவு', 'ஹோட்டல்', 'டிபன்', 'சாப்பாடு', 'டீ', 'காபி'];
-        const isFood = foodKeywords.some(k => ql.includes(k));
+        const isFood = matchWord(ql, foodKeywords);
 
         // 3. Pharmacy & Medicine
         const medKeywords = ['pharmacy', 'medical', 'tablet', 'medicine', 'betacap', 'dolo', 'syrup', 'apollo', 'medplus', '1mg', 'hospital', 'clinic', 'doctor', 'மருந்து', 'மாத்திரை', 'மெடிக்கல்', 'மருத்துவமனை'];
-        const isMedical = medKeywords.some(k => ql.includes(k));
+        const isMedical = matchWord(ql, medKeywords);
 
-        // 4. Govt & Public Services
-        const govtKeywords = ['tneb', 'eb bill', 'current bill', 'patta', 'chitta', 'ec', 'esevai', 'e-sevai', 'ration', 'aadhar', 'aadhaar', 'pan', 'voter', 'pension', 'irctc', 'train', 'tnstc', 'bus', 'பட்டா', 'மின் கட்டணம்', 'ரேஷன்'];
-        const isGovt = govtKeywords.some(k => ql.includes(k));
+        // 4. Govt & Public Services (Whole-word match so 'pan' won't match 'Thakappan'!)
+        const govtKeywords = ['tneb', 'eb bill', 'current bill', 'patta', 'chitta', 'ec', 'esevai', 'e-sevai', 'ration', 'aadhar', 'aadhaar', 'pan', 'pan card', 'voter', 'pension', 'irctc', 'train', 'tnstc', 'bus', 'பட்டா', 'மின் கட்டணம்', 'ரேஷன்'];
+        const isGovt = matchWord(ql, govtKeywords);
 
         let cards = '';
         let titleIcon = '🔎';
