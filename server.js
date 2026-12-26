@@ -12,6 +12,14 @@ const app = express();
 app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3001;
 
+// Redirect old Render subdomain to custom domain
+app.use((req, res, next) => {
+  if (req.hostname === 'jk-galaxy-search.onrender.com') {
+    return res.redirect(301, 'https://gkgalaxysearch.in' + req.originalUrl);
+  }
+  next();
+});
+
 // REQUEST HANDLING
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
