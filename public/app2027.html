@@ -664,20 +664,53 @@
             });
         }
 
-        // 1. Cinema / Movie / Trailer / Song (including Tamil movie titles like Thakappan, Amaran, Vidaamuyarchi, GOAT, Coolie, Jana Nayagan, etc.)
-        const movieKeywords = ['movie', 'cinema', 'cinima', 'film', 'trailer', 'theatre', 'theater', 'ticket', 'bookmyshow', 'song', 'bgm', 'ott', 'netflix', 'hotstar', 'prime video', 'hero', 'actress', 'actor', 'padam', 'thakappan', 'amaran', 'vidamuyarchi', 'vidaamuyarchi', 'coolie', 'jana nayagan', 'retro', 'good bad ugly', 'thug life', 'pushpa', 'kanguva', 'vettaiyan', 'goat', 'maharaja', 'lubber pandhu', 'meiyazhagan', 'dragon', 'nilavuku en mel ennadi kobam', 'படம்', 'சினிமா', 'திரைப்படம்', 'டிக்கெட்', 'பாடல்', 'டிரெய்லர்', 'தகப்பன்'];
+        // 1. Cinema / Movie / Trailer / Song (Expanded list + keywords)
+        const movieKeywords = [
+            'movie', 'cinema', 'cinima', 'film', 'trailer', 'teaser', 'theatre', 'theater', 'ticket', 'bookmyshow',
+            'song', 'songs', 'bgm', 'ott', 'netflix', 'hotstar', 'prime video', 'zee5', 'sonyliv', 'sun nxt',
+            'hero', 'actress', 'actor', 'padam', 'hd', 'full movie', 'review', 'cast', 'showtime', 'showtimes',
+            'thakappan', 'amaran', 'vidamuyarchi', 'vidaamuyarchi', 'coolie', 'jana nayagan', 'retro',
+            'good bad ugly', 'thug life', 'pushpa', 'kanguva', 'vettaiyan', 'goat', 'maharaja', 'lubber pandhu',
+            'meiyazhagan', 'dragon', 'nilavuku en mel ennadi kobam', 'leo', 'jailer', 'vikram', 'ponniyin selvan',
+            'master', 'kaithi', 'asuran', 'soorarai pottru', 'jai bhim', 'vaathi', 'thunivu', 'varisu',
+            'ayalaan', 'captain miller', 'aranmanai', 'garudan', 'raayan', 'indian 2', 'demonte colony',
+            'kottukkaali', 'vaazhai', 'brother', 'bloody beggar', 'kanguva', 'viduthalai', 'mookuthi amman',
+            'படம்', 'சினிமா', 'திரைப்படம்', 'டிக்கெட்', 'பாடல்', 'டிரெய்லர்', 'தகப்பன்', 'தியேட்டர்', 'காட்சி'
+        ];
         const isMovie = catOverride ? catOverride === 'movie' : matchWord(ql, movieKeywords);
 
         // 2. Food & Restaurants
-        const foodKeywords = ['briyani', 'biryani', 'biriyani', 'food', 'hotel', 'restaurant', 'pizza', 'burger', 'dosa', 'idli', 'parotta', 'chicken', 'mutton', 'tea', 'coffee', 'juice', 'bakery', 'cake', 'பிரியாணி', 'உணவு', 'ஹோட்டல்', 'டிபன்', 'சாப்பாடு', 'டீ', 'காபி'];
+        const foodKeywords = [
+            'briyani', 'biryani', 'biriyani', 'food', 'hotel', 'restaurant', 'mess', 'pizza', 'burger',
+            'dosa', 'dosai', 'idli', 'idly', 'parotta', 'meals', 'fried rice', 'noodles', 'shawarma',
+            'grill', 'tandoori', 'kfc', 'mcdonalds', 'dominos', 'chicken', 'mutton', 'fish', 'egg',
+            'tea', 'coffee', 'juice', 'milkshake', 'ice cream', 'bakery', 'cake', 'sweet', 'sweets',
+            'tiffin', 'snacks', 'swiggy', 'zomato', 'பிரியாணி', 'உணவு', 'ஹோட்டல்', 'டிபன்', 'சாப்பாடு',
+            'டீ', 'காபி', 'தோசை', 'இட்லி', 'பரோட்டா', 'பேக்கரி', 'இனிப்பு', 'உணவகம்'
+        ];
         const isFood = catOverride ? catOverride === 'food' : matchWord(ql, foodKeywords);
 
-        // 3. Pharmacy & Medicine
-        const medKeywords = ['pharmacy', 'medical', 'tablet', 'medicine', 'betacap', 'dolo', 'syrup', 'apollo', 'medplus', '1mg', 'hospital', 'clinic', 'doctor', 'மருந்து', 'மாத்திரை', 'மெடிக்கல்', 'மருத்துவமனை'];
-        const isMedical = catOverride ? catOverride === 'medical' : matchWord(ql, medKeywords);
+        // 3. Pharmacy & Medicine (with mg/ml/500/650 pattern detection)
+        const medKeywords = [
+            'pharmacy', 'medical', 'medicals', 'tablet', 'tablets', 'capsule', 'capsules', 'medicine',
+            'medicines', 'syrup', 'drops', 'cream', 'gel', 'ointment', 'injection', 'tonic', 'powder',
+            'betacap', 'dolo', 'paracetamol', 'azithromycin', 'amoxicillin', 'pan d', 'pantop', 'crosin',
+            'crocin', 'aspirin', 'metformin', 'atenolol', 'cetirizine', 'allegra', 'vicks', 'volini',
+            'apollo', 'medplus', '1mg', 'pharmeasy', 'netmeds', 'hospital', 'clinic', 'doctor', 'lab',
+            'scan', 'blood test', 'health', 'மருந்து', 'மாத்திரை', 'மெடிக்கல்', 'மருத்துவமனை', 'கிளினிக்',
+            'மருத்துவர்', 'மருந்தகம்'
+        ];
+        const medPattern = /\b\d+\s*(mg|ml|mcg|iu)\b|\b(500|650|250|400)\s*(mg)?\b/i;
+        const isMedical = catOverride ? catOverride === 'medical' : (matchWord(ql, medKeywords) || medPattern.test(ql));
 
         // 4. Govt & Public Services (Whole-word match so 'pan' won't match 'Thakappan'!)
-        const govtKeywords = ['tneb', 'eb bill', 'current bill', 'patta', 'chitta', 'ec', 'esevai', 'e-sevai', 'ration', 'aadhar', 'aadhaar', 'pan', 'pan card', 'voter', 'pension', 'irctc', 'train', 'tnstc', 'bus', 'பட்டா', 'மின் கட்டணம்', 'ரேஷன்'];
+        const govtKeywords = [
+            'tneb', 'tangedco', 'eb', 'eb bill', 'current bill', 'electricity', 'patta', 'chitta', 'ec',
+            'encumbrance', 'esevai', 'e-sevai', 'ration', 'smart card', 'aadhar', 'aadhaar', 'pan',
+            'pan card', 'voter', 'voter id', 'pension', 'irctc', 'train', 'pnr', 'tnstc', 'bus',
+            'metro', 'cmrl', 'passport', 'license', 'licence', 'driving', 'rc book', 'govt', 'government',
+            'பட்டா', 'சிட்டா', 'மின் கட்டணம்', 'ரேஷன்', 'ஆதார்', 'ஓய்வூதியம்', 'பாஸ்போர்ட்', 'அரசு'
+        ];
         const isGovt = catOverride ? catOverride === 'govt' : matchWord(ql, govtKeywords);
 
         const activeCat = isMovie ? 'movie' : (isFood ? 'food' : (isMedical ? 'medical' : (isGovt ? 'govt' : 'shop')));
