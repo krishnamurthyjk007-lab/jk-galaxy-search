@@ -281,10 +281,10 @@
 
     <section class="search-hero">
         <h2 id="heroHeading">Search Anything from A to Z Instantly</h2>
-        <p id="heroSub">Example: Briyani, Betacap, Apollo Pharmacy, Metro Ticket, CCTV, Solar — Smart Live Bridge!</p>
+        <p id="heroSub">Example: Thakappan movie, Briyani, Betacap, Metro Ticket, CCTV, Solar — Smart Live Bridge!</p>
 
         <div class="glass-search-bar">
-            <input type="text" id="smartQuery" placeholder="Type food, medicine, shop..." onkeydown="if(event.key==='Enter') runSmartSearch()">
+            <input type="text" id="smartQuery" placeholder="Type movie, food, medicine, shop..." onkeydown="if(event.key==='Enter') runSmartSearch()">
             <button class="btn-3d-round" id="micBtn" onclick="startVoice()" title="Voice Search">🎤</button>
             <button class="btn-3d-search" onclick="runSmartSearch()" id="searchBtnTxt">Search</button>
         </div>
@@ -643,6 +643,9 @@
         const mapUrl = userCoords
             ? `https://www.google.com/maps/search/${enc}/@${userCoords},15z`
             : `https://www.google.com/maps/search/${enc}+near+me`;
+        const theatreMapUrl = userCoords
+            ? `https://www.google.com/maps/search/${enc}+theatre/@${userCoords},14z`
+            : `https://www.google.com/maps/search/${enc}+theatre+near+me`;
         const waMsg = encodeURIComponent(`*GK GALAXY 2027 Live Enquiry*\nதேடும் பொருள்/சேவை: ${q}\nதயவுசெய்து இருப்பு & விலை விவரம் தெரிவிக்கவும்.`);
 
         if (['metro', 'cmrl', 'மெட்ரோ'].some(k => ql.includes(k))) {
@@ -650,25 +653,54 @@
             return;
         }
 
+        // 1. Cinema / Movie / Trailer / Song
+        const movieKeywords = ['movie', 'cinema', 'cinima', 'film', 'trailer', 'theatre', 'theater', 'ticket', 'bookmyshow', 'song', 'bgm', 'ott', 'netflix', 'hotstar', 'prime video', 'hero', 'actress', 'actor', 'padam', 'படம்', 'சினிமா', 'திரைப்படம்', 'டிக்கெட்', 'பாடல்', 'டிரெய்லர்'];
+        const isMovie = movieKeywords.some(k => ql.includes(k));
+
+        // 2. Food & Restaurants
         const foodKeywords = ['briyani', 'biryani', 'biriyani', 'food', 'hotel', 'restaurant', 'pizza', 'burger', 'dosa', 'idli', 'parotta', 'chicken', 'mutton', 'tea', 'coffee', 'juice', 'bakery', 'cake', 'பிரியாணி', 'உணவு', 'ஹோட்டல்', 'டிபன்', 'சாப்பாடு', 'டீ', 'காபி'];
         const isFood = foodKeywords.some(k => ql.includes(k));
 
-        const medKeywords = ['pharmacy', 'medical', 'tablet', 'medicine', 'betacap', 'dolo', 'syrup', 'apollo', 'medplus', '1mg', 'மருந்து', 'மாத்திரை', 'மெடிக்கல்'];
+        // 3. Pharmacy & Medicine
+        const medKeywords = ['pharmacy', 'medical', 'tablet', 'medicine', 'betacap', 'dolo', 'syrup', 'apollo', 'medplus', '1mg', 'hospital', 'clinic', 'doctor', 'மருந்து', 'மாத்திரை', 'மெடிக்கல்', 'மருத்துவமனை'];
         const isMedical = medKeywords.some(k => ql.includes(k));
 
-        let cards = `
-            <a href="${mapUrl}" target="_blank" class="action-card">
-                <strong>📍 ${lang === 'ta' ? 'அருகில் உள்ள இடம் & மேப்' : 'Nearest Location & Map'}</strong>
-                <span>${lang === 'ta' ? 'முகவரி, படங்கள் & இப்போது திறந்துள்ளதா எனப் பார்க்க' : 'Address, photos & Open Now status'}</span>
-            </a>`;
+        // 4. Govt & Public Services
+        const govtKeywords = ['tneb', 'eb bill', 'current bill', 'patta', 'chitta', 'ec', 'esevai', 'e-sevai', 'ration', 'aadhar', 'aadhaar', 'pan', 'voter', 'pension', 'irctc', 'train', 'tnstc', 'bus', 'பட்டா', 'மின் கட்டணம்', 'ரேஷன்'];
+        const isGovt = govtKeywords.some(k => ql.includes(k));
 
+        let cards = '';
         let titleIcon = '🔎';
         let titleLabel = lang === 'ta' ? 'நேரடித் தேடல் முடிவுகள்' : 'Live Results';
 
-        if (isFood) {
+        if (isMovie) {
+            titleIcon = '🎬';
+            titleLabel = lang === 'ta' ? 'சினிமா, டிரெய்லர் & டிக்கெட்' : 'Cinema, Trailer & Tickets';
+            cards = `
+                <a href="https://in.bookmyshow.com/explore/home/chennai" target="_blank" class="action-card" style="border-color:#e11d48;">
+                    <strong>🎟️ BookMyShow — ${q}</strong>
+                    <span>${lang === 'ta' ? 'தியேட்டர் காட்சி நேரம் & டிக்கெட் புக்கிங்' : 'Showtimes & ticket booking'}</span>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=${enc}+trailer" target="_blank" class="action-card" style="border-color:#ef4444;">
+                    <strong>▶️ YouTube Trailer & Songs</strong>
+                    <span>${lang === 'ta' ? 'டிரெய்லர், பாடல்கள் & விமர்சனம் பார்க்க' : 'Watch trailer, songs & reviews'}</span>
+                </a>
+                <a href="https://www.imdb.com/find/?q=${enc}" target="_blank" class="action-card" style="border-color:#f59e0b;">
+                    <strong>⭐ IMDb / Movie Info</strong>
+                    <span>${lang === 'ta' ? 'ரேட்டிங், கதை & நடிகர்கள் விவரம்' : 'Ratings, cast & movie details'}</span>
+                </a>
+                <a href="${theatreMapUrl}" target="_blank" class="action-card" style="border-color:#38bdf8;">
+                    <strong>📍 ${lang === 'ta' ? 'அருகிலுள்ள தியேட்டர்கள்' : 'Nearby Theatres'}</strong>
+                    <span>${lang === 'ta' ? 'அருகில் உள்ள சினிமா தியேட்டர் & மேப்' : 'Find nearby cinema halls on Maps'}</span>
+                </a>`;
+        } else if (isFood) {
             titleIcon = '🍽️';
             titleLabel = lang === 'ta' ? 'உணவகங்கள் & ஆன்லைன் ஆர்டர்' : 'Restaurants & Food Order';
-            cards += `
+            cards = `
+                <a href="${mapUrl}" target="_blank" class="action-card">
+                    <strong>📍 ${lang === 'ta' ? 'அருகில் உள்ள உணவகங்கள் & மேப்' : 'Nearest Restaurants & Map'}</strong>
+                    <span>${lang === 'ta' ? 'முகவரி, படங்கள் & இப்போது திறந்துள்ளதா எனப் பார்க்க' : 'Address, photos & Open Now status'}</span>
+                </a>
                 <a href="https://www.zomato.com/search?q=${enc}" target="_blank" class="action-card" style="border-color:#e23744;">
                     <strong>🍕 Zomato — ${q}</strong>
                     <span>${lang === 'ta' ? 'உடனடி உணவு ஆர்டர் & விமர்சனம்' : 'Order food & check ratings'}</span>
@@ -680,7 +712,11 @@
         } else if (isMedical) {
             titleIcon = '💊';
             titleLabel = lang === 'ta' ? 'மருந்தக இருப்பு & மேப்' : 'Pharmacy Stock & Map';
-            cards += `
+            cards = `
+                <a href="${mapUrl}" target="_blank" class="action-card">
+                    <strong>📍 ${lang === 'ta' ? 'அருகில் உள்ள மெடிக்கல் & மேப்' : 'Nearest Medical Shop & Map'}</strong>
+                    <span>${lang === 'ta' ? 'முகவரி & இப்போது திறந்துள்ளதா எனப் பார்க்க' : 'Address & Open Now status'}</span>
+                </a>
                 <a href="https://www.apollopharmacy.in/search-medicines/${enc}" target="_blank" class="action-card">
                     <strong>💊 Apollo Pharmacy Stock</strong>
                     <span>${lang === 'ta' ? 'மருந்து இருப்பு & விலை விவரம்' : 'Check availability online'}</span>
@@ -697,8 +733,34 @@
                     <strong>💊 PharmEasy Stock</strong>
                     <span>${lang === 'ta' ? 'வீடு தேடி வரும் மருந்துகள்' : 'Check home delivery'}</span>
                 </a>`;
+        } else if (isGovt) {
+            titleIcon = '🏛️';
+            titleLabel = lang === 'ta' ? 'அரசு & பயணச் சேவைகள்' : 'Govt & Travel Services';
+            cards = `
+                <a href="https://www.tnebnet.org/awp/login" target="_blank" class="action-card" style="border-color:#eab308;">
+                    <strong>⚡ TNEB மின் கட்டணம்</strong>
+                    <span>${lang === 'ta' ? 'ஆன்லைன் மின் கட்டணம் செலுத்த' : 'Pay EB bill online'}</span>
+                </a>
+                <a href="https://eservices.tn.gov.in/" target="_blank" class="action-card" style="border-color:#a855f7;">
+                    <strong>📄 TN e-Sevai / பட்டா / சிட்டா</strong>
+                    <span>${lang === 'ta' ? 'தமிழ்நாடு அரசு இணையச் சேவைகள்' : 'Official TN land & citizen services'}</span>
+                </a>
+                <a href="https://www.irctc.co.in/" target="_blank" class="action-card" style="border-color:#38bdf8;">
+                    <strong>🚆 IRCTC ரயில் டிக்கெட்</strong>
+                    <span>${lang === 'ta' ? 'ரயில் டிக்கெட் முன்பதிவு' : 'Train ticket booking'}</span>
+                </a>
+                <a href="https://www.tnstc.in/" target="_blank" class="action-card" style="border-color:#22c55e;">
+                    <strong>🚌 TNSTC பேருந்து</strong>
+                    <span>${lang === 'ta' ? 'அரசு பேருந்து முன்பதிவு' : 'Govt bus ticket booking'}</span>
+                </a>`;
         } else {
-            cards += `
+            titleIcon = '🛒';
+            titleLabel = lang === 'ta' ? 'ஷாப்பிங் & நேரடி முடிவுகள்' : 'Shopping & Live Results';
+            cards = `
+                <a href="${mapUrl}" target="_blank" class="action-card">
+                    <strong>📍 ${lang === 'ta' ? 'அருகில் உள்ள இடம் & மேப்' : 'Nearest Location & Map'}</strong>
+                    <span>${lang === 'ta' ? 'முகவரி, படங்கள் & இப்போது திறந்துள்ளதா எனப் பார்க்க' : 'Address, photos & Open Now status'}</span>
+                </a>
                 <a href="https://www.amazon.in/s?k=${enc}" target="_blank" class="action-card">
                     <strong>📦 Amazon India</strong>
                     <span>${lang === 'ta' ? 'ஆன்லைன் ஆர்டர் & விலை ஒப்பீடு' : 'Online order & reviews'}</span>
@@ -709,11 +771,14 @@
                 </a>`;
         }
 
-        cards += `
-            <a href="https://wa.me/${OWNER_WA}?text=${waMsg}" target="_blank" class="action-card" style="border-color:#22c55e;">
-                <strong>💬 Live WhatsApp Stock Bridge</strong>
-                <span>${lang === 'ta' ? 'GK Galaxy மூலம் இருப்பு மற்றும் விலை விவரம் கேட்க' : 'Ask GK Galaxy directly'}</span>
-            </a>`;
+        // Only show WhatsApp Stock Bridge for non-movie searches
+        if (!isMovie) {
+            cards += `
+                <a href="https://wa.me/${OWNER_WA}?text=${waMsg}" target="_blank" class="action-card" style="border-color:#22c55e;">
+                    <strong>💬 Live WhatsApp Stock Bridge</strong>
+                    <span>${lang === 'ta' ? 'GK Galaxy மூலம் இருப்பு மற்றும் விலை விவரம் கேட்க' : 'Ask GK Galaxy directly'}</span>
+                </a>`;
+        }
 
         document.getElementById('resTitle').innerText = `${titleIcon} "${q}" — ${titleLabel}`;
         document.getElementById('resActions').innerHTML = cards;
@@ -732,8 +797,8 @@
         const ta = lang === 'ta';
         document.getElementById('langBtn').innerText = ta ? 'EN' : 'தமிழ்';
         document.getElementById('heroHeading').innerText = ta ? 'A முதல் Z வரை எது வேண்டுமானாலும் உடனே தேடுங்கள்' : 'Search Anything from A to Z Instantly';
-        document.getElementById('heroSub').innerText = ta ? 'உதாரணம்: பிரியாணி, Betacap, Apollo Pharmacy, Metro Ticket, CCTV, Solar — நேரடி மேப் & ஸ்மார்ட் பிரிட்ஜ்!' : 'Example: Briyani, Betacap, Apollo Pharmacy, Metro Ticket, CCTV, Solar — Smart Live Bridge!';
-        document.getElementById('smartQuery').placeholder = ta ? 'உணவு, மருந்து, கடை டைப் செய்யவும்...' : 'Type food, medicine, shop...';
+        document.getElementById('heroSub').innerText = ta ? 'உதாரணம்: Thakappan movie, பிரியாணி, Betacap, Metro Ticket, CCTV, Solar — நேரடி மேப் & ஸ்மார்ட் பிரிட்ஜ்!' : 'Example: Thakappan movie, Briyani, Betacap, Metro Ticket, CCTV, Solar — Smart Live Bridge!';
+        document.getElementById('smartQuery').placeholder = ta ? 'சினிமா, உணவு, மருந்து, கடை டைப் செய்யவும்...' : 'Type movie, food, medicine, shop...';
         document.getElementById('searchBtnTxt').innerText = ta ? 'தேடுக' : 'Search';
         document.getElementById('secServices').innerText = ta ? '✨ அத்தியாவசிய சேவைகள் & GK Galaxy' : '✨ Essentials & GK Galaxy Services';
         document.getElementById('secShopping').innerText = ta ? '🛍️ ஆன்லைன் ஷாப்பிங், உணவு & கட்டணங்கள்' : '🛍️ Shopping, Food & Payments';
