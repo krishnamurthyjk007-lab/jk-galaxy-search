@@ -303,6 +303,7 @@
             <h3 id="resTitle">🔎 Results</h3>
             <span class="live-badge">🟢 Smart Live Bridge</span>
         </div>
+        <div id="resCatBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
         <div class="res-actions" id="resActions"></div>
     </section>
 
@@ -635,7 +636,7 @@
         runSmartSearch();
     }
 
-    function runSmartSearch() {
+    function runSmartSearch(catOverride) {
         const q = document.getElementById('smartQuery').value.trim();
         if (!q) return;
         const ql = q.toLowerCase();
@@ -663,21 +664,37 @@
             });
         }
 
-        // 1. Cinema / Movie / Trailer / Song
-        const movieKeywords = ['movie', 'cinema', 'cinima', 'film', 'trailer', 'theatre', 'theater', 'ticket', 'bookmyshow', 'song', 'bgm', 'ott', 'netflix', 'hotstar', 'prime video', 'hero', 'actress', 'actor', 'padam', 'படம்', 'சினிமா', 'திரைப்படம்', 'டிக்கெட்', 'பாடல்', 'டிரெய்லர்'];
-        const isMovie = matchWord(ql, movieKeywords);
+        // 1. Cinema / Movie / Trailer / Song (including Tamil movie titles like Thakappan, Amaran, Vidaamuyarchi, GOAT, Coolie, Jana Nayagan, etc.)
+        const movieKeywords = ['movie', 'cinema', 'cinima', 'film', 'trailer', 'theatre', 'theater', 'ticket', 'bookmyshow', 'song', 'bgm', 'ott', 'netflix', 'hotstar', 'prime video', 'hero', 'actress', 'actor', 'padam', 'thakappan', 'amaran', 'vidamuyarchi', 'vidaamuyarchi', 'coolie', 'jana nayagan', 'retro', 'good bad ugly', 'thug life', 'pushpa', 'kanguva', 'vettaiyan', 'goat', 'maharaja', 'lubber pandhu', 'meiyazhagan', 'dragon', 'nilavuku en mel ennadi kobam', 'படம்', 'சினிமா', 'திரைப்படம்', 'டிக்கெட்', 'பாடல்', 'டிரெய்லர்', 'தகப்பன்'];
+        const isMovie = catOverride ? catOverride === 'movie' : matchWord(ql, movieKeywords);
 
         // 2. Food & Restaurants
         const foodKeywords = ['briyani', 'biryani', 'biriyani', 'food', 'hotel', 'restaurant', 'pizza', 'burger', 'dosa', 'idli', 'parotta', 'chicken', 'mutton', 'tea', 'coffee', 'juice', 'bakery', 'cake', 'பிரியாணி', 'உணவு', 'ஹோட்டல்', 'டிபன்', 'சாப்பாடு', 'டீ', 'காபி'];
-        const isFood = matchWord(ql, foodKeywords);
+        const isFood = catOverride ? catOverride === 'food' : matchWord(ql, foodKeywords);
 
         // 3. Pharmacy & Medicine
         const medKeywords = ['pharmacy', 'medical', 'tablet', 'medicine', 'betacap', 'dolo', 'syrup', 'apollo', 'medplus', '1mg', 'hospital', 'clinic', 'doctor', 'மருந்து', 'மாத்திரை', 'மெடிக்கல்', 'மருத்துவமனை'];
-        const isMedical = matchWord(ql, medKeywords);
+        const isMedical = catOverride ? catOverride === 'medical' : matchWord(ql, medKeywords);
 
         // 4. Govt & Public Services (Whole-word match so 'pan' won't match 'Thakappan'!)
         const govtKeywords = ['tneb', 'eb bill', 'current bill', 'patta', 'chitta', 'ec', 'esevai', 'e-sevai', 'ration', 'aadhar', 'aadhaar', 'pan', 'pan card', 'voter', 'pension', 'irctc', 'train', 'tnstc', 'bus', 'பட்டா', 'மின் கட்டணம்', 'ரேஷன்'];
-        const isGovt = matchWord(ql, govtKeywords);
+        const isGovt = catOverride ? catOverride === 'govt' : matchWord(ql, govtKeywords);
+
+        const activeCat = isMovie ? 'movie' : (isFood ? 'food' : (isMedical ? 'medical' : (isGovt ? 'govt' : 'shop')));
+        const catTabs = [
+            { id: 'movie', label: lang === 'ta' ? '🎬 சினிமா' : '🎬 Cinema' },
+            { id: 'shop', label: lang === 'ta' ? '🛒 ஷாப்பிங்' : '🛒 Shopping' },
+            { id: 'food', label: lang === 'ta' ? '🍽️ உணவு' : '🍽️ Food' },
+            { id: 'medical', label: lang === 'ta' ? '💊 மருந்து' : '💊 Pharmacy' },
+            { id: 'govt', label: lang === 'ta' ? '🏛️ அரசு/பயணம்' : '🏛️ Govt/Travel' }
+        ];
+        const catBar = document.getElementById('resCatBar');
+        if (catBar) {
+            catBar.innerHTML = catTabs.map(t => {
+                const isAct = t.id === activeCat;
+                return `<button type="button" onclick="runSmartSearch('${t.id}')" style="padding:5px 11px;border-radius:14px;font-size:11.5px;font-weight:700;cursor:pointer;border:1px solid ${isAct ? '#38bdf8' : 'rgba(255,255,255,0.2)'};background:${isAct ? 'rgba(56,189,248,0.25)' : 'rgba(255,255,255,0.06)'};color:${isAct ? '#fff' : '#cbd5e1'};">${t.label}</button>`;
+            }).join('');
+        }
 
         let cards = '';
         let titleIcon = '🔎';
