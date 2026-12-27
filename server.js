@@ -14,10 +14,10 @@ const PORT = process.env.PORT || 3001;
 
 // Redirect old Render subdomain to custom domain
 app.use((req, res, next) => {
-  if (req.hostname === 'jk-galaxy-search.onrender.com') {
-    return res.redirect(301, 'https://gkgalaxysearch.in' + req.originalUrl);
-  }
-  next();
+    if (req.hostname === "jk-galaxy-search.onrender.com") {
+        return res.redirect(301, "https://gkgalaxysearch.in" + req.originalUrl);
+    }
+    next();
 });
 
 // REQUEST HANDLING
@@ -30,10 +30,12 @@ app.use(express.urlencoded({ extended: true }));
 const searchCache = new Map();
 const suggestCache = new Map();
 const newsCache = new Map();
+const categoryCache = new Map();
 
 const SEARCH_CACHE_TTL_MS = 10 * 60 * 1000;   // 10 minutes
 const SUGGEST_CACHE_TTL_MS = 30 * 60 * 1000;  // 30 minutes
 const NEWS_CACHE_TTL_MS = 15 * 60 * 1000;     // 15 minutes
+const CATEGORY_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 function getCache(map, key) {
     const entry = map.get(key);
@@ -51,6 +53,34 @@ function setCache(map, key, data, ttlMs, maxItems = 250) {
         map.delete(firstKey);
     }
     map.set(key, { data, expiresAt: Date.now() + ttlMs });
+}
+
+// ========================================
+// GALAXY PUBLIC LAUNCH: RATE LIMITER (SECURITY)
+// ========================================
+const searchRateMap = new Map();
+const RATE_WINDOW_MS = 60 * 1000;
+const MAX_SEARCHES_PER_MIN = 20;
+
+function checkSearchRateLimit(req, res, next) {
+    const ip = req.ip || (req.connection && req.connection.remoteAddress) || "local";
+    const now = Date.now();
+    const record = searchRateMap.get(ip) || { count: 0, startTime: now };
+
+    if (now - record.startTime > RATE_WINDOW_MS) {
+        record.count = 1;
+        record.startTime = now;
+    } else {
+        record.count += 1;
+    }
+    searchRateMap.set(ip, record);
+
+    if (record.count > MAX_SEARCHES_PER_MIN) {
+        return res.status(429).json({
+            error: "Too many searches. Please wait 1 minute before searching again."
+        });
+    }
+    next();
 }
 
 // GALAXY SEO: ROBOTS.TXT, SITEMAP.XML & ADS.TXT FOR GOOGLE (HIGH PRIORITY)
@@ -585,14 +615,68 @@ app.get("/api/status", async (req, res) => {
         server: "Running",
         database: db ? "MongoDB Atlas Connected" : "Local JSON Fallback",
         searchAPI: "Tavily Fast Mode + In-Memory Cache Active",
+        geminiAI: Boolean(process.env.GEMINI_API_KEY) ? "Active" : "Missing GEMINI_API_KEY",
         accountAPI: "Active (Brevo OTP Enabled)"
     });
 });
 
 // ========================================
+// GALAXY GEMINI AI AUTO-CATEGORY DETECTION (RATE-LIMITED & CACHED)
+// ========================================
+app.post("/api/detect-category", checkSearchRateLimit, async (req, res) => {
+    try {
+        const query = String((req.body && req.body.query) || "").trim();
+        if (!query || query.length > 100) {
+            return res.status(400).json({ category: "shop" });
+        }
+
+        const key = query.toLowerCase();
+        const cached = getCache(categoryCache, key);
+        if (cached) {
+            return res.json({ category: cached, cached: true });
+        }
+
+        if (!process.env.GEMINI_API_KEY) {
+            return res.json({ category: "shop", reason: "no_api_key" });
+        }
+
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY.trim()}`;
+        const response = await fetch(geminiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{
+                        text: `Classify this user search query into EXACTLY ONE category word from this list: movie, food, medical, govt, shop.
+Query: "${query}"
+Reply with ONLY the single word (movie, food, medical, govt, or shop). No punctuation or explanation.`
+                    }]
+                }]
+            })
+        });
+
+        if (!response.ok) {
+            return res.json({ category: "shop" });
+        }
+
+        const data = await response.json();
+        const raw = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text || "shop")
+            .trim()
+            .toLowerCase();
+
+        const valid = ["movie", "food", "medical", "govt", "shop"];
+        const category = valid.includes(raw) ? raw : "shop";
+
+        setCache(categoryCache, key, category, CATEGORY_CACHE_TTL_MS, 500);
+        res.json({ category });
+    } catch (err) {
+        res.json({ category: "shop" });
+    }
+});
+
+// ========================================
 // GALAXY OFFICIAL & GOVERNMENT WEBSITE DATABASE
 // ========================================
-
 const officialSites = {
     "google": { title: "Google", url: "https://www.google.com", host: "google.com" },
     "google search": { title: "Google Search", url: "https://www.google.com", host: "google.com" },
@@ -848,10 +932,9 @@ function enrichSearchResult(item) {
 }
 
 // ========================================
-// GALAXY WEB, IMAGES & VIDEOS SEARCH (FAST + CACHED)
+// GALAXY WEB, IMAGES & VIDEOS SEARCH (FAST + CACHED + RATE-LIMITED)
 // ========================================
-
-app.get("/api/web-search", async (req, res) => {
+app.get("/api/web-search", checkSearchRateLimit, async (req, res) => {
     try {
         const rawQuery = String(req.query.q || "").trim();
         const searchType = String(req.query.type || "").trim();
@@ -860,7 +943,6 @@ app.get("/api/web-search", async (req, res) => {
             return res.status(400).json({ error: "Please enter a search query" });
         }
 
-        // Instant Cache Check (0ms response + saves Tavily credits)
         const cacheKey = `${searchType || "web"}:${rawQuery.toLowerCase()}`;
         const cachedPayload = getCache(searchCache, cacheKey);
         if (cachedPayload) {
@@ -868,14 +950,14 @@ app.get("/api/web-search", async (req, res) => {
         }
 
         if (!process.env.TAVILY_API_KEY) {
-            return res.status(500).json({ error: "Tavily API key is missing in .env file" });
+            return res.status(500).json({ error: "Tavily API key is missing in environment variables" });
         }
 
         const isGovtQuery = /\b(gov|govt|government|tn|tamil nadu|india|portal|scheme|patta|ec|ration|aadhaar|pan|epfo|gst|irctc|passport|voter|tneb|tnstc|esevai|certificate|scholarship|exam|tnpsc|upsc)\b/i.test(rawQuery);
 
         let tavilyBody = {
             query: isGovtQuery ? `${rawQuery} official government website india` : rawQuery,
-            search_depth: "basic", // Fast international-grade speed & 2x credit efficiency
+            search_depth: "basic",
             max_results: 15,
             include_answer: true,
             include_images: false
@@ -1010,7 +1092,6 @@ app.get("/api/web-search", async (req, res) => {
 // ========================================
 // GALAXY LIVE NEWS FEED API (CACHED)
 // ========================================
-
 app.get("/api/news", async (req, res) => {
     try {
         const category = String(req.query.cat || "India Technology Space News").trim();
@@ -1055,7 +1136,6 @@ app.get("/api/news", async (req, res) => {
 // ========================================
 // GALAXY LIVE SEARCH AUTOCOMPLETE API (CACHED)
 // ========================================
-
 app.get("/api/suggest", async (req, res) => {
     try {
         const q = String(req.query.q || "").trim();
@@ -1105,7 +1185,6 @@ app.get("/api/suggest", async (req, res) => {
 // ========================================
 // GALAXY BRASS & DECORATIVE LAMP INVENTORY
 // ========================================
-
 app.get("/api/inventory", (req, res) => {
     const query = (req.query.q || "").toLowerCase();
     const category = (req.query.category || "").toLowerCase();
@@ -1216,37 +1295,6 @@ app.get("/inventory", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "inventory.html"));
 });
 
-// ========================================
-// GALAXY PUBLIC LAUNCH: RATE LIMITER & INFO PAGES
-// ========================================
-
-const searchRateMap = new Map();
-const RATE_WINDOW_MS = 60 * 1000;
-const MAX_SEARCHES_PER_MIN = 20;
-
-function checkSearchRateLimit(req, res, next) {
-    const ip = req.ip || req.connection.remoteAddress || "local";
-    const now = Date.now();
-    const record = searchRateMap.get(ip) || { count: 0, startTime: now };
-
-    if (now - record.startTime > RATE_WINDOW_MS) {
-        record.count = 1;
-        record.startTime = now;
-    } else {
-        record.count += 1;
-    }
-    searchRateMap.set(ip, record);
-
-    if (record.count > MAX_SEARCHES_PER_MIN) {
-        return res.status(429).json({
-            error: "Too many searches. Please wait 1 minute before searching again."
-        });
-    }
-    next();
-}
-
-app.use("/api/web-search", checkSearchRateLimit);
-
 app.get("/about", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "about.html"));
 });
@@ -1254,12 +1302,12 @@ app.get("/about", (req, res) => {
 // ========================================
 // START GALAXY SERVER
 // ========================================
-
 app.listen(PORT, async () => {
     console.log(`GALAXY Server running at http://localhost:${PORT}`);
     await account.getDb();
     console.log("GALAXY Account API: Active (MongoDB Atlas + Brevo OTP Enabled)");
     console.log("GALAXY Fast Search & In-Memory Cache: Active");
+    console.log("GALAXY Gemini AI Auto-Category: " + (process.env.GEMINI_API_KEY ? "Active" : "Waiting for GEMINI_API_KEY"));
     console.log("GALAXY Official & Govt Website Priority: Active");
     console.log("GALAXY Autocomplete & Rich Snippets: Active");
     console.log("GALAXY Lamp Inventory & Sales Billing API: Active");
