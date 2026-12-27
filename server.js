@@ -156,8 +156,21 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(express.static("public", { maxAge: "1h" }));
+// STATIC FILES (EXACT PATH + DIRECT ICON & MANIFEST ROUTES)
+app.use(express.static(path.join(__dirname, "public"), { maxAge: "1h" }));
 app.use(express.static(__dirname, { maxAge: "1h" }));
+
+// Direct routes for GK GALAXY App 2027 Icons & Manifest
+app.get("/app-icon-192.png", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "app-icon-192.png"));
+});
+app.get("/app-icon-512.png", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "app-icon-512.png"));
+});
+app.get("/manifest-app.json", (req, res) => {
+    res.setHeader("Content-Type", "application/manifest+json");
+    res.sendFile(path.join(__dirname, "public", "manifest-app.json"));
+});
 
 const DATA_FILE = path.join(__dirname, "inventory.json");
 const SALES_FILE = path.join(__dirname, "sales.json");
