@@ -1,15 +1,25 @@
 {
-  "name": "GK GALAXY App",
+  "name": "GK GALAXY 2027: Smart Hub",
   "short_name": "GK GALAXY App",
-  "start_url": "app2027.html",
+  "description": "All-in-one AI search hub for local services, pharmacy, food, metro & SOS.",
+  "start_url": "/app2027.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#050814",
   "theme_color": "#050814",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "https://gkgalaxysearch.in/icon-192.png",
+      "src": "https://gkgalaxysearch.in/app-icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://gkgalaxysearch.in/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
