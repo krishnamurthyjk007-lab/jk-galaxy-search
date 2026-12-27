@@ -160,22 +160,21 @@ app.use((req, res, next) => {
 app.use(express.static(path.join(__dirname, "public"), { maxAge: "1h" }));
 app.use(express.static(__dirname, { maxAge: "1h" }));
 
-// Direct routes for GK GALAXY App 2027 Icons (Safe Fallback)
-app.get("/app-icon-192.png", (req, res) => {
-    const p1 = path.join(__dirname, "public", "app-icon-192.png");
-    const p2 = path.join(__dirname, "app-icon-192.png");
-    if (fs.existsSync(p1)) return res.sendFile(p1);
-    if (fs.existsSync(p2)) return res.sendFile(p2);
-    return res.status(404).send("Icon 192 not found on server. Checked: " + p1);
-});
+// Direct routes for GK GALAXY App 2027 Icons (Handles hidden spaces automatically)
+function serveIconFile(res, targetName) {
+    const pubDir = path.join(__dirname, "public");
+    if (fs.existsSync(pubDir)) {
+        const match = fs.readdirSync(pubDir).find(f => f.trim().endsWith(targetName));
+        if (match) {
+            res.setHeader("Content-Type", "image/png");
+            return res.sendFile(path.join(pubDir, match));
+        }
+    }
+    return res.status(404).send(targetName + " not found in public folder.");
+}
 
-app.get("/app-icon-512.png", (req, res) => {
-    const p1 = path.join(__dirname, "public", "app-icon-512.png");
-    const p2 = path.join(__dirname, "app-icon-512.png");
-    if (fs.existsSync(p1)) return res.sendFile(p1);
-    if (fs.existsSync(p2)) return res.sendFile(p2);
-    return res.status(404).send("Icon 512 not found on server. Checked: " + p1);
-});
+app.get("/app-icon-192.png", (req, res) => serveIconFile(res, "app-icon-192.png"));
+app.get("/app-icon-512.png", (req, res) => serveIconFile(res, "app-icon-512.png"));
 
 app.get("/manifest-app.json", (req, res) => {
     res.setHeader("Content-Type", "application/manifest+json");
