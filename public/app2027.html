@@ -636,7 +636,30 @@
         runSmartSearch();
     }
 
-    function runSmartSearch(catOverride) {
+    // Render-இல் உள்ள Gemini AI-ஐ அழைத்து தானாக வகையைக் கண்டறியும் function
+    async function detectCategoryWithAI(query) {
+        try {
+            const apiUrl = location.hostname.includes("gkgalaxysearch.in")
+                ? "/api/detect-category"
+                : "https://gkgalaxysearch.in/api/detect-category";
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3500);
+            const res = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ query }),
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) return null;
+            const data = await res.json();
+            return data && data.category ? data.category : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    async function runSmartSearch(catOverride) {
         const q = document.getElementById('smartQuery').value.trim();
         if (!q) return;
         const ql = q.toLowerCase();
@@ -713,7 +736,18 @@
         ];
         const isGovt = catOverride ? catOverride === 'govt' : matchWord(ql, govtKeywords);
 
-        const activeCat = isMovie ? 'movie' : (isFood ? 'food' : (isMedical ? 'medical' : (isGovt ? 'govt' : 'shop')));
+        let activeCat = isMovie ? 'movie' : (isFood ? 'food' : (isMedical ? 'medical' : (isGovt ? 'govt' : 'shop')));
+        // If no local keyword matched (and user didn't click a category tab), ask Gemini AI on Render
+        if (!catOverride && activeCat === 'shop') {
+            const aiCat = await detectCategoryWithAI(q);
+            if (aiCat && ['movie', 'food', 'medical', 'govt', 'shop'].includes(aiCat)) {
+                activeCat = aiCat;
+            }
+        }
+        const finalMovie = activeCat === 'movie';
+        const finalFood = activeCat === 'food';
+        const finalMedical = activeCat === 'medical';
+        const finalGovt = activeCat === 'govt';
         const catTabs = [
             { id: 'movie', label: lang === 'ta' ? '🎬 சினிமா' : '🎬 Cinema' },
             { id: 'shop', label: lang === 'ta' ? '🛒 ஷாப்பிங்' : '🛒 Shopping' },
@@ -733,7 +767,7 @@
         let titleIcon = '🔎';
         let titleLabel = lang === 'ta' ? 'நேரடித் தேடல் முடிவுகள்' : 'Live Results';
 
-        if (isMovie) {
+        if (finalMovie) {
             titleIcon = '🎬';
             titleLabel = lang === 'ta' ? 'சினிமா, டிரெய்லர் & டிக்கெட்' : 'Cinema, Trailer & Tickets';
             cards = `
@@ -753,7 +787,7 @@
                     <strong>📍 ${lang === 'ta' ? 'அருகிலுள்ள தியேட்டர்கள்' : 'Nearby Theatres'}</strong>
                     <span>${lang === 'ta' ? 'அருகில் உள்ள சினிமா தியேட்டர் & மேப்' : 'Find nearby cinema halls on Maps'}</span>
                 </a>`;
-        } else if (isFood) {
+        } else if (finalFood) {
             titleIcon = '🍽️';
             titleLabel = lang === 'ta' ? 'உணவகங்கள் & ஆன்லைன் ஆர்டர்' : 'Restaurants & Food Order';
             cards = `
@@ -769,7 +803,7 @@
                     <strong>🛵 Swiggy — ${q}</strong>
                     <span>${lang === 'ta' ? 'வீடு தேடி வரும் உணவு டெலிவரி' : 'Fast doorstep food delivery'}</span>
                 </a>`;
-        } else if (isMedical) {
+        } else if (finalMedical) {
             titleIcon = '💊';
             titleLabel = lang === 'ta' ? 'மருந்தக இருப்பு & மேப்' : 'Pharmacy Stock & Map';
             cards = `
@@ -793,7 +827,7 @@
                     <strong>💊 PharmEasy Stock</strong>
                     <span>${lang === 'ta' ? 'வீடு தேடி வரும் மருந்துகள்' : 'Check home delivery'}</span>
                 </a>`;
-        } else if (isGovt) {
+        } else if (finalGovt) {
             titleIcon = '🏛️';
             titleLabel = lang === 'ta' ? 'அரசு & பயணச் சேவைகள்' : 'Govt & Travel Services';
             cards = `
@@ -832,7 +866,7 @@
         }
 
         // Only show WhatsApp Stock Bridge for non-movie searches
-        if (!isMovie) {
+        if (!finalMovie) {
             cards += `
                 <a href="https://wa.me/${OWNER_WA}?text=${waMsg}" target="_blank" class="action-card" style="border-color:#22c55e;">
                     <strong>💬 Live WhatsApp Stock Bridge</strong>
