@@ -186,6 +186,13 @@ app.get("/manifest-app.json", (req, res) => {
     return res.status(404).send("manifest-app.json not found on server. Checked: " + p1);
 });
 
+// DEBUG ROUTE TO CHECK FILES IN PUBLIC FOLDER ON RENDER
+app.get("/debug-files", (req, res) => {
+    const pubDir = path.join(__dirname, "public");
+    const files = fs.existsSync(pubDir) ? fs.readdirSync(pubDir) : [];
+    res.json({ publicFolderFiles: files });
+});
+
 const DATA_FILE = path.join(__dirname, "inventory.json");
 const SALES_FILE = path.join(__dirname, "sales.json");
 
