@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "in.gkgalaxysearch.twa",
+        "sha256_cert_fingerprints": ["E8:E6:42:22:55:68:94:97:A7:60:CA:41:2A:B0:7F:46:E2:AC:99:24:F7:AB:F2:BA:40:56:25:53:E1:CC:C1:5E"]
+      }
+    }]
