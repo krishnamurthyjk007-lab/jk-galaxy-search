@@ -281,10 +281,10 @@
 
     <section class="search-hero">
         <h2 id="heroHeading">Search Anything from A to Z Instantly</h2>
-        <p id="heroSub">Example: Thakappan movie, Briyani, Betacap, Metro Ticket, CCTV, Solar — Smart Live Bridge!</p>
+        <p id="heroSub">Example: Rent house, Briyani, Betacap, Metro Ticket, CCTV, Solar — Smart Live Bridge!</p>
 
         <div class="glass-search-bar">
-            <input type="text" id="smartQuery" placeholder="Type movie, food, medicine, shop..." onkeydown="if(event.key==='Enter') runSmartSearch()">
+            <input type="text" id="smartQuery" placeholder="Type rent house, movie, food, medicine, shop..." onkeydown="if(event.key==='Enter') runSmartSearch()">
             <button class="btn-3d-round" id="micBtn" onclick="startVoice()" title="Voice Search">🎤</button>
             <button class="btn-3d-search" onclick="runSmartSearch()" id="searchBtnTxt">Search</button>
         </div>
@@ -470,12 +470,11 @@
         </div>
     </div>
 
-        <footer class="footer">
+    <footer class="footer">
         © 2027 GK GALAXY (<a href="https://gkgalaxysearch.in/" target="_blank">gkgalaxysearch.in</a>) |
         <a href="https://gkgalaxysearch.in/privacy.html" target="_blank">Privacy Policy</a> |
         Built with <strong>GK GALAXY & Google Gemini</strong>
     </footer>
-
 </main>
 
 <nav class="glass-dock">
@@ -689,7 +688,22 @@
             });
         }
 
-        // 1. Cinema / Movie / Trailer / Song (Expanded list + keywords)
+        // 0. Local / Rent / Service / Near Me (Amazon & Flipkart வராது!)
+        const localKeywords = [
+            'rent', 'rent house', 'rental', 'to let', 'tolet', 'house', 'home', 'room', 'rooms',
+            'flat', 'flats', 'apartment', 'villa', 'pg', 'hostel', 'mansion', 'land', 'plot',
+            'lease', 'property', 'broker', 'plumber', 'electrician', 'carpenter', 'painter',
+            'mason', 'welder', 'mechanic', 'workshop', 'puncture', 'car wash', 'bike service',
+            'ac service', 'fridge service', 'washing machine', 'ro service', 'cctv', 'cctv service',
+            'salon', 'saloon', 'parlour', 'beauty', 'barber', 'gym', 'school', 'college',
+            'tuition', 'driving school', 'temple', 'church', 'mosque', 'bank', 'atm', 'petrol',
+            'diesel', 'gas', 'bunk', 'laundry', 'tailor', 'xerox', 'studio', 'courier', 'movers',
+            'packers', 'near me', 'nearby', 'வாடகை', 'வீடு', 'ரூம்', 'இடம்', 'நிலம்', 'கடை',
+            'வங்கி', 'பெட்ரோல்', 'கோயில்', 'பள்ளி', 'கல்லூரி', 'மெக்கானிக்'
+        ];
+        const isLocal = catOverride ? catOverride === 'local' : matchWord(ql, localKeywords);
+
+        // 1. Cinema / Movie / Trailer / Song
         const movieKeywords = [
             'movie', 'cinema', 'cinima', 'film', 'trailer', 'teaser', 'theatre', 'theater', 'ticket', 'bookmyshow',
             'song', 'songs', 'bgm', 'ott', 'netflix', 'hotstar', 'prime video', 'zee5', 'sonyliv', 'sun nxt',
@@ -699,7 +713,7 @@
             'meiyazhagan', 'dragon', 'nilavuku en mel ennadi kobam', 'leo', 'jailer', 'vikram', 'ponniyin selvan',
             'master', 'kaithi', 'asuran', 'soorarai pottru', 'jai bhim', 'vaathi', 'thunivu', 'varisu',
             'ayalaan', 'captain miller', 'aranmanai', 'garudan', 'raayan', 'indian 2', 'demonte colony',
-            'kottukkaali', 'vaazhai', 'brother', 'bloody beggar', 'kanguva', 'viduthalai', 'mookuthi amman',
+            'kottukkaali', 'vaazhai', 'brother', 'bloody beggar', 'viduthalai', 'mookuthi amman',
             'படம்', 'சினிமா', 'திரைப்படம்', 'டிக்கெட்', 'பாடல்', 'டிரெய்லர்', 'தகப்பன்', 'தியேட்டர்', 'காட்சி'
         ];
         const isMovie = catOverride ? catOverride === 'movie' : matchWord(ql, movieKeywords);
@@ -715,7 +729,7 @@
         ];
         const isFood = catOverride ? catOverride === 'food' : matchWord(ql, foodKeywords);
 
-        // 3. Pharmacy & Medicine (with mg/ml/500/650 pattern detection)
+        // 3. Pharmacy & Medicine
         const medKeywords = [
             'pharmacy', 'medical', 'medicals', 'tablet', 'tablets', 'capsule', 'capsules', 'medicine',
             'medicines', 'syrup', 'drops', 'cream', 'gel', 'ointment', 'injection', 'tonic', 'powder',
@@ -728,7 +742,7 @@
         const medPattern = /\b\d+\s*(mg|ml|mcg|iu)\b|\b(500|650|250|400)\s*(mg)?\b/i;
         const isMedical = catOverride ? catOverride === 'medical' : (matchWord(ql, medKeywords) || medPattern.test(ql));
 
-        // 4. Govt & Public Services (Whole-word match so 'pan' won't match 'Thakappan'!)
+        // 4. Govt & Public Services
         const govtKeywords = [
             'tneb', 'tangedco', 'eb', 'eb bill', 'current bill', 'electricity', 'patta', 'chitta', 'ec',
             'encumbrance', 'esevai', 'e-sevai', 'ration', 'smart card', 'aadhar', 'aadhaar', 'pan',
@@ -738,19 +752,23 @@
         ];
         const isGovt = catOverride ? catOverride === 'govt' : matchWord(ql, govtKeywords);
 
-        let activeCat = isMovie ? 'movie' : (isFood ? 'food' : (isMedical ? 'medical' : (isGovt ? 'govt' : 'shop')));
-        // If no local keyword matched (and user didn't click a category tab), ask Gemini AI on Render
+        let activeCat = isLocal ? 'local' : (isMovie ? 'movie' : (isFood ? 'food' : (isMedical ? 'medical' : (isGovt ? 'govt' : 'shop'))));
+
         if (!catOverride && activeCat === 'shop') {
             const aiCat = await detectCategoryWithAI(q);
-            if (aiCat && ['movie', 'food', 'medical', 'govt', 'shop'].includes(aiCat)) {
+            if (aiCat && ['movie', 'food', 'medical', 'govt', 'shop', 'local'].includes(aiCat)) {
                 activeCat = aiCat;
             }
         }
+
+        const finalLocal = activeCat === 'local';
         const finalMovie = activeCat === 'movie';
         const finalFood = activeCat === 'food';
         const finalMedical = activeCat === 'medical';
         const finalGovt = activeCat === 'govt';
+
         const catTabs = [
+            { id: 'local', label: lang === 'ta' ? '📍 அருகிலுள்ளவை' : '📍 Nearby' },
             { id: 'movie', label: lang === 'ta' ? '🎬 சினிமா' : '🎬 Cinema' },
             { id: 'shop', label: lang === 'ta' ? '🛒 ஷாப்பிங்' : '🛒 Shopping' },
             { id: 'food', label: lang === 'ta' ? '🍽️ உணவு' : '🍽️ Food' },
@@ -769,7 +787,15 @@
         let titleIcon = '🔎';
         let titleLabel = lang === 'ta' ? 'நேரடித் தேடல் முடிவுகள்' : 'Live Results';
 
-        if (finalMovie) {
+        if (finalLocal) {
+            titleIcon = '📍';
+            titleLabel = lang === 'ta' ? 'அருகிலுள்ள லைவ் லொகேஷன் & சேவை' : 'Nearby Live Location & Service';
+            cards = `
+                <a href="${mapUrl}" target="_blank" class="action-card" style="border-color:#38bdf8;">
+                    <strong>📍 "${q}" — Nearby Live Location</strong>
+                    <span>${lang === 'ta' ? 'அருகிலுள்ள இடங்கள், முகவரி, போட்டோ & Map' : 'Address, photos, reviews & Open Now status'}</span>
+                </a>`;
+        } else if (finalMovie) {
             titleIcon = '🎬';
             titleLabel = lang === 'ta' ? 'சினிமா, டிரெய்லர் & டிக்கெட்' : 'Cinema, Trailer & Tickets';
             cards = `
@@ -786,16 +812,16 @@
                     <span>${lang === 'ta' ? 'ரேட்டிங், கதை & நடிகர்கள் விவரம்' : 'Ratings, cast & movie details'}</span>
                 </a>
                 <a href="${theatreMapUrl}" target="_blank" class="action-card" style="border-color:#38bdf8;">
-                    <strong>📍 ${lang === 'ta' ? 'அருகிலுள்ள தியேட்டர்கள்' : 'Nearby Theatres'}</strong>
+                    <strong>📍 "${q}" — Nearby Theatres Live Location</strong>
                     <span>${lang === 'ta' ? 'அருகில் உள்ள சினிமா தியேட்டர் & மேப்' : 'Find nearby cinema halls on Maps'}</span>
                 </a>`;
         } else if (finalFood) {
             titleIcon = '🍽️';
             titleLabel = lang === 'ta' ? 'உணவகங்கள் & ஆன்லைன் ஆர்டர்' : 'Restaurants & Food Order';
             cards = `
-                <a href="${mapUrl}" target="_blank" class="action-card">
-                    <strong>📍 ${lang === 'ta' ? 'அருகில் உள்ள உணவகங்கள் & மேப்' : 'Nearest Restaurants & Map'}</strong>
-                    <span>${lang === 'ta' ? 'முகவரி, படங்கள் & இப்போது திறந்துள்ளதா எனப் பார்க்க' : 'Address, photos & Open Now status'}</span>
+                <a href="${mapUrl}" target="_blank" class="action-card" style="border-color:#38bdf8;">
+                    <strong>📍 "${q}" — Nearby Live Location</strong>
+                    <span>${lang === 'ta' ? 'அருகிலுள்ள உணவகங்கள், முகவரி & மேப்' : 'Address, photos & Open Now status'}</span>
                 </a>
                 <a href="https://www.zomato.com/search?q=${enc}" target="_blank" class="action-card" style="border-color:#e23744;">
                     <strong>🍕 Zomato — ${q}</strong>
@@ -809,9 +835,9 @@
             titleIcon = '💊';
             titleLabel = lang === 'ta' ? 'மருந்தக இருப்பு & மேப்' : 'Pharmacy Stock & Map';
             cards = `
-                <a href="${mapUrl}" target="_blank" class="action-card">
-                    <strong>📍 ${lang === 'ta' ? 'அருகில் உள்ள மெடிக்கல் & மேப்' : 'Nearest Medical Shop & Map'}</strong>
-                    <span>${lang === 'ta' ? 'முகவரி & இப்போது திறந்துள்ளதா எனப் பார்க்க' : 'Address & Open Now status'}</span>
+                <a href="${mapUrl}" target="_blank" class="action-card" style="border-color:#38bdf8;">
+                    <strong>📍 "${q}" — Nearby Live Location</strong>
+                    <span>${lang === 'ta' ? 'அருகில் உள்ள மெடிக்கல், முகவரி & மேப்' : 'Address & Open Now status'}</span>
                 </a>
                 <a href="https://www.apollopharmacy.in/search-medicines/${enc}" target="_blank" class="action-card">
                     <strong>💊 Apollo Pharmacy Stock</strong>
@@ -853,8 +879,8 @@
             titleIcon = '🛒';
             titleLabel = lang === 'ta' ? 'ஷாப்பிங் & நேரடி முடிவுகள்' : 'Shopping & Live Results';
             cards = `
-                <a href="${mapUrl}" target="_blank" class="action-card">
-                    <strong>📍 ${lang === 'ta' ? 'அருகில் உள்ள இடம் & மேப்' : 'Nearest Location & Map'}</strong>
+                <a href="${mapUrl}" target="_blank" class="action-card" style="border-color:#38bdf8;">
+                    <strong>📍 "${q}" — Nearby Live Location</strong>
                     <span>${lang === 'ta' ? 'முகவரி, படங்கள் & இப்போது திறந்துள்ளதா எனப் பார்க்க' : 'Address, photos & Open Now status'}</span>
                 </a>
                 <a href="https://www.amazon.in/s?k=${enc}" target="_blank" class="action-card">
@@ -867,12 +893,12 @@
                 </a>`;
         }
 
-        // Only show WhatsApp Stock Bridge for non-movie searches
+        // Only show WhatsApp Bridge for non-movie searches
         if (!finalMovie) {
             cards += `
                 <a href="https://wa.me/${OWNER_WA}?text=${waMsg}" target="_blank" class="action-card" style="border-color:#22c55e;">
-                    <strong>💬 Live WhatsApp Stock Bridge</strong>
-                    <span>${lang === 'ta' ? 'GK Galaxy மூலம் இருப்பு மற்றும் விலை விவரம் கேட்க' : 'Ask GK Galaxy directly'}</span>
+                    <strong>💬 "${q}" — GK Galaxy WhatsApp</strong>
+                    <span>${lang === 'ta' ? 'நேரடியாக மெசேஜ் செய்து விவரம் கேட்க' : 'Ask GK Galaxy directly'}</span>
                 </a>`;
         }
 
@@ -893,8 +919,8 @@
         const ta = lang === 'ta';
         document.getElementById('langBtn').innerText = ta ? 'EN' : 'தமிழ்';
         document.getElementById('heroHeading').innerText = ta ? 'A முதல் Z வரை எது வேண்டுமானாலும் உடனே தேடுங்கள்' : 'Search Anything from A to Z Instantly';
-        document.getElementById('heroSub').innerText = ta ? 'உதாரணம்: Thakappan movie, பிரியாணி, Betacap, Metro Ticket, CCTV, Solar — நேரடி மேப் & ஸ்மார்ட் பிரிட்ஜ்!' : 'Example: Thakappan movie, Briyani, Betacap, Metro Ticket, CCTV, Solar — Smart Live Bridge!';
-        document.getElementById('smartQuery').placeholder = ta ? 'சினிமா, உணவு, மருந்து, கடை டைப் செய்யவும்...' : 'Type movie, food, medicine, shop...';
+        document.getElementById('heroSub').innerText = ta ? 'உதாரணம்: Rent house, பிரியாணி, Betacap, Metro Ticket, CCTV, Solar — நேரடி மேப் & ஸ்மார்ட் பிரிட்ஜ்!' : 'Example: Rent house, Briyani, Betacap, Metro Ticket, CCTV, Solar — Smart Live Bridge!';
+        document.getElementById('smartQuery').placeholder = ta ? 'வாடகை வீடு, சினிமா, உணவு, மருந்து, கடை டைப் செய்யவும்...' : 'Type rent house, movie, food, medicine, shop...';
         document.getElementById('searchBtnTxt').innerText = ta ? 'தேடுக' : 'Search';
         document.getElementById('secServices').innerText = ta ? '✨ அத்தியாவசிய சேவைகள் & GK Galaxy' : '✨ Essentials & GK Galaxy Services';
         document.getElementById('secShopping').innerText = ta ? '🛍️ ஆன்லைன் ஷாப்பிங், உணவு & கட்டணங்கள்' : '🛍️ Shopping, Food & Payments';
