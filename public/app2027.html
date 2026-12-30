@@ -9,6 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if ('caches' in window) {
+            caches.keys().then(function(keys) {
+                keys.forEach(function(k) { caches.delete(k); });
+            });
+        }
+    </script>
     <style>
         :root {
             --glass-bg: rgba(255, 255, 255, 0.08);
@@ -311,20 +318,20 @@
     <div class="section-title" id="secServices">✨ Essentials & GK Galaxy Services</div>
     <div class="glass-grid">
         <div class="icon-3d-tile" onclick="openMetroHub()">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=chennaimetrorail.org" alt="CMRL"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=chennaimetrorail.org" alt="CMRL"></div>
             <strong>Metro Ticket</strong>
             <span data-en="CMRL Live" data-ta="நேரடி டிக்கெட்">CMRL Live</span>
         </div>
         <div class="icon-3d-tile" onclick="openWaOrder('CCTV Installation & Service')">
             <div class="logo-box full-img">
-                <img referrerpolicy="no-referrer" src="cctv.png" onerror="this.src='https://img.icons8.com/color/96/dome-camera.png'" alt="CCTV">
+                <img src="cctv.png" onerror="this.src='https://gkgalaxysearch.in/api/icon?url=https://img.icons8.com/color/96/dome-camera.png'" alt="CCTV">
             </div>
             <strong>CCTV Service</strong>
             <span data-en="GK Galaxy Direct" data-ta="நேரடி சேவை">GK Galaxy Direct</span>
         </div>
         <div class="icon-3d-tile" onclick="openWaOrder('Solar Panel & Inverter Battery')">
             <div class="logo-box full-img">
-                <img referrerpolicy="no-referrer" src="solar.jpg" onerror="this.src='https://img.icons8.com/color/96/solar-panel.png'" alt="Solar">
+                <img src="solar.jpg" onerror="this.src='https://gkgalaxysearch.in/api/icon?url=https://img.icons8.com/color/96/solar-panel.png'" alt="Solar">
             </div>
             <strong>Solar & Battery</strong>
             <span data-en="Home Setup" data-ta="வீட்டு அமைப்பு">Home Setup</span>
@@ -344,7 +351,7 @@
         </div>
         <div class="icon-3d-tile" onclick="openWaOrder('General Enquiry')">
             <div class="logo-box" style="background: linear-gradient(145deg, #25d366, #128c7e);">
-                <img referrerpolicy="no-referrer" src="https://img.icons8.com/color/96/whatsapp--v1.png" alt="WhatsApp">
+                <img src="https://gkgalaxysearch.in/api/icon?url=https://img.icons8.com/color/96/whatsapp--v1.png" alt="WhatsApp">
             </div>
             <strong>WhatsApp</strong>
             <span data-en="Direct Chat" data-ta="நேரடி தொடர்பு">Direct Chat</span>
@@ -364,12 +371,12 @@
             <span data-en="Candy Crush+" data-ta="இலவச விளையாட்டு">Candy Crush+</span>
         </div>
         <a href="https://gkgalaxysearch.in/" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://gkgalaxysearch.in/icon-192.png" onerror="this.src='https://img.icons8.com/color/96/globe--v1.png'" alt="GK Browser"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/icon-192.png" onerror="this.src='https://gkgalaxysearch.in/api/icon?url=https://img.icons8.com/color/96/globe--v1.png'" alt="GK Browser"></div>
             <strong>GK Browser</strong>
             <span data-en="Search Engine" data-ta="தேடுபொறி">Search Engine</span>
         </a>
         <div class="icon-3d-tile" onclick="openEmergencyHub()">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://img.icons8.com/color/96/ambulance.png" alt="SOS"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?url=https://img.icons8.com/color/96/ambulance.png" alt="SOS"></div>
             <strong>SOS Emergency</strong>
             <span data-en="All Helplines" data-ta="அவசர எண்கள்">All Helplines</span>
         </div>
@@ -379,57 +386,57 @@
     <div class="section-title" id="secShopping">🛍️ Shopping, Food & Payments</div>
     <div class="glass-grid">
         <a href="https://www.amazon.in" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=amazon.in" alt="Amazon"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=amazon.in" alt="Amazon"></div>
             <strong>Amazon</strong>
             <span data-en="Deals & Spares" data-ta="சலுகைகள்">Deals & Spares</span>
         </a>
         <a href="https://www.flipkart.com" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=flipkart.com" alt="Flipkart"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=flipkart.com" alt="Flipkart"></div>
             <strong>Flipkart</strong>
             <span data-en="Offers" data-ta="தள்ளுபடிகள்">Offers</span>
         </a>
         <a href="https://www.zomato.com" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=zomato.com" alt="Zomato"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=zomato.com" alt="Zomato"></div>
             <strong>Zomato</strong>
             <span data-en="Food Delivery" data-ta="உணவு டெலிவரி">Food Delivery</span>
         </a>
         <a href="https://www.swiggy.com" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=swiggy.com" alt="Swiggy"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=swiggy.com" alt="Swiggy"></div>
             <strong>Swiggy</strong>
             <span data-en="Food & Instamart" data-ta="உணவு & மளிகை">Food & Instamart</span>
         </a>
         <a href="https://blinkit.com" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=blinkit.com" alt="Blinkit"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=blinkit.com" alt="Blinkit"></div>
             <strong>Blinkit</strong>
             <span data-en="10-Min Delivery" data-ta="10 நிமிடத்தில்">10-Min Delivery</span>
         </a>
         <a href="https://www.zeptonow.com" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=zeptonow.com" alt="Zepto"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=zeptonow.com" alt="Zepto"></div>
             <strong>Zepto</strong>
             <span data-en="Instant Grocery" data-ta="உடனடி மளிகை">Instant Grocery</span>
         </a>
         <a href="intent://pay#Intent;scheme=tez;package=com.google.android.apps.nbu.paisa.user;end" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=pay.google.com" alt="GPay"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=pay.google.com" alt="GPay"></div>
             <strong>GPay</strong>
             <span data-en="Open GPay App" data-ta="GPay ஆப் திறக்க">Open GPay App</span>
         </a>
         <a href="intent://pay#Intent;scheme=phonepe;package=com.phonepe.app;end" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=phonepe.com" alt="PhonePe"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=phonepe.com" alt="PhonePe"></div>
             <strong>PhonePe</strong>
             <span data-en="Open PhonePe App" data-ta="PhonePe ஆப் திறக்க">Open PhonePe App</span>
         </a>
         <a href="https://www.tnebnet.org/" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://img.icons8.com/color/96/lightning-bolt.png" alt="TANGEDCO"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?url=https://img.icons8.com/color/96/lightning-bolt.png" alt="TANGEDCO"></div>
             <strong>EB Bill</strong>
             <span data-en="TANGEDCO Pay" data-ta="மின் கட்டணம்">TANGEDCO Pay</span>
         </a>
         <a href="https://www.airtel.in/" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=airtel.in" alt="Airtel"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=airtel.in" alt="Airtel"></div>
             <strong>Airtel</strong>
             <span data-en="Recharge & Wi-Fi" data-ta="ரீசார்ஜ் & வைஃபை">Recharge & Wi-Fi</span>
         </a>
         <a href="https://www.jio.com/" target="_blank" class="icon-3d-tile">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=jio.com" alt="Jio"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=jio.com" alt="Jio"></div>
             <strong>Jio</strong>
             <span data-en="Recharge & Fiber" data-ta="ரீசார்ஜ் & ஃபைபர்">Recharge & Fiber</span>
         </a>
@@ -439,27 +446,27 @@
     <div class="section-title" id="secPharmacy">💊 All Pharmacies & Medicine Stock</div>
     <div class="glass-grid">
         <div class="icon-3d-tile" onclick="quickSearch('Apollo Pharmacy')">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=apollopharmacy.in" alt="Apollo"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=apollopharmacy.in" alt="Apollo"></div>
             <strong>Apollo</strong>
             <span data-en="Medicines & Store" data-ta="மருந்து & கடை">Medicines & Store</span>
         </div>
         <div class="icon-3d-tile" onclick="quickSearch('MedPlus Pharmacy')">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=medplusmart.com" alt="MedPlus"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=medplusmart.com" alt="MedPlus"></div>
             <strong>MedPlus</strong>
             <span data-en="Discount Pharmacy" data-ta="தள்ளுபடி மருந்தகம்">Discount Pharmacy</span>
         </div>
         <div class="icon-3d-tile" onclick="quickSearch('Tata 1mg')">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=1mg.com" alt="Tata 1mg"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=1mg.com" alt="Tata 1mg"></div>
             <strong>Tata 1mg</strong>
             <span data-en="Lab & Medicine" data-ta="மருந்து & டெஸ்ட்">Lab & Medicine</span>
         </div>
         <div class="icon-3d-tile" onclick="quickSearch('PharmEasy')">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=pharmeasy.in" alt="PharmEasy"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=pharmeasy.in" alt="PharmEasy"></div>
             <strong>PharmEasy</strong>
             <span data-en="Home Delivery" data-ta="வீடு தேடி வரும்">Home Delivery</span>
         </div>
         <div class="icon-3d-tile" onclick="quickSearch('Netmeds')">
-            <div class="logo-box"><img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?sz=128&domain=netmeds.com" alt="Netmeds"></div>
+            <div class="logo-box"><img src="https://gkgalaxysearch.in/api/icon?domain=netmeds.com" alt="Netmeds"></div>
             <strong>Netmeds</strong>
             <span data-en="Online Pharmacy" data-ta="ஆன்லைன் மருந்து">Online Pharmacy</span>
         </div>
