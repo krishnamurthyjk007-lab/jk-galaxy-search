@@ -1,11 +1,9 @@
-const CACHE_NAME = 'gk-galaxy-app-v2027-live-1';
+const CACHE_NAME = 'gk-galaxy-app-v2027-live-2';
 
-// 1. புதிய Service Worker வந்தவுடன் பழையதைக் காத்திருக்காமல் உடனே செயல்படுத்து
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// 2. பழைய Cache அனைத்தையும் தானாகவே அழித்துவிடு
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -16,23 +14,35 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 3. எப்போதும் முதலில் Render சர்வரில் (Network First) இருந்து புதிய கோப்பை எடு
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        // புதிய கோப்பை எடுத்து Cache-லும் சேமித்து வை
-        const responseClone = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseClone);
+  const isImage = event.request.destination === 'image' ||
+                  event.request.url.includes('favicons') ||
+                  event.request.url.includes('icons8');
+
+  if (isImage) {
+    // 1. ஐகான்கள்/படங்களுக்கு: Cache First (மிக வேகமாக லோட் ஆகும், உடையாது!)
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((networkResponse) => {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return networkResponse;
         });
-        return networkResponse;
       })
-      .catch(() => {
-        // இன்டர்நெட் இல்லாத நேரத்தில் மட்டும் Cache-இலிருந்து காட்டு
-        return caches.match(event.request);
-      })
-  );
+    );
+  } else {
+    // 2. HTML பக்கங்களுக்கு: Network First (உங்கள் அப்டேட்கள் உடனே தானாக வரும்!)
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request))
+    );
+  }
 });
