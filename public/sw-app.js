@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gk-galaxy-app-v2027-live-2';
+const CACHE_NAME = 'gk-galaxy-app-v2027-live-3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
