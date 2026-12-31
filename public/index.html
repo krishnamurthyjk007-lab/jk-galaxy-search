@@ -14,6 +14,15 @@
 <meta property="og:url" content="https://gkgalaxysearch.in/">
 <link rel="canonical" href="https://gkgalaxysearch.in/">
 
+<!-- Auto Clear Old Service Worker Cache -->
+<script>
+if ('caches' in window) {
+  caches.keys().then(function(keys) {
+    keys.forEach(function(k) { caches.delete(k); });
+  });
+}
+</script>
+
 <!-- Google Search Site Name, Organization & App Schema (AI Overview Ready) -->
 <script type="application/ld+json">
 {
@@ -664,7 +673,6 @@
      MOBILE RESPONSIVE FIX (NO OVERLAP, CENTERED LOGO & SEARCH)
      ========================================================= */
   @media (max-width: 768px) {
-    /* Remove any overlapping 'More ▼' button from style.css */
     .galaxy-nav::after,
     .galaxy-nav::before {
       display: none !important;
@@ -725,7 +733,6 @@
       font-size: 12px !important;
     }
 
-    /* [Earth] + [GK GALAXY] + [Galaxy Logo] Perfectly Centered on Mobile */
     header {
       padding: 14px 8px 6px !important;
       margin-top: 0 !important;
@@ -813,7 +820,6 @@
       height: 100% !important;
     }
 
-    /* Compact & Sleek Mobile Search Bar */
     .search-box {
       width: 94% !important;
       max-width: 420px !important;
@@ -863,7 +869,6 @@
       margin: 0 !important;
     }
 
-    /* Fix Compact Sticky Header on Mobile Scroll */
     .compact-header {
       flex-direction: column !important;
       align-items: stretch !important;
@@ -896,7 +901,6 @@
       display: none !important;
     }
 
-    /* Compact Glass Cards on Mobile */
     .gk-glass-stack {
       width: 94% !important;
       margin: 8px auto 18px !important;
@@ -911,7 +915,6 @@
     }
   }
 
-  /* Prevent suggestions or AI box from sticking/covering page on scroll */
   #suggestions,
   .suggestions {
     position: relative !important;
@@ -932,9 +935,6 @@
     margin: 12px auto 18px !important;
   }
 
-  /* =========================================================
-     DESKTOP HERO & STICKY HEADER EXPANSION (PC >= 769px)
-     ========================================================= */
   @media (min-width: 769px) {
     .home-brand {
       gap: 28px !important;
@@ -998,7 +998,6 @@
     }
   }
 
-  /* GK GALAXY Smart Category Menu Styles */
   #gkSmartCategoryBox {
     max-width: 960px;
     margin: 12px auto 16px;
@@ -2430,6 +2429,36 @@ function startGalaxyVoiceSearch() {
     const pwaBtn = document.getElementById("pwaInstallBtn");
     if (apkBtn) apkBtn.addEventListener("click", (e) => handleInstallClick(e, "android"));
     if (pwaBtn) pwaBtn.addEventListener("click", (e) => handleInstallClick(e, "pwa"));
+</script>
+
+<!-- Auto-Fix Shortcut Icons via GK Galaxy Server Proxy -->
+<script>
+(function() {
+    function fixShortcutIcons() {
+        const container = document.getElementById("shortcutsContainer");
+        if (!container) return;
+        const imgs = container.querySelectorAll("img");
+        imgs.forEach(function(img) {
+            const src = img.getAttribute("src") || "";
+            if (src.includes("google.com/s2/favicons")) {
+                const match = src.match(/domain=([^&]+)/);
+                if (match && match[1]) {
+                    img.src = "https://gkgalaxysearch.in/api/icon?domain=" + decodeURIComponent(match[1]);
+                }
+            }
+        });
+    }
+    const observer = new MutationObserver(fixShortcutIcons);
+    window.addEventListener("DOMContentLoaded", function() {
+        const container = document.getElementById("shortcutsContainer");
+        if (container) {
+            observer.observe(container, { childList: true, subtree: true });
+        }
+        fixShortcutIcons();
+        setTimeout(fixShortcutIcons, 800);
+        setTimeout(fixShortcutIcons, 2000);
+    });
+})();
 </script>
 
 </body>
